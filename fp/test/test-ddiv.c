@@ -87,6 +87,7 @@ static const struct test tests[] = {
   { 0x0020000000000001, 0xc000000000000000, 0x8010000000000001 },
   { 0x0020000000000003, 0x8010000000000003, 0xc000000000000000 },
   { 0x0020000000000003, 0xc000000000000000, 0x8010000000000003 },
+  { 0x002fffffffffffff, 0x401ffffffffffffe, 0x0008000000000000 },
   { 0x3feffffffffffff7, 0x3feffffffffffffb, 0x3feffffffffffffc },
   { 0x3feffffffffffff7, 0x3feffffffffffffe, 0x3feffffffffffff9 },
   { 0x3feffffffffffff8, 0x3feffffffffffffc, 0x3feffffffffffffc },
