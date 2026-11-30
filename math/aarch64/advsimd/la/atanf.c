@@ -8,7 +8,6 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
-#include "v_poly_f32.h"
 
 static const struct data
 {
@@ -28,31 +27,9 @@ static const struct data
   .sign_mask = V4 (0x80000000),
 };
 
-/* Fast implementation of vector atanf based on
-   atan(x) ~ shift + z + z^3 * P(z^2) with reduction to [0,1]
-   using z=-1/x and shift = pi/2. Maximum observed error is 2.02 ulps:
-   _ZGVnN4v_atanf (0x1.03d4cep+0) got 0x1.95ed3ap-1
-				 want 0x1.95ed36p-1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atan) (float32x4_t x)
+static inline float32x4_t
+atanf_inline (float32x4_t z, float32x4_t shift, const struct data *d)
 {
-  const struct data *d = ptr_barrier (&data);
-
-  uint32x4_t ix = vreinterpretq_u32_f32 (x);
-  uint32x4_t sign = vandq_u32 (ix, d->sign_mask);
-
-  /* Argument reduction:
-     y := arctan(x) for |x| < 1
-     y := arctan(-1/x) + pi/2 for x > +1
-     y := arctan(-1/x) - pi/2 for x < -1
-     Hence, use z=-1/a if x>=|-1|, otherwise z=a.  */
-  uint32x4_t red = vcagtq_f32 (x, d->neg_one);
-
-  float32x4_t z = vbslq_f32 (red, vdivq_f32 (d->neg_one, x), x);
-
-  /* Shift is calculated as +-pi/2 or 0, depending on the argument case.  */
-  float32x4_t shift = vreinterpretq_f32_u32 (
-      vandq_u32 (red, veorq_u32 (d->pi_over_2, sign)));
-
   float32x4_t z2 = vmulq_f32 (z, z);
   float32x4_t z3 = vmulq_f32 (z, z2);
   float32x4_t z4 = vmulq_f32 (z2, z2);
@@ -75,6 +52,41 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atan) (float32x4_t x)
   return vfmaq_f32 (vaddq_f32 (shift, z), z3, y);
 }
 
+/* Fast implementation of vector atanf based on
+   atan(x) ~ shift + z + z^3 * P(z^2) with reduction to [0,1]
+   using z=-1/x and shift = pi/2.
+
+   The maximum observed error is 1.62 + 0.5 ULP.
+   _ZGVnN4v_atanf (0x1.03d4cep+0)
+    got 0x1.95ed3ap-1
+   want 0x1.95ed36p-1.  */
+float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atan) (float32x4_t x)
+{
+  const struct data *d = ptr_barrier (&data);
+
+  /* Argument reduction:
+     y := arctan(x) for |x| <= 1
+     y := arctan(-1/x) + pi/2 for x > +1
+     y := arctan(-1/x) - pi/2 for x < -1
+     Hence, use z=-1/a if x>=|-1|, otherwise z=a.  */
+  uint32x4_t red = vcagtq_f32 (x, d->neg_one);
+
+  if (unlikely (v_any_u32 (red)))
+    {
+      uint32x4_t ix = vreinterpretq_u32_f32 (x);
+      uint32x4_t sign = vandq_u32 (ix, d->sign_mask);
+      float32x4_t z = vbslq_f32 (red, vdivq_f32 (d->neg_one, x), x);
+
+      /* Shift is calculated as +-pi/2 or 0, depending on the argument case.
+       */
+      float32x4_t shift = vreinterpretq_f32_u32 (
+	  vandq_u32 (red, veorq_u32 (d->pi_over_2, sign)));
+      return atanf_inline (z, shift, d);
+    }
+
+  return atanf_inline (x, v_f32 (0.0f), d);
+}
+
 HALF_WIDTH_ALIAS_F1 (atan)
 
 TEST_SIG (V, F, 1, atan, -10.0, 10.0)
@@ -83,3 +95,5 @@ TEST_SYM_INTERVAL (V_NAME_F1 (atan), 0, 0x1p-30, 5000)
 TEST_SYM_INTERVAL (V_NAME_F1 (atan), 0x1p-30, 1, 40000)
 TEST_SYM_INTERVAL (V_NAME_F1 (atan), 1, 0x1p30, 40000)
 TEST_SYM_INTERVAL (V_NAME_F1 (atan), 0x1p30, inf, 1000)
+TEST_CONTROL_VALUE (V_NAME_F1 (atan), 0.5)
+TEST_CONTROL_VALUE (V_NAME_F1 (atan), 1.5)
