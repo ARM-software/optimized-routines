@@ -40,11 +40,9 @@ ENTRY (__memchr_scalar)
 	cbz	count_in, L(no_match)
 
 	/* Replicate the needle byte across the rest of the word.  */
-	and	chr_in, chr_in, 255
-	orr	chr_in, chr_in, chr_in, lsl 8
-	orr	chr_in, chr_in, chr_in, lsl 16
-	orr	chr_repeated, chr_repeated, chr_repeated, lsl 32
 	mov	zeroones, REP8_01
+	and	chr_in, chr_in, 255
+	mul	chr_repeated, chr_repeated, zeroones
 
 	bic	src, src_in, 7
 	ldr	data1, [src], 8
