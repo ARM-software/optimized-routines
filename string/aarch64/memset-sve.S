@@ -64,8 +64,6 @@ L(set_128):
 
 	.p2align 4
 L(set_long):
-	cmp	count, 256
-	b.lo	L(no_zva)
 	tst	valw, 255
 	b.ne	L(no_zva)
 
@@ -82,8 +80,10 @@ L(set_long):
 	stp	q0, q0, [dst, 32]
 1:
 	sub	count, dstend, dst	/* Count is now 64 too large.  */
-	sub	count, count, 129 + 64	/* Adjust count and bias for loop.  */
 	sub	dstend, dstend, 1
+	bic	dstend2, dstend, 15
+	subs	count, count, 129 + 64	/* Adjust count and bias for loop.  */
+	b.lo	L(zva_remainder)
 
 	.p2align 4
 L(zva64_loop):
@@ -94,12 +94,10 @@ L(zva64_loop):
 	subs	count, count, 128
 	b.hs	L(zva64_loop)
 
-L(zva_remainder):
-	bic	dstend2, dstend, 15
 	tbz	count, 6, L(done)
+L(zva_remainder):
 	add	dst, dst, 64
 	dc	zva, dst
-
 L(done):
 	str	q0, [dstend2, -16]
 	whilels	p0.b, dstend2, dstend
