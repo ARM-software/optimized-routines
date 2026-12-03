@@ -396,6 +396,16 @@ v_cexpipi_cos (double x)
 {
   return _ZGVnN2v_cexpipi (vdupq_n_f64 (x)).val[1][0];
 }
+double
+v_sincospi_stret_sin (double x)
+{
+  return _ZGVnN2v_sincospi_stret (vdupq_n_f64 (x)).val[0][0];
+}
+double
+v_sincospi_stret_cos (double x)
+{
+  return _ZGVnN2v_sincospi_stret (vdupq_n_f64 (x)).val[1][0];
+}
 float
 v_sincospif_sin (float x)
 {
@@ -419,6 +429,16 @@ float
 v_cexpipif_cos (float x)
 {
   return _ZGVnN4v_cexpipif (vdupq_n_f32 (x)).val[1][0];
+}
+float
+v_sincospif_stret_sin (float x)
+{
+  return _ZGVnN4v_sincospif_stret (vdupq_n_f32 (x)).val[0][0];
+}
+float
+v_sincospif_stret_cos (float x)
+{
+  return _ZGVnN4v_sincospif_stret (vdupq_n_f32 (x)).val[1][0];
 }
 #endif // WANT_C23_TESTS
 
@@ -445,6 +465,16 @@ float
 v_cexpif_cos (float x)
 {
   return _ZGVnN4v_cexpif (vdupq_n_f32 (x)).val[1][0];
+}
+float
+v_sincosf_stret_sin (float x)
+{
+  return _ZGVnN4v_sincosf_stret (vdupq_n_f32 (x)).val[0][0];
+}
+float
+v_sincosf_stret_cos (float x)
+{
+  return _ZGVnN4v_sincosf_stret (vdupq_n_f32 (x)).val[1][0];
 }
 float
 v_modff_frac (float x)
@@ -492,6 +522,16 @@ double
 v_cexpi_cos (double x)
 {
   return _ZGVnN2v_cexpi (vdupq_n_f64 (x)).val[1][0];
+}
+double
+v_sincos_stret_sin (double x)
+{
+  return _ZGVnN2v_sincos_stret (vdupq_n_f64 (x)).val[0][0];
+}
+double
+v_sincos_stret_cos (double x)
+{
+  return _ZGVnN2v_sincos_stret (vdupq_n_f64 (x)).val[1][0];
 }
 double
 v_modf_frac (double x)
@@ -626,6 +666,16 @@ sv_cexpipi_cos (svbool_t pg, double x)
 {
   return svretd (svget2 (_ZGVsMxv_cexpipi (svdup_f64 (x), pg), 1), pg);
 }
+double
+sv_sincospi_stret_sin (svbool_t pg, double x)
+{
+  return svretd (svget2 (_ZGVsMxv_sincospi_stret (svdup_f64 (x), pg), 0), pg);
+}
+double
+sv_sincospi_stret_cos (svbool_t pg, double x)
+{
+  return svretd (svget2 (_ZGVsMxv_sincospi_stret (svdup_f64 (x), pg), 1), pg);
+}
 float
 sv_cexpipif_sin (svbool_t pg, float x)
 {
@@ -635,6 +685,16 @@ float
 sv_cexpipif_cos (svbool_t pg, float x)
 {
   return svretf (svget2 (_ZGVsMxv_cexpipif (svdup_f32 (x), pg), 1), pg);
+}
+float
+sv_sincospif_stret_sin (svbool_t pg, float x)
+{
+  return svretf (svget2 (_ZGVsMxv_sincospif_stret (svdup_f32 (x), pg), 0), pg);
+}
+float
+sv_sincospif_stret_cos (svbool_t pg, float x)
+{
+  return svretf (svget2 (_ZGVsMxv_sincospif_stret (svdup_f32 (x), pg), 1), pg);
 }
 #endif // WANT_C23_TESTS
 
@@ -661,6 +721,16 @@ float
 sv_cexpif_cos (svbool_t pg, float x)
 {
   return svretf (svget2 (_ZGVsMxv_cexpif (svdup_f32 (x), pg), 1), pg);
+}
+float
+sv_sincosf_stret_sin (svbool_t pg, float x)
+{
+  return svretf (svget2 (_ZGVsMxv_sincosf_stret (svdup_f32 (x), pg), 0), pg);
+}
+float
+sv_sincosf_stret_cos (svbool_t pg, float x)
+{
+  return svretf (svget2 (_ZGVsMxv_sincosf_stret (svdup_f32 (x), pg), 1), pg);
 }
 float
 sv_modff_frac (svbool_t pg, float x)
@@ -698,6 +768,16 @@ double
 sv_cexpi_cos (svbool_t pg, double x)
 {
   return svretd (svget2 (_ZGVsMxv_cexpi (svdup_f64 (x), pg), 1), pg);
+}
+double
+sv_sincos_stret_sin (svbool_t pg, double x)
+{
+  return svretd (svget2 (_ZGVsMxv_sincos_stret (svdup_f64 (x), pg), 0), pg);
+}
+double
+sv_sincos_stret_cos (svbool_t pg, double x)
+{
+  return svretd (svget2 (_ZGVsMxv_sincos_stret (svdup_f64 (x), pg), 1), pg);
 }
 double
 sv_modf_frac (svbool_t pg, double x)

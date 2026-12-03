@@ -73,6 +73,8 @@ F (arm_math_erff, -4.0, 4.0)
 {"_ZGVnN2vl8l8_sincos", 'd', 'n', -3.1, 3.1, {.vnd = _Z_sincos_wrap}},
 {"_ZGVnN4v_cexpif", 'f', 'n', -3.1, 3.1, {.vnf = _Z_cexpif_wrap}},
 {"_ZGVnN2v_cexpi", 'd', 'n', -3.1, 3.1, {.vnd = _Z_cexpi_wrap}},
+{"_ZGVnN4v_sincosf_stret", 'f', 'n', -3.1, 3.1, {.vnf = _Z_sincosf_stret_wrap}},
+{"_ZGVnN2v_sincos_stret", 'd', 'n', -3.1, 3.1, {.vnd = _Z_sincos_stret_wrap}},
 VNF (_ZGVnN4v_lgammaf, -10.0, 10.0)
 VND (_ZGVnN2v_lgamma, -10.0, 10.0)
 VNF (_ZGVnN4v_expf_1u, -9.9, 9.9)
@@ -112,6 +114,8 @@ VND (_ZGVnN2v_tanpi, -0.9, 0.9)
 {"_ZGVnN2vl8l8_sincospi", 'd', 'n', -0.9, 0.9, {.vnd = _Z_sincospi_wrap}},
 {"_ZGVnN4v_cexpipif", 'f', 'n', -0.9, 0.9, {.vnf = _Z_cexpipif_wrap}},
 {"_ZGVnN2v_cexpipi", 'd', 'n', 0.9, 0.9, {.vnd = _Z_cexpipi_wrap}},
+{"_ZGVnN4v_sincospif_stret", 'f', 'n', -0.9, 0.9, {.vnf = _Z_sincospif_stret_wrap}},
+{"_ZGVnN2v_sincospi_stret", 'd', 'n', -0.9, 0.9, {.vnd = _Z_sincospi_stret_wrap}},
 # endif
 #endif
 
@@ -139,6 +143,8 @@ SVH (_ZGVsMxv_expf16_1u, -9.9, 9.9)
 {"_ZGVsMxvl8l8_sincos", 'd', 's', -3.1, 3.1, {.svd = _Z_sv_sincos_wrap}},
 {"_ZGVsMxv_cexpif", 'f', 's', -3.1, 3.1, {.svf = _Z_sv_cexpif_wrap}},
 {"_ZGVsMxv_cexpi", 'd', 's', -3.1, 3.1, {.svd = _Z_sv_cexpi_wrap}},
+{"_ZGVsMxv_sincosf_stret", 'f', 's', -3.1, 3.1, {.svf = _Z_sv_sincosf_stret_wrap}},
+{"_ZGVsMxv_sincos_stret", 'd', 's', -3.1, 3.1, {.svd = _Z_sv_sincos_stret_wrap}},
 # if WANT_C23_TESTS
 SVF (_ZGVsMxv_acospif, -0.9, 0.9)
 SVD (_ZGVsMxv_acospi, -0.9, 0.9)
@@ -172,6 +178,8 @@ SVD (_ZGVsMxv_tanpi, -0.9, 0.9)
 {"_ZGVsMxvl8l8_sincospi", 'd', 's', -0.9, 0.9, {.svd = _Z_sv_sincospi_wrap}},
 {"_ZGVsMxv_cexpipif", 'f', 's', -0.9, 0.9, {.svf = _Z_sv_cexpipif_wrap}},
 {"_ZGVsMxv_cexpipi", 'd', 's', -0.9, 0.9, {.svd = _Z_sv_cexpipi_wrap}},
+{"_ZGVsMxv_sincospif_stret", 'f', 's', -0.9, 0.9, {.svf = _Z_sv_sincospif_stret_wrap}},
+{"_ZGVsMxv_sincospi_stret", 'd', 's', -0.9, 0.9, {.svd = _Z_sv_sincospi_stret_wrap}},
 # endif
 # if WANT_EXPERIMENTAL_MATH
 SVF (arm_math_sve_fast_cosf, -3.1, 3.1)

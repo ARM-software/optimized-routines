@@ -95,6 +95,20 @@ _Z_cexpipi_wrap (float64x2_t x)
   float64x2x2_t sc = _ZGVnN2v_cexpipi (x);
   return sc.val[0] + sc.val[1];
 }
+
+__vpcs static float32x4_t
+_Z_sincospif_stret_wrap (float32x4_t x)
+{
+  float32x4x2_t sc = _ZGVnN4v_sincospif_stret (x);
+  return sc.val[0] + sc.val[1];
+}
+
+__vpcs static float64x2_t
+_Z_sincospi_stret_wrap (float64x2_t x)
+{
+  float64x2x2_t sc = _ZGVnN2v_sincospi_stret (x);
+  return sc.val[0] + sc.val[1];
+}
 #endif
 
 __vpcs static float64x2_t
@@ -250,6 +264,13 @@ _Z_cexpif_wrap (float32x4_t x)
   return sc.val[0] + sc.val[1];
 }
 
+__vpcs static float32x4_t
+_Z_sincosf_stret_wrap (float32x4_t x)
+{
+  float32x4x2_t sc = _ZGVnN4v_sincosf_stret (x);
+  return sc.val[0] + sc.val[1];
+}
+
 __vpcs static float64x2_t
 _Z_sincos_wrap (float64x2_t x)
 {
@@ -262,6 +283,13 @@ __vpcs static float64x2_t
 _Z_cexpi_wrap (float64x2_t x)
 {
   float64x2x2_t sc = _ZGVnN2v_cexpi (x);
+  return sc.val[0] + sc.val[1];
+}
+
+__vpcs static float64x2_t
+_Z_sincos_stret_wrap (float64x2_t x)
+{
+  float64x2x2_t sc = _ZGVnN2v_sincos_stret (x);
   return sc.val[0] + sc.val[1];
 }
 
@@ -429,6 +457,20 @@ _Z_sv_cexpipi_wrap (svfloat64_t x, svbool_t pg)
   svfloat64x2_t sc = _ZGVsMxv_cexpipi (x, pg);
   return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
 }
+
+static svfloat32_t
+_Z_sv_sincospif_stret_wrap (svfloat32_t x, svbool_t pg)
+{
+  svfloat32x2_t sc = _ZGVsMxv_sincospif_stret (x, pg);
+  return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
+}
+
+static svfloat64_t
+_Z_sv_sincospi_stret_wrap (svfloat64_t x, svbool_t pg)
+{
+  svfloat64x2_t sc = _ZGVsMxv_sincospi_stret (x, pg);
+  return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
+}
 #endif
 
 static svfloat32_t
@@ -476,6 +518,13 @@ _Z_sv_cexpif_wrap (svfloat32_t x, svbool_t pg)
   return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
 }
 
+static svfloat32_t
+_Z_sv_sincosf_stret_wrap (svfloat32_t x, svbool_t pg)
+{
+  svfloat32x2_t sc = _ZGVsMxv_sincosf_stret (x, pg);
+  return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
+}
+
 static svfloat64_t
 _Z_sv_sincos_wrap (svfloat64_t x, svbool_t pg)
 {
@@ -488,6 +537,13 @@ static svfloat64_t
 _Z_sv_cexpi_wrap (svfloat64_t x, svbool_t pg)
 {
   svfloat64x2_t sc = _ZGVsMxv_cexpi (x, pg);
+  return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
+}
+
+static svfloat64_t
+_Z_sv_sincos_stret_wrap (svfloat64_t x, svbool_t pg)
+{
+  svfloat64x2_t sc = _ZGVsMxv_sincos_stret (x, pg);
   return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
 }
 
