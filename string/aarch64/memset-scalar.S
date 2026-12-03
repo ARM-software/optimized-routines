@@ -107,6 +107,8 @@ L(set_gt128):
 
 	/* We can use DC ZVA to zero memory when the fill byte is zero and the block
 	   size reported by DCZID_EL0 is 64 bytes.  */
+	cmp	count, 256
+	b.lo	L(no_zva)
 	cbnz valw, L(no_zva)
 #ifndef SKIP_ZVA_CHECK
 	mrs	zva_val, dczid_el0
@@ -119,10 +121,11 @@ L(set_gt128):
 	stp	val, val, [dst, 48]
 
 	bic	dst, dstin, 63		/* Align dst down to 64 bytes.  */
+
 	/* Compute count, accounting for the stores above and bias for the loop
 	   exit.  */
 	sub	count, dstend, dst
-	sub	count, count, 64 + 64
+	sub	count, count, 128 + 1 + 64 /* 128+1 is loop bias, 64 done.  */
 
 	/* Write last bytes before entering ZVA loop.  */
 	stp	val, val, [dstend, -64]
@@ -132,10 +135,19 @@ L(set_gt128):
 
 	.p2align 4
 L(zva64_loop):
+	add	x6, dst, 64
+	add	dst, dst, 128
+	dc	zva, x6
+	dc	zva, dst
+	subs	count, count, 128
+	b.hs	L(zva64_loop)
+
+L(zva_remainder):
+	tbz	count, 6, L(done)
 	add	dst, dst, 64
-	dc	zva, dst		/* Zero the 64-byte cache block containing dst.  */
-	subs	count, count, 64
-	b.hi	L(zva64_loop)
+	dc	zva, dst
+
+L(done):
 	ret
 
 	.p2align 3
