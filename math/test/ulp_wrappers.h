@@ -52,6 +52,18 @@ mpfr_cr_exp10 (mpfr_t ret, const mpfr_t arg, mpfr_rnd_t rnd)
 }
 # endif
 
+static int
+mpfr_cr_sin (mpfr_t ret, const mpfr_t arg, mpfr_rnd_t rnd)
+{
+  return mpfr_sin (ret, arg, rnd);
+}
+
+static int
+mpfr_cr_cos (mpfr_t ret, const mpfr_t arg, mpfr_rnd_t rnd)
+{
+  return mpfr_cos (ret, arg, rnd);
+}
+
 # if MPFR_VERSION < MPFR_VERSION_NUM(4, 2, 0)
 static int mpfr_acospi (mpfr_t ret, const mpfr_t arg, mpfr_rnd_t rnd) {
   MPFR_DECL_INIT (frd, 1080);
@@ -232,6 +244,18 @@ cr_exp10 (double x)
   return exp10 (x);
 }
 #endif
+
+static double
+cr_sin (double x)
+{
+  return sin (x);
+}
+
+static double
+cr_cos (double x)
+{
+  return cos (x);
+}
 
 /* Wrappers for vector functions.  */
 #if __aarch64__ && __linux__
