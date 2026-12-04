@@ -80,7 +80,7 @@ float16x8_t VPCS_ATTR FP16_ATTR NOINLINE V_NAME_H1 (cr_exp) (float16x8_t x)
 }
 
 TEST_SIG (V, H, 1, cr_exp, -9.9, 9.9)
-TEST_ULP (V_NAME_H1 (cr_exp), 0.00)
+TEST_ULP_CR (V_NAME_H1 (cr_exp))
 TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0, 0x1p-10, 5000)
 TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0x1p-10, 0.5, 10000)
 TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0.5, SpecialBound, 20000)

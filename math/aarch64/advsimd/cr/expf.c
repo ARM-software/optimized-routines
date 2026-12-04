@@ -91,7 +91,7 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cr_exp) (float32x4_t x)
 }
 
 TEST_SIG (V, F, 1, cr_exp, -9.9, 9.9)
-TEST_ULP (V_NAME_F1 (cr_exp), 0.00)
+TEST_ULP_CR (V_NAME_F1 (cr_exp))
 TEST_INTERVAL (V_NAME_F1 (cr_exp), 0, 0xffff0000, 10000)
 TEST_SYM_INTERVAL (V_NAME_F1 (cr_exp), 0, 0x1p-23, 50000)
 TEST_SYM_INTERVAL (V_NAME_F1 (cr_exp), 0x1p-23, 0x1p9, 50000)
