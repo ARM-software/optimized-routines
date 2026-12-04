@@ -35,32 +35,40 @@ static const struct data
 
 /* Fast implementation of SVE atan.
    Based on atan(x) ~ shift + z + z^3 * P(z^2) with reduction to [0,1] using
-   z=1/x and shift = pi/2. Largest errors are close to 1. The maximum observed
-   error is 2.08 ulps:
-   _ZGVsMxv_atan (0x1.000a7c56975e8p+0) got 0x1.922a3163e15c2p-1
-				       want 0x1.922a3163e15c4p-1.  */
+   z=1/x and shift = pi/2. Largest errors are close to 1.
+
+   The maximum observed error is 1.58 + 0.5 ULP:
+   _ZGVsMxv_atan (0x1.000a7c56975e8p+0)
+    got 0x1.922a3163e15c2p-1
+   want 0x1.922a3163e15c4p-1.  */
 svfloat64_t SV_NAME_D1 (atan) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
   svbool_t ptrue = svptrue_b64 ();
-  svuint64_t ix = svreinterpret_u64 (x);
-  svuint64_t sign = svand_x (pg, ix, SignMask);
 
   /* Argument reduction:
      y := arctan(x) for x < 1
      y := pi/2 + arctan(-1/x) for x > 1
      Hence, use z=-1/a if x>=1, otherwise z=a.  */
   svbool_t red = svacgt (pg, x, d->neg_one);
-  svfloat64_t z = svsel (red, svdiv_x (pg, sv_f64 (d->neg_one), x), x);
+  svfloat64_t z = x;
+  svfloat64_t shift = x;
 
-  /* Reuse of -1.0f to reduce constant loads,
-     We need a shift value of 1/2, which is created via -1 + (1 + 1/2).  */
-  svfloat64_t shift
-      = svadd_z (red, sv_f64 (d->neg_one), sv_f64 (d->shift_val));
+  if (svptest_any (pg, red))
+    {
+      svuint64_t ix = svreinterpret_u64 (x);
+      svuint64_t sign = svand_x (pg, ix, SignMask);
+      z = svsel (red, svdiv_x (pg, sv_f64 (d->neg_one), x), x);
 
-  /* Reinserts the sign bit of the argument to handle the case of x < -1.  */
-  shift = svreinterpret_f64 (sveor_x (pg, svreinterpret_u64 (shift), sign));
+      /* Reuse -1.0 to reduce constant loads.  */
+      shift = svadd_z (red, sv_f64 (d->neg_one), sv_f64 (d->shift_val));
+
+      /* Reinserts the sign bit of the argument to handle the case of x < -1.
+       */
+      shift
+	  = svreinterpret_f64 (sveor_x (pg, svreinterpret_u64 (shift), sign));
+    }
 
   /* Use split Estrin scheme for P(z^2) with deg(P)=19.  */
   svfloat64_t z2 = svmul_x (ptrue, z, z);
@@ -115,4 +123,6 @@ TEST_INTERVAL (SV_NAME_D1 (atan), 0.0, 1.0, 40000)
 TEST_INTERVAL (SV_NAME_D1 (atan), 1.0, 100.0, 40000)
 TEST_INTERVAL (SV_NAME_D1 (atan), 100, inf, 40000)
 TEST_INTERVAL (SV_NAME_D1 (atan), -0, -inf, 40000)
+TEST_CONTROL_VALUE (SV_NAME_D1 (atan), 0.5)
+TEST_CONTROL_VALUE (SV_NAME_D1 (atan), 1.5)
 CLOSE_SVE_ATTR
