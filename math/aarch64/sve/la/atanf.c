@@ -35,9 +35,10 @@ static const struct data
 /* Fast implementation of SVE atanf based on
    atan(x) ~ shift + z + z^3 * P(z^2) with reduction to [0,1] using
    z=-1/x and shift = pi/2.
-   Largest observed error is 2.12 ULP:
-   _ZGVsMxv_atanf (0x1.03d4cep+0) got 0x1.95ed3ap-1
-				 want 0x1.95ed36p-1.  */
+   The maximum observed error is 1.62 + 0.5 ULP:
+   _ZGVsMxv_atanf (0x1.03d4cep+0)
+    got 0x1.95ed3ap-1
+   want 0x1.95ed36p-1.  */
 svfloat32_t SV_NAME_F1 (atan) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
@@ -95,4 +96,6 @@ TEST_INTERVAL (SV_NAME_F1 (atan), 0.0, 1.0, 40000)
 TEST_INTERVAL (SV_NAME_F1 (atan), 1.0, 100.0, 40000)
 TEST_INTERVAL (SV_NAME_F1 (atan), 100, inf, 40000)
 TEST_INTERVAL (SV_NAME_F1 (atan), -0, -inf, 40000)
+TEST_CONTROL_VALUE (SV_NAME_F1 (atan), 0.5)
+TEST_CONTROL_VALUE (SV_NAME_F1 (atan), 1.5)
 CLOSE_SVE_ATTR
