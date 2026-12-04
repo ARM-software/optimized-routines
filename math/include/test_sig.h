@@ -13,10 +13,9 @@
 #define TEST_DECL_VH1(fun) VPCS_ATTR float16x8_t V_NAME_H1 (fun) (float16x8_t);
 #define TEST_DECL_VH2(fun)                                                    \
   VPCS_ATTR float16x8_t V_NAME_H2 (fun) (float16x8_t, float16x8_t);
-#define TEST_DECL_VF1(fun)                                                    \
-  float32x4_t VPCS_ATTR V_NAME_F1 (fun##f) (float32x4_t);
+#define TEST_DECL_VF1(fun) float32x4_t VPCS_ATTR V_NAME_F1 (fun) (float32x4_t);
 #define TEST_DECL_VF2(fun)                                                    \
-  float32x4_t VPCS_ATTR V_NAME_F2 (fun##f) (float32x4_t, float32x4_t);
+  float32x4_t VPCS_ATTR V_NAME_F2 (fun) (float32x4_t, float32x4_t);
 #define TEST_DECL_VD1(fun) VPCS_ATTR float64x2_t V_NAME_D1 (fun) (float64x2_t);
 #define TEST_DECL_VD2(fun)                                                    \
   VPCS_ATTR float64x2_t V_NAME_D2 (fun) (float64x2_t, float64x2_t);
