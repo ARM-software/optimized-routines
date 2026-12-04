@@ -36,9 +36,12 @@ static const struct data
 
 /* Fast implementation of vector atan.
    Based on atan(x) ~ shift + z + z^3 * P(z^2) with reduction to [0,1] using
-   z=1/x and shift = pi/2. Maximum observed error is 2.45 ulps:
-   _ZGVnN2v_atan (0x1.0008d737eb3e6p+0) got 0x1.92288c551a4c1p-1
-				       want 0x1.92288c551a4c3p-1.  */
+   z=1/x and shift = pi/2.
+
+   The maximum observed error is 1.95 + 0.5 ULP.
+   _ZGVnN2v_atan (0x1.0008d737eb3e6p+0)
+    got 0x1.92288c551a4c1p-1
+   want 0x1.92288c551a4c3p-1.  */
 float64x2_t VPCS_ATTR V_NAME_D1 (atan) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
@@ -51,28 +54,43 @@ float64x2_t VPCS_ATTR V_NAME_D1 (atan) (float64x2_t x)
   /* Small cases, infs and nans are supported by our approximation technique,
      but do not set fenv flags correctly. Only trigger special case if we need
      fenv.  */
-  uint64x2_t ix = vreinterpretq_u64_f64 (x);
-  uint64x2_t sign = vandq_u64 (ix, SignMask);
-
   /* Argument reduction:
      y := arctan(x) for x < 1
      y := pi/2 + arctan(-1/x) for x > 1
      Hence, use z=-1/a if x>=1, otherwise z=a.  */
   uint64x2_t red = vcagtq_f64 (x, v_f64 (-1.0));
-  /* Avoid dependency in abs(x) in division (and comparison).  */
-  float64x2_t z = vbslq_f64 (red, vdivq_f64 (v_f64 (-1.0), x), x);
 
-  float64x2_t shift = vreinterpretq_f64_u64 (
-      vandq_u64 (red, vreinterpretq_u64_f64 (d->pi_over_2)));
+  float64x2_t z, shift, z2, z4, z8;
 
-  /* Reinsert sign bit from argument into the shift value.  */
-  shift = vreinterpretq_f64_u64 (
-      veorq_u64 (vreinterpretq_u64_f64 (shift), sign));
+  /* Move the reduction out of the hot path.  */
+  if (v_any_u64 (red))
+    {
+      uint64x2_t sign = vandq_u64 (vreinterpretq_u64_f64 (x), SignMask);
+
+      /* Avoid dependency in abs(x) in division (and comparison).  */
+      z = vbslq_f64 (red, vdivq_f64 (v_f64 (-1.0), x), x);
+
+      shift = vreinterpretq_f64_u64 (
+	  vandq_u64 (red, vreinterpretq_u64_f64 (d->pi_over_2)));
+
+      /* Reinsert the sign bit from the argument into the shift value.  */
+      shift = vreinterpretq_f64_u64 (
+	  veorq_u64 (vreinterpretq_u64_f64 (shift), sign));
+      z2 = vmulq_f64 (z, z);
+      z4 = vmulq_f64 (z2, z2);
+      z8 = vmulq_f64 (z4, z4);
+    }
+  else
+    {
+      uint64x2_t sign = vandq_u64 (vreinterpretq_u64_f64 (x), SignMask);
+      z = x;
+      shift = vreinterpretq_f64_u64 (sign);
+      z2 = vmulq_f64 (z, z);
+      z4 = vmulq_f64 (z2, z2);
+      z8 = vmulq_f64 (z4, z4);
+    }
 
   /* Calculate polynomial approximation P(z^2) with deg(P)=19.  */
-  float64x2_t z2 = vmulq_f64 (z, z);
-  float64x2_t z4 = vmulq_f64 (z2, z2);
-  float64x2_t z8 = vmulq_f64 (z4, z4);
   float64x2_t z16 = vmulq_f64 (z8, z8);
 
   /* Order-7 Estrin.  */
@@ -117,3 +135,5 @@ TEST_INTERVAL (V_NAME_D1 (atan), 0x1p-30, 0x1p53, 900000)
 TEST_INTERVAL (V_NAME_D1 (atan), -0x1p-30, -0x1p53, 90000)
 TEST_INTERVAL (V_NAME_D1 (atan), 0x1p53, inf, 10000)
 TEST_INTERVAL (V_NAME_D1 (atan), -0x1p53, -inf, 1000)
+TEST_CONTROL_VALUE (V_NAME_D1 (atan), 0.5)
+TEST_CONTROL_VALUE (V_NAME_D1 (atan), 1.5)
