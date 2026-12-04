@@ -79,8 +79,6 @@ float16x8_t VPCS_ATTR FP16_ATTR NOINLINE V_NAME_H1 (cr_exp) (float16x8_t x)
   return vreinterpretq_f16_u16 (iy);
 }
 
-HALF_WIDTH_ALIAS_H1 (cr_exp)
-
 TEST_SIG (V, H, 1, cr_exp, -9.9, 9.9)
 TEST_ULP (V_NAME_H1 (cr_exp), 0.00)
 TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0, 0x1p-10, 5000)

@@ -92,8 +92,6 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cr_exp2) (float32x4_t x)
   return ret;
 }
 
-HALF_WIDTH_ALIAS_F1 (cr_exp2)
-
 TEST_SIG (V, F, 1, cr_exp2, -9.9, 9.9)
 TEST_ULP (V_NAME_F1 (cr_exp2), 0.00)
 TEST_INTERVAL (V_NAME_F1 (cr_exp2), 0, 0xffff0000, 10000)
