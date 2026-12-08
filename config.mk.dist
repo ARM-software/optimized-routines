@@ -132,6 +132,11 @@ endif
 math-cflags += -frounding-math -fexcess-precision=standard -fno-stack-protector
 math-cflags += -ffp-contract=fast -fno-math-errno
 
+# Avoid SLP vectorization of scalar table-index calculations with Clang.
+ifneq (,$(findstring clang version,$(shell $(CC) --version 2>/dev/null)))
+  math-cflags += -fno-slp-vectorize
+endif
+
 # If defined to 1, set errno in math functions according to ISO C.  Many math
 # libraries do not set errno, so this is 0 by default.  It may need to be
 # set to 1 if math.h has (math_errhandling & MATH_ERRNO) != 0.
