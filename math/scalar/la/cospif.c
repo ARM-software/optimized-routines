@@ -47,10 +47,11 @@ arm_math_cospif (float x)
     return 0;
 
   /* For very small inputs, squaring r causes underflow.
-     Values below this threshold can be approximated via cospi(x) ~= 1 -
-     (pi*x).  */
+     Forming 1 - pi * |x| could raise underflow if pi * |x| is subnormal.
+     Returning 1 - |x| rounds to 1 in round-to-nearest for |x| in this range,
+     and only raises inexact if x is non-zero.  */
   if (ax < 0x1p-31f)
-    return 1 - (C0 * x);
+    return 1 - ax;
 
   /* n = rint(|x|).  */
   float n = ax + Shift;
