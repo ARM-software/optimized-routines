@@ -117,18 +117,17 @@ svfloat32_t SV_NAME_F2 (powr) (svfloat32_t x, svfloat32_t y, const svbool_t pg)
   return ret;
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (SV_NAME_F2 (powr), 2.55)
 /* Add control lanes for normal, special and subnormal bases.  */
 TEST_CONTROL_VALUE (SV_NAME_F2 (powr), 1)
 TEST_CONTROL_VALUE (SV_NAME_F2 (powr), 0)
 TEST_CONTROL_VALUE (SV_NAME_F2 (powr), 0x1p-127)
 /* Wide intervals spanning the whole domain but shared between x and y.  */
-#  define SV_POWR_INTERVAL2(xlo, xhi, ylo, yhi, n)                            \
-    TEST_INTERVAL2 (SV_NAME_F2 (powr), xlo, xhi, ylo, yhi, n)                 \
-    TEST_INTERVAL2 (SV_NAME_F2 (powr), xlo, xhi, -ylo, -yhi, n)               \
-    TEST_INTERVAL2 (SV_NAME_F2 (powr), -xlo, -xhi, ylo, yhi, n)               \
-    TEST_INTERVAL2 (SV_NAME_F2 (powr), -xlo, -xhi, -ylo, -yhi, n)
+#define SV_POWR_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
+  TEST_INTERVAL2 (SV_NAME_F2 (powr), xlo, xhi, ylo, yhi, n)                   \
+  TEST_INTERVAL2 (SV_NAME_F2 (powr), xlo, xhi, -ylo, -yhi, n)                 \
+  TEST_INTERVAL2 (SV_NAME_F2 (powr), -xlo, -xhi, ylo, yhi, n)                 \
+  TEST_INTERVAL2 (SV_NAME_F2 (powr), -xlo, -xhi, -ylo, -yhi, n)
 SV_POWR_INTERVAL2 (0, 0x1p-126, 0, inf, 40000)
 SV_POWR_INTERVAL2 (0x1p-126, 1, 0, inf, 50000)
 SV_POWR_INTERVAL2 (1, inf, 0, inf, 50000)
@@ -139,17 +138,17 @@ SV_POWR_INTERVAL2 (0x1p-500, 0x1p500, 0x1p-1, 0x1p1, 10000)
 /* around estimated argmaxs of ULP error.  */
 SV_POWR_INTERVAL2 (0x1p-300, 0x1p-200, 0x1p-20, 0x1p-10, 10000)
 SV_POWR_INTERVAL2 (0x1p50, 0x1p100, 0x1p-20, 0x1p-10, 10000)
-#  define SV_POWR_SPECIALX(ylo, yhi, n)                                       \
-    SV_POWR_INTERVAL2 (0, 0, ylo, yhi, n)                                     \
-    SV_POWR_INTERVAL2 (1, 1, ylo, yhi, n)                                     \
-    SV_POWR_INTERVAL2 (inf, inf, ylo, yhi, n)                                 \
-    SV_POWR_INTERVAL2 (nan, nan, ylo, yhi, n)                                 \
-    SV_POWR_INTERVAL2 (0xffff0000, 0xffff0000, ylo, yhi, n)
-#  define SV_POWR_SPECIALY(xlo, xhi, n)                                       \
-    SV_POWR_INTERVAL2 (xlo, xhi, 0, 0, n)                                     \
-    SV_POWR_INTERVAL2 (xlo, xhi, inf, inf, n)                                 \
-    SV_POWR_INTERVAL2 (xlo, xhi, nan, nan, n)                                 \
-    SV_POWR_INTERVAL2 (xlo, xhi, 0xffff0000, 0xffff0000, n)
+#define SV_POWR_SPECIALX(ylo, yhi, n)                                         \
+  SV_POWR_INTERVAL2 (0, 0, ylo, yhi, n)                                       \
+  SV_POWR_INTERVAL2 (1, 1, ylo, yhi, n)                                       \
+  SV_POWR_INTERVAL2 (inf, inf, ylo, yhi, n)                                   \
+  SV_POWR_INTERVAL2 (nan, nan, ylo, yhi, n)                                   \
+  SV_POWR_INTERVAL2 (0xffff0000, 0xffff0000, ylo, yhi, n)
+#define SV_POWR_SPECIALY(xlo, xhi, n)                                         \
+  SV_POWR_INTERVAL2 (xlo, xhi, 0, 0, n)                                       \
+  SV_POWR_INTERVAL2 (xlo, xhi, inf, inf, n)                                   \
+  SV_POWR_INTERVAL2 (xlo, xhi, nan, nan, n)                                   \
+  SV_POWR_INTERVAL2 (xlo, xhi, 0xffff0000, 0xffff0000, n)
 /* x is 0, inf or nan. |y| is finite.  */
 SV_POWR_SPECIALX (0.0, inf, 1000)
 /* x is 0, inf or nan. |y| is special.  */
@@ -166,5 +165,4 @@ SV_POWR_SPECIALY (inf, inf, 1)
 SV_POWR_SPECIALY (0xffff0000, 0xffff0000, 1)
 /* x is negative.  */
 TEST_INTERVAL2 (SV_NAME_F2 (powr), -0.0, -inf, 0, 0xffff0000, 1000)
-#endif
 CLOSE_SVE_ATTR

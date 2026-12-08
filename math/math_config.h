@@ -682,46 +682,44 @@ extern const struct v_erfc_data
 /* Table with 4/PI to 192 bit precision.  */
 extern const uint32_t __inv_pio4[] HIDDEN;
 
-#if WANT_EXPERIMENTAL_MATH
-
-# define LOG1P_NCOEFFS 19
+#define LOG1P_NCOEFFS 19
 extern const struct log1p_data
 {
   double coeffs[LOG1P_NCOEFFS];
 } __log1p_data HIDDEN;
 
-# define LOG1PF_2U5
-# define LOG1PF_NCOEFFS 9
+#define LOG1PF_2U5
+#define LOG1PF_NCOEFFS 9
 extern const struct log1pf_data
 {
   float coeffs[LOG1PF_NCOEFFS];
 } __log1pf_data HIDDEN;
 
-# define ASINF_POLY_ORDER 4
+#define ASINF_POLY_ORDER 4
 extern const float __asinf_poly[ASINF_POLY_ORDER + 1] HIDDEN;
 
-# define ASIN_POLY_ORDER 11
+#define ASIN_POLY_ORDER 11
 extern const double __asin_poly[ASIN_POLY_ORDER + 1] HIDDEN;
 
-# define ASINHF_NCOEFFS 8
+#define ASINHF_NCOEFFS 8
 extern const struct asinhf_data
 {
   float coeffs[ASINHF_NCOEFFS];
 } __asinhf_data HIDDEN;
 
-# define ASINH_NCOEFFS 18
+#define ASINH_NCOEFFS 18
 extern const struct asinh_data
 {
   double poly[ASINH_NCOEFFS];
 } __asinh_data HIDDEN;
 
-# define ATAN_POLY_NCOEFFS 20
+#define ATAN_POLY_NCOEFFS 20
 extern const struct atan_poly_data
 {
   double poly[ATAN_POLY_NCOEFFS];
 } __atan_poly_data HIDDEN;
 
-# define ATANF_POLY_NCOEFFS 8
+#define ATANF_POLY_NCOEFFS 8
 extern const struct atanf_poly_data
 {
   float poly[ATANF_POLY_NCOEFFS];
@@ -739,8 +737,8 @@ extern const struct cbrt_data
   double table[5];
 } __cbrt_data HIDDEN;
 
-# define EXPF_TABLE_BITS 5
-# define EXPF_POLY_ORDER 3
+#define EXPF_TABLE_BITS 5
+#define EXPF_POLY_ORDER 3
 extern const struct expf_data
 {
   uint64_t tab[1 << EXPF_TABLE_BITS];
@@ -748,16 +746,16 @@ extern const struct expf_data
   double poly_scaled[EXPF_POLY_ORDER];
 } __expf_data ALIGN(16) HIDDEN;
 
-# define EXPM1F_POLY_ORDER 5
+#define EXPM1F_POLY_ORDER 5
 extern const float __expm1f_poly[EXPM1F_POLY_ORDER] HIDDEN;
 
-# define EXPM1_POLY_ORDER 11
+#define EXPM1_POLY_ORDER 11
 extern const double __expm1_poly[EXPM1_POLY_ORDER] HIDDEN;
 
 /* Data for low accuracy log10 (with 1/ln(10) included in coefficients).  */
-# define LOG10_TABLE_BITS 7
-# define LOG10_POLY_ORDER 6
-# define LOG10_POLY1_ORDER 12
+#define LOG10_TABLE_BITS 7
+#define LOG10_POLY_ORDER 6
+#define LOG10_POLY1_ORDER 12
 extern const struct log10_data
 {
   double ln2hi;
@@ -769,23 +767,21 @@ extern const struct log10_data
   {
     double invc, logc;
   } tab[1 << LOG10_TABLE_BITS];
-#  if !HAVE_FAST_FMA
+#if !HAVE_FAST_FMA
   struct
   {
     double chi, clo;
   } tab2[1 << LOG10_TABLE_BITS];
-#  endif
+#endif
 } __log10_data ALIGN(16) HIDDEN;
 
-# define TANF_P_POLY_NCOEFFS 6
+#define TANF_P_POLY_NCOEFFS 6
 /* cotan approach needs order 3 on [0, pi/4] to reach <3.5ulps.  */
-# define TANF_Q_POLY_NCOEFFS 4
+#define TANF_Q_POLY_NCOEFFS 4
 extern const struct tanf_poly_data
 {
   float poly_tan[TANF_P_POLY_NCOEFFS];
   float poly_cotan[TANF_Q_POLY_NCOEFFS];
 } __tanf_poly_data HIDDEN;
-
-#endif /* WANT_EXPERIMENTAL_MATH.  */
 
 #endif

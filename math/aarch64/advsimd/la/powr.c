@@ -136,15 +136,14 @@ float64x2_t VPCS_ATTR V_NAME_D2 (powr) (float64x2_t x, float64x2_t y)
   return v_pow_inline (x, y, d);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D2 (powr), 0.55)
-#  define V_POW_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
-    TEST_INTERVAL2 (V_NAME_D2 (powr), xlo, xhi, ylo, yhi, n)                  \
-    TEST_INTERVAL2 (V_NAME_D2 (powr), xlo, xhi, -ylo, -yhi, n)                \
-    TEST_INTERVAL2 (V_NAME_D2 (powr), -xlo, -xhi, ylo, yhi, n)                \
-    TEST_INTERVAL2 (V_NAME_D2 (powr), -xlo, -xhi, -ylo, -yhi, n)
-#  define EXPAND(str) str##000000000
-#  define SHL52(str) EXPAND (str)
+#define V_POW_INTERVAL2(xlo, xhi, ylo, yhi, n)                                \
+  TEST_INTERVAL2 (V_NAME_D2 (powr), xlo, xhi, ylo, yhi, n)                    \
+  TEST_INTERVAL2 (V_NAME_D2 (powr), xlo, xhi, -ylo, -yhi, n)                  \
+  TEST_INTERVAL2 (V_NAME_D2 (powr), -xlo, -xhi, ylo, yhi, n)                  \
+  TEST_INTERVAL2 (V_NAME_D2 (powr), -xlo, -xhi, -ylo, -yhi, n)
+#define EXPAND(str) str##000000000
+#define SHL52(str) EXPAND (str)
 /* Wide intervals spanning the whole domain.  */
 V_POW_INTERVAL2 (0, SHL52 (SmallPowX), 0, inf, 40000)
 V_POW_INTERVAL2 (SHL52 (SmallPowX), SHL52 (BigPowX), 0, inf, 40000)
@@ -163,17 +162,17 @@ V_POW_INTERVAL2 (0x1p50, 0x1p100, 0x1p-20, 0x1p-10, 10000)
 /* Common intervals with constrained signs.  */
 TEST_INTERVAL2 (V_NAME_D2 (powr), -0.0, -10.0, 0.0, 10.0, 10000)
 TEST_INTERVAL2 (V_NAME_D2 (powr), 0.0, 10.0, -0.0, -10.0, 10000)
-#  define V_POW_SPECIALX(ylo, yhi, n)                                         \
-    V_POW_INTERVAL2 (0, 0, ylo, yhi, n)                                       \
-    V_POW_INTERVAL2 (1, 1, ylo, yhi, n)                                       \
-    V_POW_INTERVAL2 (inf, inf, ylo, yhi, n)                                   \
-    V_POW_INTERVAL2 (nan, nan, ylo, yhi, n)                                   \
-    V_POW_INTERVAL2 (0xffff000000000000, 0xffff000000000000, ylo, yhi, n)
-#  define V_POW_SPECIALY(xlo, xhi, n)                                         \
-    V_POW_INTERVAL2 (xlo, xhi, 0, 0, n)                                       \
-    V_POW_INTERVAL2 (xlo, xhi, inf, inf, n)                                   \
-    V_POW_INTERVAL2 (xlo, xhi, nan, nan, n)                                   \
-    V_POW_INTERVAL2 (xlo, xhi, 0xffff000000000000, 0xffff000000000000, n)
+#define V_POW_SPECIALX(ylo, yhi, n)                                           \
+  V_POW_INTERVAL2 (0, 0, ylo, yhi, n)                                         \
+  V_POW_INTERVAL2 (1, 1, ylo, yhi, n)                                         \
+  V_POW_INTERVAL2 (inf, inf, ylo, yhi, n)                                     \
+  V_POW_INTERVAL2 (nan, nan, ylo, yhi, n)                                     \
+  V_POW_INTERVAL2 (0xffff000000000000, 0xffff000000000000, ylo, yhi, n)
+#define V_POW_SPECIALY(xlo, xhi, n)                                           \
+  V_POW_INTERVAL2 (xlo, xhi, 0, 0, n)                                         \
+  V_POW_INTERVAL2 (xlo, xhi, inf, inf, n)                                     \
+  V_POW_INTERVAL2 (xlo, xhi, nan, nan, n)                                     \
+  V_POW_INTERVAL2 (xlo, xhi, 0xffff000000000000, 0xffff000000000000, n)
 /* x is 0, inf or nan. |y| is finite.  */
 V_POW_SPECIALX (0.0, inf, 1000)
 /* x is 0, inf or nan. |y| is special.  */
@@ -190,4 +189,3 @@ V_POW_SPECIALY (inf, inf, 1)
 V_POW_SPECIALY (0xffff000000000000, 0xffff000000000000, 1)
 /* x is negative.  */
 TEST_INTERVAL2 (V_NAME_D2 (powr), -0.0, -inf, 0, 0xffff000000000000, 1000)
-#endif

@@ -39,7 +39,7 @@ const static struct tanpif_data
    tanpif(0x1.4bf948p-1) got -0x1.fcc9ep+0
 			want -0x1.fcc9e6p+0.  */
 float
-arm_math_tanpif (float x)
+tanpif (float x)
 {
   uint32_t xabs_12 = asuint (x) >> 20 & 0x7f8;
 
@@ -128,18 +128,8 @@ arm_math_tanpif (float x)
   return fmaf (scale, result, offset);
 }
 
-#if WANT_EXPERIMENTAL_MATH
-float
-tanpif (float x)
-{
-  return arm_math_tanpif (x);
-}
-#endif
-
-#if WANT_C23_TESTS
-TEST_ULP (arm_math_tanpif, 2.57)
-TEST_SYM_INTERVAL (arm_math_tanpif, 0, 0x1p-31f, 50000)
-TEST_SYM_INTERVAL (arm_math_tanpif, 0x1p-31f, 0.5, 100000)
-TEST_SYM_INTERVAL (arm_math_tanpif, 0.5, 0x1p23f, 100000)
-TEST_SYM_INTERVAL (arm_math_tanpif, 0x1p23f, inf, 100000)
-#endif
+TEST_ULP (tanpif, 2.57)
+TEST_SYM_INTERVAL (tanpif, 0, 0x1p-31f, 50000)
+TEST_SYM_INTERVAL (tanpif, 0x1p-31f, 0.5, 100000)
+TEST_SYM_INTERVAL (tanpif, 0.5, 0x1p23f, 100000)
+TEST_SYM_INTERVAL (tanpif, 0x1p23f, inf, 100000)

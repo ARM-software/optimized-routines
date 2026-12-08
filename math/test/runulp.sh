@@ -2,7 +2,7 @@
 
 # ULP error check script.
 #
-# Copyright (c) 2019-2025, Arm Limited.
+# Copyright (c) 2019-2026, Arm Limited.
 # SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 #set -x
@@ -61,7 +61,7 @@ check() {
 	$emu ./ulp -f -q "$@"
 }
 
-if [[ $WANT_EXPERIMENTAL_MATH -eq 1 ]] && [[ $WANT_SVE_TESTS -eq 1 ]] && [[ $USE_MPFR -eq 0 ]]; then
+if [[ $WANT_SVE_TESTS -eq 1 ]] && [[ $USE_MPFR -eq 0 ]]; then
     # No guarantees about powi accuracy, so regression-test for exactness
     # w.r.t. the custom reference impl in ulp_wrappers.h
     if [ -z "$FUNC" ] || [ "$FUNC" == "_ZGVsMxvv_powi" ]; then
@@ -98,7 +98,7 @@ do
     # Ignore fenv exceptions for vector routines, as well as a special exception for
     # scalar erfinv, and sincos.
     if [[ $F =~ _ZGV.* ]] || [[ $F =~ arm_math_(advsimd|sve).* ]] \
-    || [[ "$F" == "erfinv" ]] || [[ $F =~ arm_math_sincos.* ]]; then
+    || [[ "$F" == "erfinv" ]] || [[ $F =~ ^sincospi ]]; then
         t $F $LO $HI $N -z -f
     else
         t $F $LO $HI $N -z

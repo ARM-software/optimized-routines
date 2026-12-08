@@ -106,7 +106,6 @@ float64x2_t VPCS_ATTR V_NAME_D1 (atanpi) (float64x2_t x)
   return vfmaq_f64 (shift, z, y);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D1 (atanpi), 2.26)
 TEST_INTERVAL (V_NAME_D1 (atanpi), 0, 0x1p-30, 10000)
 TEST_INTERVAL (V_NAME_D1 (atanpi), -0, -0x1p-30, 1000)
@@ -114,4 +113,3 @@ TEST_INTERVAL (V_NAME_D1 (atanpi), 0x1p-30, 0x1p53, 900000)
 TEST_INTERVAL (V_NAME_D1 (atanpi), -0x1p-30, -0x1p53, 90000)
 TEST_INTERVAL (V_NAME_D1 (atanpi), 0x1p53, inf, 10000)
 TEST_INTERVAL (V_NAME_D1 (atanpi), -0x1p53, -inf, 1000)
-#endif

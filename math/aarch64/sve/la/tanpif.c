@@ -57,11 +57,9 @@ svfloat32_t SV_NAME_F1 (tanpi) (svfloat32_t x, const svbool_t pg)
   return svreinterpret_f32 (svorr_x (pg, svreinterpret_u32 (y), sign));
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (SV_NAME_F1 (tanpi), 2.84)
 TEST_SYM_INTERVAL (SV_NAME_F1 (tanpi), 0, 0x1p-31, 50000)
 TEST_SYM_INTERVAL (SV_NAME_F1 (tanpi), 0x1p-31, 0.5, 100000)
 TEST_SYM_INTERVAL (SV_NAME_F1 (tanpi), 0.5, 0x1p23f, 100000)
 TEST_SYM_INTERVAL (SV_NAME_F1 (tanpi), 0x1p23f, inf, 100000)
-#endif
 CLOSE_SVE_ATTR

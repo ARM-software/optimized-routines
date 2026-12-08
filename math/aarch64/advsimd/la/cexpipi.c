@@ -24,14 +24,12 @@ _ZGVnN2v_cexpipi (float64x2_t x)
   return v_sincospi_inline (x);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (_ZGVnN2v_cexpipi_sin, 2.59)
 TEST_ULP (_ZGVnN2v_cexpipi_cos, 2.66)
-#  define V_CEXPIPI_INTERVAL(lo, hi, n)                                       \
-    TEST_INTERVAL (_ZGVnN2v_cexpipi_sin, lo, hi, n)                           \
-    TEST_INTERVAL (_ZGVnN2v_cexpipi_cos, lo, hi, n)
+#define V_CEXPIPI_INTERVAL(lo, hi, n)                                         \
+  TEST_INTERVAL (_ZGVnN2v_cexpipi_sin, lo, hi, n)                             \
+  TEST_INTERVAL (_ZGVnN2v_cexpipi_cos, lo, hi, n)
 V_CEXPIPI_INTERVAL (0, 0x1p23, 500000)
 V_CEXPIPI_INTERVAL (-0, -0x1p23, 500000)
 V_CEXPIPI_INTERVAL (0x1p23, inf, 10000)
 V_CEXPIPI_INTERVAL (-0x1p23, -inf, 10000)
-#endif

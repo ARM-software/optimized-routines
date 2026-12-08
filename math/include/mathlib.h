@@ -8,17 +8,8 @@
 #ifndef _MATHLIB_H
 #define _MATHLIB_H
 
-#if __aarch64__
-/* Low-accuracy scalar implementations of C23 routines.  */
-float arm_math_cospif (float);
-double arm_math_cospi (double);
-float arm_math_sinpif (float);
-double arm_math_sinpi (double);
-float arm_math_tanpif (float);
-double arm_math_tanpi (double);
-void arm_math_sincospif (float, float *, float *);
-void arm_math_sincospi (double, double *, double *);
-#endif
+void sincospif (float, float *, float *);
+void sincospi (double, double *, double *);
 
 /* SIMD declaration for autovectorisation with fast-math enabled. Only GCC is
    supported, and vector routines are only supported on Linux on AArch64.  */
@@ -28,8 +19,6 @@ void arm_math_sincospi (double, double *, double *);
 #else
 #  define DECL_SIMD_aarch64
 #endif
-
-#if WANT_EXPERIMENTAL_MATH
 
 float arm_math_erff (float);
 DECL_SIMD_aarch64 float cospif (float);
@@ -45,11 +34,8 @@ DECL_SIMD_aarch64 double tanpi (double);
 
 long double erfinvl (long double);
 
-#endif
-
-/* Note these routines may not be provided by AOR (some are only available with
-   WANT_EXPERIMENTAL_MATH, some are not provided at all. Redeclare them here to
-   add vector annotations.  */
+/* Some routines are not provided by AOR on every target.
+   Redeclare them here to add vector annotations.  */
 DECL_SIMD_aarch64 float acosf (float);
 DECL_SIMD_aarch64 float acoshf (float);
 DECL_SIMD_aarch64 float asinf (float);
@@ -108,7 +94,7 @@ DECL_SIMD_aarch64 double tanh (double);
 #if __aarch64__ && __linux__
 # include <arm_neon.h>
 # undef __vpcs
-# define __vpcs __attribute__((__aarch64_vector_pcs__))
+# define __vpcs __attribute__ ((__aarch64_vector_pcs__))
 
 __vpcs float16x8_t _ZGVnN8v_cr_expf16 (float16x8_t);
 
@@ -133,6 +119,7 @@ __vpcs float32x4_t _ZGVnN4v_cr_expf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_cr_sinf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_erfcf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_erff (float32x4_t);
+__vpcs float32x4_t _ZGVnN4v_erfinvf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_exp10f (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_exp2f (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_exp2f_1u (float32x4_t);
@@ -184,6 +171,7 @@ __vpcs float64x2_t _ZGVnN2v_cosh (float64x2_t);
 __vpcs float64x2_t _ZGVnN2v_cospi (float64x2_t);
 __vpcs float64x2_t _ZGVnN2v_erf (float64x2_t);
 __vpcs float64x2_t _ZGVnN2v_erfc (float64x2_t);
+__vpcs float64x2_t _ZGVnN2v_erfinv (float64x2_t);
 __vpcs float64x2_t _ZGVnN2v_exp (float64x2_t);
 __vpcs float64x2_t _ZGVnN2v_exp10 (float64x2_t);
 __vpcs float64x2_t _ZGVnN2v_exp10m1 (float64x2_t);
@@ -218,14 +206,10 @@ __vpcs float64x2x2_t _ZGVnN2v_sincospi_stret (float64x2_t);
 __vpcs void _ZGVnN2vl8l8_sincos (float64x2_t, double *, double *);
 __vpcs void _ZGVnN2vl8l8_sincospi (float64x2_t, double *, double *);
 
-# if WANT_EXPERIMENTAL_MATH
 __vpcs float32x4_t arm_math_advsimd_fast_cosf (float32x4_t);
-__vpcs float32x4_t arm_math_advsimd_fast_sinf (float32x4_t);
-__vpcs float32x4_t arm_math_advsimd_fast_powf (float32x4_t, float32x4_t);
 __vpcs float32x4_t arm_math_advsimd_fast_expf (float32x4_t);
-__vpcs float32x4_t _ZGVnN4v_erfinvf (float32x4_t);
-__vpcs float64x2_t _ZGVnN2v_erfinv (float64x2_t);
-# endif
+__vpcs float32x4_t arm_math_advsimd_fast_powf (float32x4_t, float32x4_t);
+__vpcs float32x4_t arm_math_advsimd_fast_sinf (float32x4_t);
 
 #  include <arm_sve.h>
 svfloat16_t _ZGVsMxv_expf16_1u (svfloat16_t, svbool_t);
@@ -245,6 +229,7 @@ svfloat32_t _ZGVsMxv_coshf (svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxv_cospif (svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxv_erfcf (svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxv_erff (svfloat32_t, svbool_t);
+svfloat32_t _ZGVsMxv_erfinvf (svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxv_exp10f (svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxv_exp2f (svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxv_expf (svfloat32_t, svbool_t);
@@ -270,6 +255,7 @@ svfloat32_t _ZGVsMxvv_atan2pif (svfloat32_t, svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxvv_hypotf (svfloat32_t, svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxvv_powrf (svfloat32_t, svfloat32_t, svbool_t);
 svfloat32_t _ZGVsMxvv_powf (svfloat32_t, svfloat32_t, svbool_t);
+svfloat32_t _ZGVsMxvv_powi (svfloat32_t, svint32_t, svbool_t);
 svfloat32x2_t _ZGVsMxv_cexpif (svfloat32_t, svbool_t);
 svfloat32x2_t _ZGVsMxv_cexpipif (svfloat32_t, svbool_t);
 svfloat32x2_t _ZGVsMxv_modff_stret (svfloat32_t, svbool_t);
@@ -293,6 +279,7 @@ svfloat64_t _ZGVsMxv_cosh (svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxv_cospi (svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxv_erf (svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxv_erfc (svfloat64_t, svbool_t);
+svfloat64_t _ZGVsMxv_erfinv (svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxv_exp (svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxv_exp10 (svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxv_exp10m1 (svfloat64_t, svbool_t);
@@ -317,6 +304,7 @@ svfloat64_t _ZGVsMxvv_atan2 (svfloat64_t, svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxvv_atan2pi (svfloat64_t, svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxvv_hypot (svfloat64_t, svfloat64_t, svbool_t);
 svfloat64_t _ZGVsMxvv_pow (svfloat64_t, svfloat64_t, svbool_t);
+svfloat64_t _ZGVsMxvv_powk (svfloat64_t, svint64_t, svbool_t);
 svfloat64_t _ZGVsMxvv_powr (svfloat64_t, svfloat64_t, svbool_t);
 svfloat64x2_t _ZGVsMxv_cexpi (svfloat64_t, svbool_t);
 svfloat64x2_t _ZGVsMxv_cexpipi (svfloat64_t, svbool_t);
@@ -326,19 +314,11 @@ svfloat64x2_t _ZGVsMxv_sincospi_stret (svfloat64_t, svbool_t);
 void _ZGVsMxvl8l8_sincos (svfloat64_t, double *, double *, svbool_t);
 void _ZGVsMxvl8l8_sincospi (svfloat64_t, double *, double *, svbool_t);
 
-#  if WANT_EXPERIMENTAL_MATH
-
 svfloat32_t arm_math_sve_fast_cosf (svfloat32_t, svbool_t);
-svfloat32_t arm_math_sve_fast_sinf (svfloat32_t, svbool_t);
-svfloat32_t arm_math_sve_fast_powf (svfloat32_t, svfloat32_t, svbool_t);
 svfloat32_t arm_math_sve_fast_expf (svfloat32_t, svbool_t);
-svfloat32_t _ZGVsMxv_erfinvf (svfloat32_t, svbool_t);
-svfloat32_t _ZGVsMxvv_powi (svfloat32_t, svint32_t, svbool_t);
+svfloat32_t arm_math_sve_fast_powf (svfloat32_t, svfloat32_t, svbool_t);
+svfloat32_t arm_math_sve_fast_sinf (svfloat32_t, svbool_t);
 
-svfloat64_t _ZGVsMxvv_powk (svfloat64_t, svint64_t, svbool_t);
-svfloat64_t _ZGVsMxv_erfinv (svfloat64_t, svbool_t);
-
-# endif
 #endif
 
 #endif

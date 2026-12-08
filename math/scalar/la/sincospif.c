@@ -60,7 +60,7 @@ checkint (uint32_t iy)
    Maximum error for cos: 3.18 ULP:
       sincospif_cos(0x1.d341a8p-5) got 0x1.f7cd56p-1 want 0x1.f7cd5p-1.  */
 void
-arm_math_sincospif (float x, float *out_sin, float *out_cos)
+sincospif (float x, float *out_sin, float *out_cos)
 {
 
   const struct sincospif_data *d = ptr_barrier (&sincospif_data);
@@ -130,14 +130,12 @@ arm_math_sincospif (float x, float *out_sin, float *out_cos)
     }
 }
 
-#if WANT_C23_TESTS
-TEST_ULP (arm_math_sincospif_sin, 2.54)
-TEST_ULP (arm_math_sincospif_cos, 2.68)
-#  define SINCOSPIF_INTERVAL(lo, hi, n)                                       \
-    TEST_SYM_INTERVAL (arm_math_sincospif_sin, lo, hi, n)                     \
-    TEST_SYM_INTERVAL (arm_math_sincospif_cos, lo, hi, n)
+TEST_ULP (sincospif_sin, 2.54)
+TEST_ULP (sincospif_cos, 2.68)
+#define SINCOSPIF_INTERVAL(lo, hi, n)                                         \
+  TEST_SYM_INTERVAL (sincospif_sin, lo, hi, n)                                \
+  TEST_SYM_INTERVAL (sincospif_cos, lo, hi, n)
 SINCOSPIF_INTERVAL (0, 0x1p-31, 10000)
 SINCOSPIF_INTERVAL (0x1p-31, 1, 50000)
 SINCOSPIF_INTERVAL (1, 0x1p22f, 50000)
 SINCOSPIF_INTERVAL (0x1p22f, inf, 10000)
-#endif

@@ -31,7 +31,7 @@ special_case (float64x2_t x, float64x2_t y, uint64x2_t odd, uint64x2_t cmp)
 {
   /* Fall back to scalar code.  */
   y = vreinterpretq_f64_u64 (veorq_u64 (vreinterpretq_u64_f64 (y), odd));
-  return v_call_f64 (arm_math_cospi, x, y, cmp);
+  return v_call_f64 (cospi, x, y, cmp);
 }
 
 /* Approximation for vector double-precision cospi(x).
@@ -64,10 +64,8 @@ float64x2_t VPCS_ATTR V_NAME_D1 (cospi) (float64x2_t x)
   return vreinterpretq_f64_u64 (veorq_u64 (vreinterpretq_u64_f64 (y), odd));
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D1 (cospi), 2.56)
 TEST_SYM_INTERVAL (V_NAME_D1 (cospi), 0, 0x1p-63, 5000)
 TEST_SYM_INTERVAL (V_NAME_D1 (cospi), 0x1p-63, 0.5, 10000)
 TEST_SYM_INTERVAL (V_NAME_D1 (cospi), 0.5, 0x1p51, 10000)
 TEST_SYM_INTERVAL (V_NAME_D1 (cospi), 0x1p51, inf, 10000)
-#endif

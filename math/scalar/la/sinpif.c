@@ -25,7 +25,7 @@
    sinpif(0x1.d062b6p-2) got 0x1.fa8c06p-1
 			want 0x1.fa8c02p-1.  */
 float
-arm_math_sinpif (float x)
+sinpif (float x)
 {
   if (isinf (x) || isnan (x))
     return __math_invalidf (x);
@@ -75,18 +75,8 @@ arm_math_sinpif (float x)
   return asfloat (asuint (y * r) ^ sign);
 }
 
-#if WANT_EXPERIMENTAL_MATH
-float
-sinpif (float x)
-{
-  return arm_math_sinpif (x);
-}
-#endif
-
-#if WANT_C23_TESTS
-TEST_ULP (arm_math_sinpif, 1.99)
-TEST_SYM_INTERVAL (arm_math_sinpif, 0, 0x1p-31, 5000)
-TEST_SYM_INTERVAL (arm_math_sinpif, 0x1p-31, 0.5, 10000)
-TEST_SYM_INTERVAL (arm_math_sinpif, 0.5, 0x1p22f, 10000)
-TEST_SYM_INTERVAL (arm_math_sinpif, 0x1p22f, inf, 10000)
-#endif
+TEST_ULP (sinpif, 1.99)
+TEST_SYM_INTERVAL (sinpif, 0, 0x1p-31, 5000)
+TEST_SYM_INTERVAL (sinpif, 0x1p-31, 0.5, 10000)
+TEST_SYM_INTERVAL (sinpif, 0.5, 0x1p22f, 10000)
+TEST_SYM_INTERVAL (sinpif, 0x1p22f, inf, 10000)

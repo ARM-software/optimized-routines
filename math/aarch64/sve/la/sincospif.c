@@ -27,15 +27,13 @@ _ZGVsMxvl4l4_sincospif (svfloat32_t x, float *out_sin, float *out_cos,
   svst1 (pg, out_cos, svget2 (sc, 1));
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (_ZGVsMxvl4l4_sincospif_sin, 2.54)
 TEST_ULP (_ZGVsMxvl4l4_sincospif_cos, 2.68)
-#  define SV_SINCOSPIF_INTERVAL(lo, hi, n)                                    \
-    TEST_SYM_INTERVAL (_ZGVsMxvl4l4_sincospif_sin, lo, hi, n)                 \
-    TEST_SYM_INTERVAL (_ZGVsMxvl4l4_sincospif_cos, lo, hi, n)
+#define SV_SINCOSPIF_INTERVAL(lo, hi, n)                                      \
+  TEST_SYM_INTERVAL (_ZGVsMxvl4l4_sincospif_sin, lo, hi, n)                   \
+  TEST_SYM_INTERVAL (_ZGVsMxvl4l4_sincospif_cos, lo, hi, n)
 SV_SINCOSPIF_INTERVAL (0, 0x1p-31, 10000)
 SV_SINCOSPIF_INTERVAL (0x1p-31, 0.5, 50000)
 SV_SINCOSPIF_INTERVAL (0.5, 0x1p31, 50000)
 SV_SINCOSPIF_INTERVAL (0x1p31, inf, 10000)
-#endif
 CLOSE_SVE_ATTR

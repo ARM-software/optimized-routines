@@ -113,11 +113,9 @@ svfloat32_t SV_NAME_F1 (log10p1) (svfloat32_t x, const svbool_t pg)
   return svmla_x (pg, scaled_c1, m2, p);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (SV_NAME_F1 (log10p1), 2.90)
 TEST_SYM_INTERVAL (SV_NAME_F1 (log10p1), 0.0, 0x1p-23, 30000)
 TEST_SYM_INTERVAL (SV_NAME_F1 (log10p1), 0x1p-23, 1, 50000)
 TEST_INTERVAL (SV_NAME_F1 (log10p1), 1, inf, 50000)
 TEST_INTERVAL (SV_NAME_F1 (log10p1), -1.0, -inf, 1000)
-#endif
 CLOSE_SVE_ATTR

@@ -5,7 +5,6 @@
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
  */
 
-#if WANT_EXPERIMENTAL_MATH
 #ifndef M_PIl
 #  define M_PIl 3.141592653589793238462643383279502884l
 #endif
@@ -39,7 +38,6 @@ powi_wrap (double x)
 {
   return __builtin_powi (x, (int) round (x));
 }
-#endif /* WANT_EXPERIMENTAL_MATH.  */
 
 static double
 lgamma_r_wrap (double x)
@@ -55,7 +53,7 @@ lgamma_r_wrap (double x)
 static float
 lgammaf_r_wrap (float x)
 {
-#if defined (__APPLE__) || defined (_WIN32)
+#if defined(__APPLE__) || defined(_WIN32)
   return lgammaf (x);
 #else
   int sign;
@@ -65,7 +63,6 @@ lgammaf_r_wrap (float x)
 
 #if __aarch64__ && __linux__
 
-#if WANT_C23_TESTS
 __vpcs static float32x4_t
 _Z_sincospif_wrap (float32x4_t x)
 {
@@ -109,7 +106,6 @@ _Z_sincospi_stret_wrap (float64x2_t x)
   float64x2x2_t sc = _ZGVnN2v_sincospi_stret (x);
   return sc.val[0] + sc.val[1];
 }
-#endif
 
 __vpcs static float64x2_t
 _Z_atan2_wrap (float64x2_t x)
@@ -293,8 +289,6 @@ _Z_sincos_stret_wrap (float64x2_t x)
   return sc.val[0] + sc.val[1];
 }
 
-# if WANT_EXPERIMENTAL_MATH
-
 __vpcs static float32x4_t
 xy_Z_fast_powf (float32x4_t x)
 {
@@ -312,8 +306,6 @@ y_Z_fast_powf (float32x4_t x)
 {
   return arm_math_advsimd_fast_powf (vdupq_n_f32 (2.34), x);
 }
-
-# endif
 
 #endif
 
@@ -427,7 +419,6 @@ y_Z_sv_powr (svfloat64_t x, svbool_t pg)
   return _ZGVsMxvv_powr (svdup_f64 (2.34), x, pg);
 }
 
-#if WANT_C23_TESTS
 static svfloat32_t
 _Z_sv_sincospif_wrap (svfloat32_t x, svbool_t pg)
 {
@@ -471,7 +462,6 @@ _Z_sv_sincospi_stret_wrap (svfloat64_t x, svbool_t pg)
   svfloat64x2_t sc = _ZGVsMxv_sincospi_stret (x, pg);
   return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
 }
-#endif
 
 static svfloat32_t
 _Z_sv_modff_wrap (svfloat32_t x, svbool_t pg)
@@ -547,8 +537,6 @@ _Z_sv_sincos_stret_wrap (svfloat64_t x, svbool_t pg)
   return svadd_x (pg, svget2 (sc, 0), svget2 (sc, 1));
 }
 
-# if WANT_EXPERIMENTAL_MATH
-
 static svfloat32_t
 xy_Z_sv_fast_powf (svfloat32_t x, svbool_t pg)
 {
@@ -579,16 +567,13 @@ _Z_sv_powk_wrap (svfloat64_t x, svbool_t pg)
   return _ZGVsMxvv_powk (x, svcvt_s64_f64_x (pg, x), pg);
 }
 
-# endif
-
 #endif
 
-#if __aarch64__ && WANT_C23_TESTS
 static float
 sincospif_wrap (float x)
 {
   float s, c;
-  arm_math_sincospif (x, &s, &c);
+  sincospif (x, &s, &c);
   return s + c;
 }
 
@@ -596,10 +581,9 @@ static double
 sincospi_wrap (double x)
 {
   double s, c;
-  arm_math_sincospi (x, &s, &c);
+  sincospi (x, &s, &c);
   return s + c;
 }
-#endif
 
 static double
 xypow (double x)

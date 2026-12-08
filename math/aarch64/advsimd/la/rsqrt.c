@@ -72,11 +72,9 @@ float64x2_t VPCS_ATTR V_NAME_D1 (rsqrt) (float64x2_t x)
   return inline_rsqrt (x);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D1 (rsqrt), 1.95)
 TEST_SYM_INTERVAL (V_NAME_D1 (rsqrt), 0, 1, 5000)
 TEST_SYM_INTERVAL (V_NAME_D1 (rsqrt), 1, 100, 5000)
 TEST_INTERVAL (V_NAME_D1 (rsqrt), 0, 0x1p-1021, 5000)
 TEST_INTERVAL (V_NAME_D1 (rsqrt), 100, inf, 5000)
 TEST_INTERVAL (V_NAME_D1 (rsqrt), -100, -inf, 5000)
-#endif

@@ -76,12 +76,10 @@ svfloat32_t SV_NAME_F1 (asinpi) (svfloat32_t x, const svbool_t pg)
   return svreinterpret_f32 (sveor_x (pg, svreinterpret_u32 (y), sign));
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (SV_NAME_F1 (asinpi), 2.96)
 TEST_INTERVAL (SV_NAME_F1 (asinpi), 0, 0.5, 50000)
 TEST_INTERVAL (SV_NAME_F1 (asinpi), 0.5, 1.0, 50000)
 TEST_INTERVAL (SV_NAME_F1 (asinpi), 1.0, 0x1p11, 50000)
 TEST_INTERVAL (SV_NAME_F1 (asinpi), 0x1p11, inf, 20000)
 TEST_INTERVAL (SV_NAME_F1 (asinpi), -0, -inf, 20000)
-#endif
 CLOSE_SVE_ATTR

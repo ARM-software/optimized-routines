@@ -28,14 +28,12 @@ _ZGVnN2vl8l8_sincospi (float64x2_t x, double *out_sin, double *out_cos)
   vst1q_f64 (out_cos, sc.val[1]);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (_ZGVnN2vl8l8_sincospi_sin, 2.59)
 TEST_ULP (_ZGVnN2vl8l8_sincospi_cos, 2.66)
-#  define V_SINCOSPI_INTERVAL(lo, hi, n)                                      \
-    TEST_SYM_INTERVAL (_ZGVnN2vl8l8_sincospi_sin, lo, hi, n)                  \
-    TEST_SYM_INTERVAL (_ZGVnN2vl8l8_sincospi_cos, lo, hi, n)
+#define V_SINCOSPI_INTERVAL(lo, hi, n)                                        \
+  TEST_SYM_INTERVAL (_ZGVnN2vl8l8_sincospi_sin, lo, hi, n)                    \
+  TEST_SYM_INTERVAL (_ZGVnN2vl8l8_sincospi_cos, lo, hi, n)
 V_SINCOSPI_INTERVAL (0, 0x1p-63, 10000)
 V_SINCOSPI_INTERVAL (0x1p-63, 0.5, 50000)
 V_SINCOSPI_INTERVAL (0.5, 0x1p63, 50000)
 V_SINCOSPI_INTERVAL (0x1p63, inf, 10000)
-#endif

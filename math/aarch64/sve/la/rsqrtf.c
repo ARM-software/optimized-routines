@@ -67,12 +67,10 @@ svfloat32_t SV_NAME_F1 (rsqrt) (svfloat32_t x, svbool_t pg)
   return inline_rsqrt (x);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (SV_NAME_F1 (rsqrt), 1.97)
 TEST_SYM_INTERVAL (SV_NAME_F1 (rsqrt), 0, 1, 5000)
 TEST_SYM_INTERVAL (SV_NAME_F1 (rsqrt), 1, 100, 5000)
 TEST_INTERVAL (SV_NAME_F1 (rsqrt), 0, 0x1p-128f, 5000)
 TEST_INTERVAL (SV_NAME_F1 (rsqrt), 100, inf, 5000)
 TEST_INTERVAL (SV_NAME_F1 (rsqrt), -100, -inf, 5000)
-#endif
 CLOSE_SVE_ATTR

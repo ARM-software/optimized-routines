@@ -106,10 +106,8 @@ float64x2_t VPCS_ATTR NOINLINE V_NAME_D1 (acospi) (float64x2_t x)
   return vfmsq_f64 (add, mul, y);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D1 (acospi), 2.05)
 TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0, 0x1p-31, 5000)
 TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0x1p-31, 0.5, 10000)
 TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0.5, 0x1p32f, 10000)
 TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0x1p32f, inf, 10000)
-#endif

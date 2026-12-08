@@ -25,14 +25,12 @@ _ZGVnN4vl4l4_sincospif (float32x4_t x, float *out_sin, float *out_cos)
   vst1q_f32 (out_cos, sc.val[1]);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (_ZGVnN4vl4l4_sincospif_sin, 2.54)
 TEST_ULP (_ZGVnN4vl4l4_sincospif_cos, 2.68)
-#  define V_SINCOSPIF_INTERVAL(lo, hi, n)                                     \
-    TEST_SYM_INTERVAL (_ZGVnN4vl4l4_sincospif_sin, lo, hi, n)                 \
-    TEST_SYM_INTERVAL (_ZGVnN4vl4l4_sincospif_cos, lo, hi, n)
+#define V_SINCOSPIF_INTERVAL(lo, hi, n)                                       \
+  TEST_SYM_INTERVAL (_ZGVnN4vl4l4_sincospif_sin, lo, hi, n)                   \
+  TEST_SYM_INTERVAL (_ZGVnN4vl4l4_sincospif_cos, lo, hi, n)
 V_SINCOSPIF_INTERVAL (0, 0x1p-63, 10000)
 V_SINCOSPIF_INTERVAL (0x1p-63, 0.5, 50000)
 V_SINCOSPIF_INTERVAL (0.5, 0x1p31, 50000)
 V_SINCOSPIF_INTERVAL (0x1p31, inf, 10000)
-#endif

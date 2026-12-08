@@ -29,7 +29,7 @@ static const double poly[]
    cospi(0x1.160b129300112p-21) got 0x1.fffffffffd16bp-1
 			       want 0x1.fffffffffd16ep-1.  */
 double
-arm_math_cospi (double x)
+cospi (double x)
 {
   if (isinf (x) || isnan (x))
     return __math_invalid (x);
@@ -81,18 +81,8 @@ arm_math_cospi (double x)
   return asdouble (asuint64 (y) ^ sign);
 }
 
-#if WANT_EXPERIMENTAL_MATH
-double
-cospi (double x)
-{
-  return arm_math_cospi (x);
-}
-#endif
-
-#if WANT_C23_TESTS
-TEST_ULP (arm_math_cospi, 2.63)
-TEST_SYM_INTERVAL (arm_math_cospi, 0, 0x1p-63, 5000)
-TEST_SYM_INTERVAL (arm_math_cospi, 0x1p-63, 0.5, 10000)
-TEST_SYM_INTERVAL (arm_math_cospi, 0.5, 0x1p51f, 10000)
-TEST_SYM_INTERVAL (arm_math_cospi, 0x1p51f, inf, 10000)
-#endif
+TEST_ULP (cospi, 2.63)
+TEST_SYM_INTERVAL (cospi, 0, 0x1p-63, 5000)
+TEST_SYM_INTERVAL (cospi, 0x1p-63, 0.5, 10000)
+TEST_SYM_INTERVAL (cospi, 0.5, 0x1p51f, 10000)
+TEST_SYM_INTERVAL (cospi, 0x1p51f, inf, 10000)

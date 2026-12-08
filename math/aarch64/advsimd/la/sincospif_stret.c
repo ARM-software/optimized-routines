@@ -26,12 +26,11 @@ _ZGVnN4v_sincospif_stret (float32x4_t x)
   return v_sincospif_inline (x);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (_ZGVnN4v_sincospif_stret_sin, 2.54)
 TEST_ULP (_ZGVnN4v_sincospif_stret_cos, 2.68)
-#  define V_SINCOSPIF_STRET_INTERVAL(lo, hi, n)                               \
-    TEST_INTERVAL (_ZGVnN4v_sincospif_stret_sin, lo, hi, n)                   \
-    TEST_INTERVAL (_ZGVnN4v_sincospif_stret_cos, lo, hi, n)
+#define V_SINCOSPIF_STRET_INTERVAL(lo, hi, n)                                 \
+  TEST_INTERVAL (_ZGVnN4v_sincospif_stret_sin, lo, hi, n)                     \
+  TEST_INTERVAL (_ZGVnN4v_sincospif_stret_cos, lo, hi, n)
 V_SINCOSPIF_STRET_INTERVAL (0, 0, 1)
 V_SINCOSPIF_STRET_INTERVAL (-0, -0, 1)
 V_SINCOSPIF_STRET_INTERVAL (0.25, 0.25, 1)
@@ -49,4 +48,3 @@ V_SINCOSPIF_STRET_INTERVAL (0, 0x1p20, 500000)
 V_SINCOSPIF_STRET_INTERVAL (-0, -0x1p20, 500000)
 V_SINCOSPIF_STRET_INTERVAL (0x1p20, inf, 10000)
 V_SINCOSPIF_STRET_INTERVAL (-0x1p20, -inf, 10000)
-#endif

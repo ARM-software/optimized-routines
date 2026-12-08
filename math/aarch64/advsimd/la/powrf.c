@@ -121,13 +121,12 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (powr) (float32x4_t x, float32x4_t y)
 
 HALF_WIDTH_ALIAS_F2 (powr)
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_F2 (powr), 2.08)
-#  define V_POWRF_INTERVAL2(xlo, xhi, ylo, yhi, n)                            \
-    TEST_INTERVAL2 (V_NAME_F2 (powr), xlo, xhi, ylo, yhi, n)                  \
-    TEST_INTERVAL2 (V_NAME_F2 (powr), xlo, xhi, -ylo, -yhi, n)                \
-    TEST_INTERVAL2 (V_NAME_F2 (powr), -xlo, -xhi, ylo, yhi, n)                \
-    TEST_INTERVAL2 (V_NAME_F2 (powr), -xlo, -xhi, -ylo, -yhi, n)
+#define V_POWRF_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
+  TEST_INTERVAL2 (V_NAME_F2 (powr), xlo, xhi, ylo, yhi, n)                    \
+  TEST_INTERVAL2 (V_NAME_F2 (powr), xlo, xhi, -ylo, -yhi, n)                  \
+  TEST_INTERVAL2 (V_NAME_F2 (powr), -xlo, -xhi, ylo, yhi, n)                  \
+  TEST_INTERVAL2 (V_NAME_F2 (powr), -xlo, -xhi, -ylo, -yhi, n)
 /* Wide intervals spanning the whole domain.  */
 V_POWRF_INTERVAL2 (0, 0x1p-126, 0, inf, 40000)
 V_POWRF_INTERVAL2 (0x1p-126, 1, 0, inf, 50000)
@@ -136,17 +135,17 @@ V_POWRF_INTERVAL2 (1, inf, 0, inf, 50000)
 V_POWRF_INTERVAL2 (0x1p-1, 0x1p1, 0x1p-7, 0x1p7, 50000)
 V_POWRF_INTERVAL2 (0x1p-70, 0x1p70, 0x1p-1, 0x1p1, 50000)
 V_POWRF_INTERVAL2 (0x1.ep-1, 0x1.1p0, 0x1p8, 0x1p14, 50000)
-#  define V_POWRF_SPECIALX(ylo, yhi, n)                                       \
-    V_POWRF_INTERVAL2 (0, 0, ylo, yhi, n)                                     \
-    V_POWRF_INTERVAL2 (1, 1, ylo, yhi, n)                                     \
-    V_POWRF_INTERVAL2 (inf, inf, ylo, yhi, n)                                 \
-    V_POWRF_INTERVAL2 (nan, nan, ylo, yhi, n)                                 \
-    V_POWRF_INTERVAL2 (0xffff0000, 0xffff0000, ylo, yhi, n)
-#  define V_POWRF_SPECIALY(xlo, xhi, n)                                       \
-    V_POWRF_INTERVAL2 (xlo, xhi, 0, 0, n)                                     \
-    V_POWRF_INTERVAL2 (xlo, xhi, inf, inf, n)                                 \
-    V_POWRF_INTERVAL2 (xlo, xhi, nan, nan, n)                                 \
-    V_POWRF_INTERVAL2 (xlo, xhi, 0xffff0000, 0xffff0000, n)
+#define V_POWRF_SPECIALX(ylo, yhi, n)                                         \
+  V_POWRF_INTERVAL2 (0, 0, ylo, yhi, n)                                       \
+  V_POWRF_INTERVAL2 (1, 1, ylo, yhi, n)                                       \
+  V_POWRF_INTERVAL2 (inf, inf, ylo, yhi, n)                                   \
+  V_POWRF_INTERVAL2 (nan, nan, ylo, yhi, n)                                   \
+  V_POWRF_INTERVAL2 (0xffff0000, 0xffff0000, ylo, yhi, n)
+#define V_POWRF_SPECIALY(xlo, xhi, n)                                         \
+  V_POWRF_INTERVAL2 (xlo, xhi, 0, 0, n)                                       \
+  V_POWRF_INTERVAL2 (xlo, xhi, inf, inf, n)                                   \
+  V_POWRF_INTERVAL2 (xlo, xhi, nan, nan, n)                                   \
+  V_POWRF_INTERVAL2 (xlo, xhi, 0xffff0000, 0xffff0000, n)
 /* x is 0, inf or nan. |y| is finite.  */
 V_POWRF_SPECIALX (0.0, inf, 1000)
 /* x is 0, inf or nan. |y| is special.  */
@@ -163,4 +162,3 @@ V_POWRF_SPECIALY (inf, inf, 1)
 V_POWRF_SPECIALY (0xffff0000, 0xffff0000, 1)
 /* x is negative.  */
 TEST_INTERVAL2 (V_NAME_F2 (powr), -0.0, -inf, 0, 0xffff0000, 1000)
-#endif

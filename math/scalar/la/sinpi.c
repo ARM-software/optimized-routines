@@ -33,7 +33,7 @@ static const double poly[]
    sinpi(0x1.a90da2818f8b5p+7) got 0x1.fe358f255a4b3p-1
 			      want 0x1.fe358f255a4b6p-1.  */
 double
-arm_math_sinpi (double x)
+sinpi (double x)
 {
   if (isinf (x) || isnan (x))
     return __math_invalid (x);
@@ -84,18 +84,8 @@ arm_math_sinpi (double x)
   return asdouble (asuint64 (y) ^ sign);
 }
 
-#if WANT_EXPERIMENTAL_MATH
-double
-sinpi (double x)
-{
-  return arm_math_sinpi (x);
-}
-#endif
-
-#if WANT_C23_TESTS
-TEST_ULP (arm_math_sinpi, 2.53)
-TEST_SYM_INTERVAL (arm_math_sinpi, 0, 0x1p-63, 5000)
-TEST_SYM_INTERVAL (arm_math_sinpi, 0x1p-63, 0.5, 10000)
-TEST_SYM_INTERVAL (arm_math_sinpi, 0.5, 0x1p51, 10000)
-TEST_SYM_INTERVAL (arm_math_sinpi, 0x1p51, inf, 10000)
-#endif
+TEST_ULP (sinpi, 2.53)
+TEST_SYM_INTERVAL (sinpi, 0, 0x1p-63, 5000)
+TEST_SYM_INTERVAL (sinpi, 0x1p-63, 0.5, 10000)
+TEST_SYM_INTERVAL (sinpi, 0.5, 0x1p51, 10000)
+TEST_SYM_INTERVAL (sinpi, 0x1p51, inf, 10000)

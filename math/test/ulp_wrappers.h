@@ -189,7 +189,6 @@ static int mpfr_tanpi (mpfr_t ret, const mpfr_t arg, mpfr_rnd_t rnd) {
   return mpfr_div (ret, sin, cos, rnd);
 }
 # endif
-# if WANT_C23_TESTS
 static int
 wrap_mpfr_powr (mpfr_t ret, const mpfr_t x, const mpfr_t y, mpfr_rnd_t rnd)
 {
@@ -205,13 +204,14 @@ wrap_mpfr_powr (mpfr_t ret, const mpfr_t x, const mpfr_t y, mpfr_rnd_t rnd)
 # endif
   return mpfr_powr (ret, x, y, rnd);
 }
-# endif
-# if WANT_EXPERIMENTAL_MATH
+# if WANT_SVE_TESTS
 static int wrap_mpfr_powi(mpfr_t ret, const mpfr_t x, const mpfr_t y, mpfr_rnd_t rnd) {
   mpfr_t y2;
   mpfr_init(y2);
   mpfr_trunc(y2, y);
-  return mpfr_pow(ret, x, y2, rnd);
+  int status = mpfr_pow(ret, x, y2, rnd);
+  mpfr_clear(y2);
+  return status;
 }
 # endif
 #endif
@@ -263,12 +263,10 @@ static float Z_expf_1u(float x) { return _ZGVnN4v_expf_1u(argf(x))[0]; }
 static float Z_exp2f_1u(float x) { return _ZGVnN4v_exp2f_1u(argf(x))[0]; }
 static float Z_lgammaf(float x) { return _ZGVnN4v_lgammaf(argf(x))[0]; }
 static double Z_lgamma(double x) { return _ZGVnN2v_lgamma(argd(x))[0]; }
-# if WANT_EXPERIMENTAL_MATH
 static float Z_fast_cosf(float x) { return arm_math_advsimd_fast_cosf(argf(x))[0]; }
 static float Z_fast_sinf(float x) { return arm_math_advsimd_fast_sinf(argf(x))[0]; }
 static float Z_fast_powf(float x, float y) { return arm_math_advsimd_fast_powf(argf(x), argf(y))[0]; }
 static float Z_fast_expf(float x) { return arm_math_advsimd_fast_expf(argf(x))[0]; }
-# endif
 #endif
 
 /* clang-format on */
@@ -311,40 +309,37 @@ static float Z_fast_expf(float x) { return arm_math_advsimd_fast_expf(argf(x))[0
     return _ZGVnN2vv_##func (argd (x), argd (y))[0];                          \
   }
 
-#if WANT_C23_TESTS
 float
-arm_math_sincospif_sin (float x)
+sincospif_sin (float x)
 {
   float s, c;
-  arm_math_sincospif (x, &s, &c);
+  sincospif (x, &s, &c);
   return s;
 }
 float
-arm_math_sincospif_cos (float x)
+sincospif_cos (float x)
 {
   float s, c;
-  arm_math_sincospif (x, &s, &c);
+  sincospif (x, &s, &c);
   return c;
 }
 double
-arm_math_sincospi_sin (double x)
+sincospi_sin (double x)
 {
   double s, c;
-  arm_math_sincospi (x, &s, &c);
+  sincospi (x, &s, &c);
   return s;
 }
 double
-arm_math_sincospi_cos (double x)
+sincospi_cos (double x)
 {
   double s, c;
-  arm_math_sincospi (x, &s, &c);
+  sincospi (x, &s, &c);
   return c;
 }
-#endif
 
-#if  __aarch64__ && __linux__
+#if __aarch64__ && __linux__
 
-#if WANT_C23_TESTS
 ZVNF1_WRAP (acospi)
 ZVND1_WRAP (acospi)
 ZVNF1_WRAP (asinpi)
@@ -440,7 +435,6 @@ v_sincospif_stret_cos (float x)
 {
   return _ZGVnN4v_sincospif_stret (vdupq_n_f32 (x)).val[1][0];
 }
-#endif // WANT_C23_TESTS
 
 float
 v_sincosf_sin (float x)
@@ -600,7 +594,6 @@ Z_sv_expf16_1u (svbool_t pg, float16_t x)
       return svretd (_ZGVsMxvv_##func (svargd (x), svargd (y), pg), pg);      \
     }
 
-#if WANT_C23_TESTS
 ZSVNF1_WRAP (acospi)
 ZSVND1_WRAP (acospi)
 ZSVNF1_WRAP (asinpi)
@@ -696,7 +689,6 @@ sv_sincospif_stret_cos (svbool_t pg, float x)
 {
   return svretf (svget2 (_ZGVsMxv_sincospif_stret (svdup_f32 (x), pg), 1), pg);
 }
-#endif // WANT_C23_TESTS
 
 float
 sv_sincosf_sin (svbool_t pg, float x)
@@ -813,8 +805,6 @@ sv_modf_stret_int (svbool_t pg, double x)
   return svretd (svget2 (_ZGVsMxv_modf_stret (svdup_f64 (x), pg), 1), pg);
 }
 
-# if WANT_EXPERIMENTAL_MATH
-
 static float
 Z_sv_fast_sinf (svbool_t pg, float x)
 {
@@ -849,27 +839,27 @@ Z_sv_fast_expf (svbool_t pg, float x)
    bitwise reproducibility we have to cast it back down to
    double. This is fine since a round-trip to higher precision and
    back down is correctly rounded.  */
-#  define DECL_POW_INT_REF(NAME, DBL_T, FLT_T, INT_T)                       \
-      static DBL_T __attribute__ ((unused)) NAME (DBL_T in_val, DBL_T y)      \
-      {                                                                       \
-	INT_T n = (INT_T) round (y);                                          \
-	FLT_T acc = 1.0;                                                      \
-	bool want_recip = n < 0;                                              \
-	n = n < 0 ? -n : n;                                                   \
+#  define DECL_POW_INT_REF(NAME, DBL_T, FLT_T, INT_T)                         \
+    static DBL_T __attribute__ ((unused)) NAME (DBL_T in_val, DBL_T y)        \
+    {                                                                         \
+      INT_T n = (INT_T) round (y);                                            \
+      FLT_T acc = 1.0;                                                        \
+      bool want_recip = n < 0;                                                \
+      n = n < 0 ? -n : n;                                                     \
                                                                               \
-	for (FLT_T c = in_val; n; c *= c, n >>= 1)                            \
-	  {                                                                   \
-	    if (n & 0x1)                                                      \
-	      {                                                               \
-		acc *= c;                                                     \
-	      }                                                               \
-	  }                                                                   \
-	if (want_recip)                                                       \
-	  {                                                                   \
-	    acc = 1.0 / acc;                                                  \
-	  }                                                                   \
-	return acc;                                                           \
-      }
+      for (FLT_T c = in_val; n; c *= c, n >>= 1)                              \
+	{                                                                     \
+	  if (n & 0x1)                                                        \
+	    {                                                                 \
+	      acc *= c;                                                       \
+	    }                                                                 \
+	}                                                                     \
+      if (want_recip)                                                         \
+	{                                                                     \
+	  acc = 1.0 / acc;                                                    \
+	}                                                                     \
+      return acc;                                                             \
+    }
 
 DECL_POW_INT_REF (ref_powif, double, float, int)
 DECL_POW_INT_REF (ref_powi, long double, double, int)
@@ -886,7 +876,6 @@ Z_sv_powk (svbool_t pg, double x, double y)
 		 pg);
 }
 
-# endif // WANT_EXPERIMENTAL_MATH
-#endif	// WANT_SVE_TESTS
+#endif // WANT_SVE_TESTS
 
 #include "test/ulp_wrappers_gen.h"

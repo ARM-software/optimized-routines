@@ -138,11 +138,9 @@ svfloat64_t SV_NAME_D1 (exp2m1) (svfloat64_t x, svbool_t pg)
   return svmla_x (pg, scalem1, scale, poly);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (SV_NAME_D1 (exp2m1), 2.80)
 TEST_INTERVAL (SV_NAME_D1 (exp2m1), 0, 0xffff0000, 10000)
 TEST_SYM_INTERVAL (SV_NAME_D1 (exp2m1), 0, FexpaBound, 100000)
 TEST_SYM_INTERVAL (SV_NAME_D1 (exp2m1), FexpaBound, SpecialBound, 100000)
 TEST_SYM_INTERVAL (SV_NAME_D1 (exp2m1), SpecialBound, inf, 10000)
-#endif
 CLOSE_SVE_ATTR

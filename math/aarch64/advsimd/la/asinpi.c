@@ -97,7 +97,6 @@ float64x2_t VPCS_ATTR V_NAME_D1 (asinpi) (float64x2_t x)
   return vbslq_f64 (d->abs_mask, y, x);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D1 (asinpi), 2.54)
 TEST_INTERVAL (V_NAME_D1 (asinpi), 0, 0x1p-31, 5000)
 TEST_INTERVAL (V_NAME_D1 (asinpi), 0x1p-31, 0.5, 10000)
@@ -106,4 +105,3 @@ TEST_INTERVAL (V_NAME_D1 (asinpi), 0x1p32f, inf, 10000)
 TEST_INTERVAL (V_NAME_D1 (asinpi), 1.0, 0x1p11, 50000)
 TEST_INTERVAL (V_NAME_D1 (asinpi), 0x1p11, inf, 20000)
 TEST_INTERVAL (V_NAME_D1 (asinpi), -0, -inf, 20000)
-#endif

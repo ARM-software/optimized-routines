@@ -26,7 +26,7 @@ static float32x4_t VPCS_ATTR NOINLINE
 special_case (float32x4_t x, float32x4_t y, uint32x4_t odd, uint32x4_t cmp)
 {
   y = vreinterpretq_f32_u32 (veorq_u32 (vreinterpretq_u32_f32 (y), odd));
-  return v_call_f32 (arm_math_cospif, x, y, cmp);
+  return v_call_f32 (cospif, x, y, cmp);
 }
 
 /* Approximation for vector single-precision cospi(x)
@@ -62,10 +62,8 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cospi) (float32x4_t x)
 
 HALF_WIDTH_ALIAS_F1 (cospi)
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_F1 (cospi), 2.67)
 TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0, 0x1p-31, 5000)
 TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0x1p-31, 0.5, 10000)
 TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0.5, 0x1p32f, 10000)
 TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0x1p32f, inf, 10000)
-#endif

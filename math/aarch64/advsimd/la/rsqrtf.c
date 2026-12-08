@@ -69,11 +69,9 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (rsqrt) (float32x4_t x)
 }
 HALF_WIDTH_ALIAS_F1 (rsqrt);
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_F1 (rsqrt), 1.97)
 TEST_SYM_INTERVAL (V_NAME_F1 (rsqrt), 0, 1, 5000)
 TEST_SYM_INTERVAL (V_NAME_F1 (rsqrt), 1, 100, 5000)
 TEST_INTERVAL (V_NAME_F1 (rsqrt), 0, 0x1p-128f, 5000)
 TEST_INTERVAL (V_NAME_F1 (rsqrt), 100, inf, 5000)
 TEST_INTERVAL (V_NAME_F1 (rsqrt), -100, -inf, 5000)
-#endif

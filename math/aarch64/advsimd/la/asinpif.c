@@ -83,10 +83,8 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (asinpi) (float32x4_t x)
 
 HALF_WIDTH_ALIAS_F1 (asinpi)
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_F1 (asinpi), 2.99)
 TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0, 0x1p-31, 5000)
 TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0x1p-31, 0.5, 10000)
 TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0.5, 0x1p32f, 10000)
 TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0x1p32f, inf, 10000)
-#endif

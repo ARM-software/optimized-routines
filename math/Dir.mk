@@ -14,15 +14,6 @@ ifneq ($(OS),Linux)
   endif
 endif
 
-ifneq ($(ARCH),aarch64)
-  ifeq ($(WANT_C23_TESTS),1)
-    $(error C23 functions only supported on aarch64)
-  endif
-  ifeq ($(WANT_EXPERIMENTAL_MATH),1)
-    $(error Experimental math only supported on aarch64)
-  endif
-endif
-
 math-src-dir := $(srcdir)/math
 math-build-dir := build/math
 
@@ -30,19 +21,6 @@ math-lib-srcs := $(wildcard $(math-src-dir)/scalar/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/scalar/ha/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/scalar/la/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/*.[cS])
-# Preserve the existing AArch64-only build coverage of these C23 routines.
-math-c23-srcs := $(addprefix $(math-src-dir)/scalar/, \
-	la/cospi.c \
-	la/cospif.c \
-	sincospi_4u.c \
-	la/sincospif.c \
-	la/sinpi.c \
-	la/sinpif.c \
-	la/tanpi.c \
-	la/tanpif.c)
-ifneq ($(ARCH),aarch64)
-math-lib-srcs := $(filter-out $(math-c23-srcs),$(math-lib-srcs))
-endif
 ifeq ($(OS),Linux)
 # Vector symbols only supported on Linux
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/advsimd/*.[cS])
@@ -54,7 +32,8 @@ math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/sve/ha/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/sve/la/*.[cS])
 endif
 
-ifeq ($(WANT_EXPERIMENTAL_MATH),1)
+# Preserve AArch64-only coverage of these routines.
+ifeq ($(ARCH),aarch64)
 math-lib-srcs += $(wildcard $(math-src-dir)/scalar/pa/*.[cS])
 ifeq ($(OS),Linux)
 # Vector symbols only supported on Linux
@@ -300,10 +279,21 @@ ulp-lims-nn = $(ulp-input-dir)/limits_nn
 $(ulp-lims-nn): $(math-lib-lims-nn)
 
 
-# Preserve round-to-nearest-only coverage for the former AArch64 scalar sources.
+# Keep the existing round-to-nearest coverage for scalar trigpi.
+math-trigpi-srcs := $(addprefix $(math-src-dir)/scalar/, \
+	la/cospi.c \
+	la/cospif.c \
+	sincospi_4u.c \
+	la/sincospif.c \
+	la/sinpi.c \
+	la/sinpif.c \
+	la/tanpi.c \
+	la/tanpif.c)
+
 math-arch-test-srcs = $(filter $(math-src-dir)/$(ARCH)/%,$(math-lib-srcs))
+math-arch-test-srcs += $(math-trigpi-srcs)
 ifeq ($(ARCH),aarch64)
-math-arch-test-srcs += $(filter $(math-c23-srcs) $(math-src-dir)/scalar/pa/%,$(math-lib-srcs))
+math-arch-test-srcs += $(filter $(math-src-dir)/scalar/pa/%,$(math-lib-srcs))
 endif
 math-arch-itvs = $(patsubst $(math-src-dir)/%.c,$(ulp-input-dir)/%.itv,$(math-arch-test-srcs))
 
@@ -330,7 +320,6 @@ check-math-ulp: $(math-tools)
 	GEN_ITVS=../../$(generic-itvs) \
 	CVALS=../../$(ulp-cvals) \
 	FUNC=$(func) \
-	WANT_EXPERIMENTAL_MATH=$(WANT_EXPERIMENTAL_MATH) \
 	WANT_SVE_TESTS=$(WANT_SVE_TESTS) \
 	USE_MPFR=$(USE_MPFR) \
 	build/bin/runulp.sh $(EMULATOR)

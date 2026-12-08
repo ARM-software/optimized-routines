@@ -26,12 +26,11 @@ _ZGVsMxv_sincospi_stret (svfloat64_t x, svbool_t pg)
   return sv_sincospi_inline (pg, x);
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (_ZGVsMxv_sincospi_stret_sin, 2.59)
 TEST_ULP (_ZGVsMxv_sincospi_stret_cos, 2.66)
-#  define SV_SINCOSPI_STRET_INTERVAL(lo, hi, n)                               \
-    TEST_INTERVAL (_ZGVsMxv_sincospi_stret_sin, lo, hi, n)                    \
-    TEST_INTERVAL (_ZGVsMxv_sincospi_stret_cos, lo, hi, n)
+#define SV_SINCOSPI_STRET_INTERVAL(lo, hi, n)                                 \
+  TEST_INTERVAL (_ZGVsMxv_sincospi_stret_sin, lo, hi, n)                      \
+  TEST_INTERVAL (_ZGVsMxv_sincospi_stret_cos, lo, hi, n)
 SV_SINCOSPI_STRET_INTERVAL (0, 0, 1)
 SV_SINCOSPI_STRET_INTERVAL (-0, -0, 1)
 SV_SINCOSPI_STRET_INTERVAL (0.25, 0.25, 1)
@@ -49,5 +48,4 @@ SV_SINCOSPI_STRET_INTERVAL (0, 0x1p23, 500000)
 SV_SINCOSPI_STRET_INTERVAL (-0, -0x1p23, 500000)
 SV_SINCOSPI_STRET_INTERVAL (0x1p23, inf, 10000)
 SV_SINCOSPI_STRET_INTERVAL (-0x1p23, -inf, 10000)
-#endif
 CLOSE_SVE_ATTR

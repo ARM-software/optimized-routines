@@ -123,10 +123,8 @@ VPCS_ATTR float64x2_t V_NAME_D1 (log2p1) (float64x2_t x)
   return y;
 }
 
-#if WANT_C23_TESTS
 TEST_ULP (V_NAME_D1 (log2p1), 2.5)
 TEST_SYM_INTERVAL (V_NAME_D1 (log2p1), 0.0, 0x1p-23, 30000)
 TEST_SYM_INTERVAL (V_NAME_D1 (log2p1), 0x1p-23, 1, 50000)
 TEST_INTERVAL (V_NAME_D1 (log2p1), 1, inf, 50000)
 TEST_INTERVAL (V_NAME_D1 (log2p1), -1.0, -inf, 1000)
-#endif
