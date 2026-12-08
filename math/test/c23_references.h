@@ -1,7 +1,7 @@
 /*
  * Extended precision scalar reference functions for C23.
  *
- * Copyright (c) 2023-2025, Arm Limited.
+ * Copyright (c) 2023-2026, Arm Limited.
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
  */
 
@@ -29,62 +29,43 @@
 long double
 arm_math_sinpil (long double x)
 {
-  /* sin(inf) should return nan, as defined by C23.  */
-  if (isinf (x))
+  if (!isfinite (x))
     return __math_invalid (x);
 
-  long double ax = fabsl (x);
-
-  /* Return 0 for all values above 2^64 to prevent
-     overflow when casting to uint64_t.  */
-  if (ax >= 0x1p64)
-    return x < 0 ? -0.0l : 0.0l;
-
-  /* All integer cases should return 0, with unchanged sign for zero.  */
-  if (x == 0.0l)
-    return x;
-  if (ax == (uint64_t) ax)
-    return x < 0 ? -0.0l : 0.0l;
-
-  return sinl (x * M_PIl);
+  /* Reduce by an exact multiple of 1/2 before multiplying by pi.  */
+  int quotient;
+  long double r = remquol (x, 0.5l, &quotient);
+  unsigned int quadrant = (unsigned int) quotient & 3;
+  if (r == 0 && !(quadrant & 1))
+    return copysignl (0.0l, x);
+  long double y = quadrant & 1 ? cosl (r * M_PIl) : sinl (r * M_PIl);
+  return quadrant & 2 ? -y : y;
 }
 
 long double
 arm_math_cospil (long double x)
 {
-  /* cos(inf) should return nan, as defined by C23.  */
-  if (isinf (x))
+  if (!isfinite (x))
     return __math_invalid (x);
 
-  long double ax = fabsl (x);
-
-  if (ax >= 0x1p64)
-    return 1;
-
-  uint64_t m = (uint64_t) ax;
-
-  /* Integer values of cospi(x) should return +/-1.
-    The sign depends on if x is odd or even.  */
-  if (m == ax)
-    return (m & 1) ? -1 : 1;
-
-  /* Values of Integer + 0.5 should always return 0.  */
-  if (ax - 0.5 == m || ax + 0.5 == m)
-    return 0;
-
-  return cosl (ax * M_PIl);
+  /* Near a half-integer use sine of the small remainder.  */
+  int quotient;
+  long double r = remquol (x, 0.5l, &quotient);
+  unsigned int quadrant = (unsigned int) quotient & 3;
+  if (r == 0 && (quadrant & 1))
+    return 0.0l;
+  long double y = quadrant & 1 ? sinl (r * M_PIl) : cosl (r * M_PIl);
+  return (quadrant + 1) & 2 ? -y : y;
 }
 
 long double
 arm_math_tanpil (long double x)
 {
-  /* inf and x = n + 0.5 for any integral n should return nan.  */
+  if (!isfinite (x))
+    return __math_invalid (x);
+
   if (fabsl (x) >= 0x1p54l)
-    {
-      if (isinf (x))
-	return __math_invalid (x);
-      return x < 0 ? -0.0l : 0.0l;
-    }
+    return copysignl (0.0l, x);
 
   long double i = roundl (x);
   long double f = x - i;
@@ -105,7 +86,8 @@ arm_math_tanpil (long double x)
 	  return m & 1 ? -0.0l : 0.0l;
 	}
     }
-  else if (fabsl (f) == 0.5l)
+  long double af = fabsl (f);
+  if (af == 0.5l)
     {
       if (x < 0)
 	{
@@ -117,6 +99,9 @@ arm_math_tanpil (long double x)
 	}
     }
 
+  /* Form the distance to the pole before rounding the angle.  */
+  if (af > 0.25l)
+    return copysignl (1.0l / tanl ((0.5l - af) * M_PIl), f);
   return tanl (f * M_PIl);
 }
 
