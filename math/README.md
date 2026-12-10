@@ -12,6 +12,12 @@ enabled micro-architectures.
 This document provides a user guide, as well as style requirements and
 contribution guidelines for math routines.
 
+AArch64 Linux builds the `arm_math_advsimd_*` vector PCS interfaces,
+with GNU vector aliases controlled by `USE_GLIBC_ABI`. Other AArch64
+targets build the `arm_math_advsimd_novpcs_*` default PCS interfaces.
+These builds exclude FP16 and routines requiring `lgamma_r` or `lgammaf_r`.
+When cross-building, set the Makefile's `OS` to the compiler's target OS.
+
 ---
 
 ## 📂 Subdirectory Structure

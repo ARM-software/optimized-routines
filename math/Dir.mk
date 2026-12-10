@@ -21,12 +21,20 @@ math-lib-srcs := $(wildcard $(math-src-dir)/scalar/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/scalar/ha/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/scalar/la/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/*.[cS])
+# Platform namespaces use the compiler target in the public headers. For a
+# cross-build, set OS to that same target when it differs from the host.
+ifeq ($(ARCH),aarch64)
+math-advsimd-dir := $(math-src-dir)/aarch64/advsimd
+math-advsimd-srcs := $(wildcard $(math-advsimd-dir)/*.[cS] \
+ $(math-advsimd-dir)/ha/*.[cS] $(math-advsimd-dir)/la/*.[cS] \
+ $(math-advsimd-dir)/cr/*.[cS] $(math-advsimd-dir)/pa/*.[cS])
+ifneq ($(OS),Linux)
+# Defer FP16 and routines requiring lgamma_r or lgammaf_r.
+math-advsimd-srcs := $(filter-out $(math-advsimd-dir)/lgamma%.c %f16.c,$(math-advsimd-srcs))
+endif
+math-lib-srcs += $(math-advsimd-srcs)
+endif
 ifeq ($(OS),Linux)
-# Vector symbols only supported on Linux
-math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/advsimd/*.[cS])
-math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/advsimd/ha/*.[cS])
-math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/advsimd/la/*.[cS])
-math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/advsimd/cr/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/sve/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/sve/ha/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/sve/la/*.[cS])
@@ -36,8 +44,6 @@ endif
 ifeq ($(ARCH),aarch64)
 math-lib-srcs += $(wildcard $(math-src-dir)/scalar/pa/*.[cS])
 ifeq ($(OS),Linux)
-# Vector symbols only supported on Linux
-math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/advsimd/pa/*.[cS])
 math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/sve/pa/*.[cS])
 endif
 endif

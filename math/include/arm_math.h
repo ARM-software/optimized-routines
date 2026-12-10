@@ -251,6 +251,29 @@ extern "C"
   float32x4_t arm_math_advsimd_novpcs_la_tanh_f32 (float32x4_t);
   float64x2_t arm_math_advsimd_novpcs_la_tanpi_f64 (float64x2_t);
   float32x4_t arm_math_advsimd_novpcs_la_tanpi_f32 (float32x4_t);
+  float64x2x2_t arm_math_advsimd_novpcs_la_sincos_stret_f64 (float64x2_t);
+  float64x2x2_t arm_math_advsimd_novpcs_la_sincospi_stret_f64 (float64x2_t);
+  float32x4x2_t arm_math_advsimd_novpcs_la_sincospi_stret_f32 (float32x4_t);
+  float32x4x2_t arm_math_advsimd_novpcs_la_sincos_stret_f32 (float32x4_t);
+  float64x2x2_t arm_math_advsimd_novpcs_la_cexpi_f64 (float64x2_t);
+  float32x4x2_t arm_math_advsimd_novpcs_la_cexpi_f32 (float32x4_t);
+  float64x2x2_t arm_math_advsimd_novpcs_la_cexpipi_f64 (float64x2_t);
+  float32x4x2_t arm_math_advsimd_novpcs_la_cexpipi_f32 (float32x4_t);
+  void arm_math_advsimd_novpcs_la_sincos_f64 (float64x2_t, double *, double *);
+  void arm_math_advsimd_novpcs_la_sincos_f32 (float32x4_t, float *, float *);
+  void arm_math_advsimd_novpcs_la_sincospi_f64 (float64x2_t, double *,
+						double *);
+  void arm_math_advsimd_novpcs_la_sincospi_f32 (float32x4_t, float *, float *);
+  float64x2_t arm_math_advsimd_novpcs_modf_f64 (float64x2_t, double *);
+  float64x2x2_t arm_math_advsimd_novpcs_modf_stret_f64 (float64x2_t);
+  float32x4_t arm_math_advsimd_novpcs_modf_f32 (float32x4_t, float *);
+  float32x4x2_t arm_math_advsimd_novpcs_modf_stret_f32 (float32x4_t);
+  float32x4_t arm_math_advsimd_novpcs_pa_cos_f32 (float32x4_t);
+  float64x2_t arm_math_advsimd_novpcs_pa_erfinv_f64 (float64x2_t);
+  float32x4_t arm_math_advsimd_novpcs_pa_erfinv_f32 (float32x4_t);
+  float32x4_t arm_math_advsimd_novpcs_pa_exp_f32 (float32x4_t);
+  float32x4_t arm_math_advsimd_novpcs_pa_pow_f32 (float32x4_t, float32x4_t);
+  float32x4_t arm_math_advsimd_novpcs_pa_sin_f32 (float32x4_t);
 # endif
 #endif
 

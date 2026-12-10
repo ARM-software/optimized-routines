@@ -44,44 +44,45 @@ D (tanpi, -0.9, 0.9)
 #if __aarch64__
 D (arm_math_erf, -6.0, 6.0)
 F (arm_math_erff, -4.0, 4.0)
-# if __linux__
-{"_ZGVnN4vv_atan2f", 'f', 'n', -10.0, 10.0, {.vnf = _Z_atan2f_wrap}},
-{"_ZGVnN2vv_atan2",  'd', 'n', -10.0, 10.0, {.vnd = _Z_atan2_wrap}},
-{"_ZGVnN4vv_atan2pif", 'f', 'n', -10.0, 10.0, {.vnf = _Z_atan2pif_wrap}},
-{"_ZGVnN2vv_atan2pi", 'd', 'n', -10.0, 10.0, {.vnd = _Z_atan2pi_wrap}},
-{"_ZGVnN4vv_hypotf", 'f', 'n', -10.0, 10.0, {.vnf = _Z_hypotf_wrap}},
-{"_ZGVnN2vv_hypot",  'd', 'n', -10.0, 10.0, {.vnd = _Z_hypot_wrap}},
-{"_ZGVnN2vv_pow",    'd', 'n', -10.0, 10.0, {.vnd = xy_Z_pow}},
-{"x_ZGVnN2vv_pow",   'd', 'n', -10.0, 10.0, {.vnd = x_Z_pow}},
-{"y_ZGVnN2vv_pow",   'd', 'n', -10.0, 10.0, {.vnd = y_Z_pow}},
-{"_ZGVnN2vv_powr",   'd', 'n',   0.01, 11.1, {.vnd = xy_Z_powr}},
-{"x_ZGVnN2vv_powr",  'd', 'n',   0.01, 11.1, {.vnd = x_Z_powr}},
-{"y_ZGVnN2vv_powr",  'd', 'n',  -10.0, 10.0, {.vnd = y_Z_powr}},
-{"_ZGVnN4vv_powf",  'f', 'n',   0.01, 11.1, {.vnf = xy_Z_powf}},
-{"x_ZGVnN4vv_powf", 'f', 'n',   0.01, 11.1, {.vnf = x_Z_powf}},
-{"y_ZGVnN4vv_powf", 'f', 'n',  -10.0, 10.0, {.vnf = y_Z_powf}},
-{"_ZGVnN4vv_powrf", 'f', 'n',   0.01, 11.1, {.vnf = xy_Z_powrf}},
-{"x_ZGVnN4vv_powrf", 'f', 'n',  0.01, 11.1, {.vnf = x_Z_powrf}},
-{"y_ZGVnN4vv_powrf", 'f', 'n', -10.0, 10.0, {.vnf = y_Z_powrf}},
-{"_ZGVnN4vl4_modff", 'f', 'n', -10.0, 10.0, {.vnf = _Z_modff_wrap}},
-{"_ZGVnN2vl8_modf",  'd', 'n', -10.0, 10.0, {.vnd = _Z_modf_wrap}},
-{"_ZGVnN4v_modff_stret", 'f', 'n', -10.0, 10.0, {.vnf = _Z_modff_stret_wrap}},
-{"_ZGVnN2v_modf_stret",  'd', 'n', -10.0, 10.0, {.vnd = _Z_modf_stret_wrap}},
-{"_ZGVnN4vl4l4_sincosf", 'f', 'n', -3.1, 3.1, {.vnf = _Z_sincosf_wrap}},
-{"_ZGVnN2vl8l8_sincos", 'd', 'n', -3.1, 3.1, {.vnd = _Z_sincos_wrap}},
-{"_ZGVnN4v_cexpif", 'f', 'n', -3.1, 3.1, {.vnf = _Z_cexpif_wrap}},
-{"_ZGVnN2v_cexpi", 'd', 'n', -3.1, 3.1, {.vnd = _Z_cexpi_wrap}},
-{"_ZGVnN4v_sincosf_stret", 'f', 'n', -3.1, 3.1, {.vnf = _Z_sincosf_stret_wrap}},
-{"_ZGVnN2v_sincos_stret", 'd', 'n', -3.1, 3.1, {.vnd = _Z_sincos_stret_wrap}},
+{MATH_NAME_STRING (_ZGVnN4vv_atan2f), 'f', 'n', -10.0, 10.0, {.vnf = _Z_atan2f_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vv_atan2),  'd', 'n', -10.0, 10.0, {.vnd = _Z_atan2_wrap}},
+{MATH_NAME_STRING (_ZGVnN4vv_atan2pif), 'f', 'n', -10.0, 10.0, {.vnf = _Z_atan2pif_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vv_atan2pi), 'd', 'n', -10.0, 10.0, {.vnd = _Z_atan2pi_wrap}},
+{MATH_NAME_STRING (_ZGVnN4vv_hypotf), 'f', 'n', -10.0, 10.0, {.vnf = _Z_hypotf_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vv_hypot),  'd', 'n', -10.0, 10.0, {.vnd = _Z_hypot_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vv_pow),    'd', 'n', -10.0, 10.0, {.vnd = xy_Z_pow}},
+{"x" MATH_NAME_STRING (_ZGVnN2vv_pow),   'd', 'n', -10.0, 10.0, {.vnd = x_Z_pow}},
+{"y" MATH_NAME_STRING (_ZGVnN2vv_pow),   'd', 'n', -10.0, 10.0, {.vnd = y_Z_pow}},
+{MATH_NAME_STRING (_ZGVnN2vv_powr),   'd', 'n',   0.01, 11.1, {.vnd = xy_Z_powr}},
+{"x" MATH_NAME_STRING (_ZGVnN2vv_powr),  'd', 'n',   0.01, 11.1, {.vnd = x_Z_powr}},
+{"y" MATH_NAME_STRING (_ZGVnN2vv_powr),  'd', 'n',  -10.0, 10.0, {.vnd = y_Z_powr}},
+{MATH_NAME_STRING (_ZGVnN4vv_powf),  'f', 'n',   0.01, 11.1, {.vnf = xy_Z_powf}},
+{"x" MATH_NAME_STRING (_ZGVnN4vv_powf), 'f', 'n',   0.01, 11.1, {.vnf = x_Z_powf}},
+{"y" MATH_NAME_STRING (_ZGVnN4vv_powf), 'f', 'n',  -10.0, 10.0, {.vnf = y_Z_powf}},
+{MATH_NAME_STRING (_ZGVnN4vv_powrf), 'f', 'n',   0.01, 11.1, {.vnf = xy_Z_powrf}},
+{"x" MATH_NAME_STRING (_ZGVnN4vv_powrf), 'f', 'n',  0.01, 11.1, {.vnf = x_Z_powrf}},
+{"y" MATH_NAME_STRING (_ZGVnN4vv_powrf), 'f', 'n', -10.0, 10.0, {.vnf = y_Z_powrf}},
+{MATH_NAME_STRING (_ZGVnN4vl4_modff), 'f', 'n', -10.0, 10.0, {.vnf = _Z_modff_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vl8_modf),  'd', 'n', -10.0, 10.0, {.vnd = _Z_modf_wrap}},
+{MATH_NAME_STRING (_ZGVnN4v_modff_stret), 'f', 'n', -10.0, 10.0, {.vnf = _Z_modff_stret_wrap}},
+{MATH_NAME_STRING (_ZGVnN2v_modf_stret),  'd', 'n', -10.0, 10.0, {.vnd = _Z_modf_stret_wrap}},
+{MATH_NAME_STRING (_ZGVnN4vl4l4_sincosf), 'f', 'n', -3.1, 3.1, {.vnf = _Z_sincosf_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vl8l8_sincos), 'd', 'n', -3.1, 3.1, {.vnd = _Z_sincos_wrap}},
+{MATH_NAME_STRING (_ZGVnN4v_cexpif), 'f', 'n', -3.1, 3.1, {.vnf = _Z_cexpif_wrap}},
+{MATH_NAME_STRING (_ZGVnN2v_cexpi), 'd', 'n', -3.1, 3.1, {.vnd = _Z_cexpi_wrap}},
+{MATH_NAME_STRING (_ZGVnN4v_sincosf_stret), 'f', 'n', -3.1, 3.1, {.vnf = _Z_sincosf_stret_wrap}},
+{MATH_NAME_STRING (_ZGVnN2v_sincos_stret), 'd', 'n', -3.1, 3.1, {.vnd = _Z_sincos_stret_wrap}},
+#if __linux__
 VNF (_ZGVnN4v_lgammaf, -10.0, 10.0)
 VND (_ZGVnN2v_lgamma, -10.0, 10.0)
+#endif
 VNF (_ZGVnN4v_expf_1u, -9.9, 9.9)
 VNF (_ZGVnN4v_exp2f_1u, -9.9, 9.9)
 VNF (arm_math_advsimd_fast_cosf, -3.1, 3.1)
 VNF (arm_math_advsimd_fast_sinf, -3.1, 3.1)
-{"arm_math_advsimd_fast_powf",  'f', 'n',  0.01, 11.1, {.vnf = xy_Z_fast_powf}},
-{"xarm_math_advsimd_fast_powf", 'f', 'n',  0.01, 11.1, {.vnf = x_Z_fast_powf}},
-{"yarm_math_advsimd_fast_powf", 'f', 'n', -10.0, 10.0, {.vnf = y_Z_fast_powf}},
+{MATH_NAME_STRING (arm_math_advsimd_fast_powf),  'f', 'n',  0.01, 11.1, {.vnf = xy_Z_fast_powf}},
+{"x" MATH_NAME_STRING (arm_math_advsimd_fast_powf), 'f', 'n',  0.01, 11.1, {.vnf = x_Z_fast_powf}},
+{"y" MATH_NAME_STRING (arm_math_advsimd_fast_powf), 'f', 'n', -10.0, 10.0, {.vnf = y_Z_fast_powf}},
 VNF (arm_math_advsimd_fast_expf, -10.0,10.0)
 VNF (_ZGVnN4v_asinpif, -0.9, 0.9)
 VND (_ZGVnN2v_asinpi, -0.9, 0.9)
@@ -105,13 +106,12 @@ VNF (_ZGVnN4v_sinpif, -0.9, 0.9)
 VND (_ZGVnN2v_sinpi, -0.9, 0.9)
 VNF (_ZGVnN4v_tanpif, -0.9, 0.9)
 VND (_ZGVnN2v_tanpi, -0.9, 0.9)
-{"_ZGVnN4vl4l4_sincospif", 'f', 'n', -0.9, 0.9, {.vnf = _Z_sincospif_wrap}},
-{"_ZGVnN2vl8l8_sincospi", 'd', 'n', -0.9, 0.9, {.vnd = _Z_sincospi_wrap}},
-{"_ZGVnN4v_cexpipif", 'f', 'n', -0.9, 0.9, {.vnf = _Z_cexpipif_wrap}},
-{"_ZGVnN2v_cexpipi", 'd', 'n', 0.9, 0.9, {.vnd = _Z_cexpipi_wrap}},
-{"_ZGVnN4v_sincospif_stret", 'f', 'n', -0.9, 0.9, {.vnf = _Z_sincospif_stret_wrap}},
-{"_ZGVnN2v_sincospi_stret", 'd', 'n', -0.9, 0.9, {.vnd = _Z_sincospi_stret_wrap}},
-# endif
+{MATH_NAME_STRING (_ZGVnN4vl4l4_sincospif), 'f', 'n', -0.9, 0.9, {.vnf = _Z_sincospif_wrap}},
+{MATH_NAME_STRING (_ZGVnN2vl8l8_sincospi), 'd', 'n', -0.9, 0.9, {.vnd = _Z_sincospi_wrap}},
+{MATH_NAME_STRING (_ZGVnN4v_cexpipif), 'f', 'n', -0.9, 0.9, {.vnf = _Z_cexpipif_wrap}},
+{MATH_NAME_STRING (_ZGVnN2v_cexpipi), 'd', 'n', 0.9, 0.9, {.vnd = _Z_cexpipi_wrap}},
+{MATH_NAME_STRING (_ZGVnN4v_sincospif_stret), 'f', 'n', -0.9, 0.9, {.vnf = _Z_sincospif_stret_wrap}},
+{MATH_NAME_STRING (_ZGVnN2v_sincospi_stret), 'd', 'n', -0.9, 0.9, {.vnd = _Z_sincospi_stret_wrap}},
 #endif
 
 #if WANT_SVE_TESTS

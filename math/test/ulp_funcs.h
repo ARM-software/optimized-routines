@@ -9,13 +9,15 @@
  F (sincosf_cosf, sincosf_cosf, sincos_cos, sincos_mpfr_cos, 1, 32, f1, 0)
  F2 (pow)
  D2 (pow)
-#if __aarch64__ && __linux__
+#if __aarch64__
  F (_ZGVnN4v_expf_1u, Z_expf_1u, exp, mpfr_exp, 1, 32, f1, 1)
  F (_ZGVnN4v_exp2f_1u, Z_exp2f_1u, exp2, mpfr_exp2, 1, 32, f1, 1)
- F (_ZGVnN4v_lgammaf, Z_lgammaf, lgammaf_wrap, wrap_mpfr_lgamma, 1, 32, f1, 1)
- F (_ZGVnN2v_lgamma, Z_lgamma, lgammal_wrap, wrap_mpfr_lgamma, 1, 64, d1, 1)
  F (_ZGVnN4vv_powf, Z_powf, pow, mpfr_pow, 2, 32, f2, 1)
  F (_ZGVnN2vv_pow, Z_pow, powl, mpfr_pow, 2, 64, d2, 1)
+#if __linux__
+ F (_ZGVnN4v_lgammaf, Z_lgammaf, lgammaf_wrap, wrap_mpfr_lgamma, 1, 32, f1, 1)
+ F (_ZGVnN2v_lgamma, Z_lgamma, lgammal_wrap, wrap_mpfr_lgamma, 1, 64, d1, 1)
+#endif
  F (_ZGVnN4vl4l4_sincosf_sin, v_sincosf_sin, sin, mpfr_sin, 1, 32, f1, 0)
  F (_ZGVnN4vl4l4_sincosf_cos, v_sincosf_cos, cos, mpfr_cos, 1, 32, f1, 0)
  F (_ZGVnN4v_cexpif_sin, v_cexpif_sin, sin, mpfr_sin, 1, 32, f1, 0)
@@ -67,12 +69,10 @@ SVF (_ZGVsMxv_modf_stret_int, sv_modf_stret_int, modfl_int, modf_mpfr_int, 1, 64
 #if __aarch64__
  F (arm_math_erff, arm_math_erff, erf, mpfr_erf, 1, 32, f1, 0)
  F (arm_math_erf,  arm_math_erf,  erfl, mpfr_erf, 1, 64, d1, 0)
-# if __linux__
  F (arm_math_advsimd_fast_cosf, Z_fast_cosf, cos, mpfr_cos, 1, 32, f1, 0)
  F (arm_math_advsimd_fast_sinf, Z_fast_sinf, sin, mpfr_sin, 1, 32, f1, 0)
  F (arm_math_advsimd_fast_powf, Z_fast_powf, pow, mpfr_pow, 2, 32, f2, 1)
  F (arm_math_advsimd_fast_expf, Z_fast_expf, exp, mpfr_exp, 1, 32, f1, 0)
-# endif
 #endif
 #if WANT_SVE_TESTS
  SVF (arm_math_sve_fast_cosf, Z_sv_fast_cosf, cos, mpfr_cos, 1, 32, f1, 0)
@@ -93,7 +93,7 @@ SVF (_ZGVsMxv_modf_stret_int, sv_modf_stret_int, modfl_int, modf_mpfr_int, 1, 64
  F (sincospif_cos, sincospif_cos, cospi, mpfr_cospi, 1, 32, f1, 0)
  F (sincospi_sin, sincospi_sin, arm_math_sinpil, mpfr_sinpi, 1, 64, d1, 0)
  F (sincospi_cos, sincospi_cos, arm_math_cospil, mpfr_cospi, 1, 64, d1, 0)
-#if __aarch64__ && __linux__
+#if __aarch64__
  F (_ZGVnN4v_acospif, Z_acospif, arm_math_acospi,  mpfr_acospi, 1, 32, f1, 0)
  F (_ZGVnN2v_acospi,  Z_acospi,  arm_math_acospil, mpfr_acospi, 1, 64, d1, 0)
  F (_ZGVnN4v_asinpif, Z_asinpif, arm_math_asinpi,  mpfr_asinpi, 1, 32, f1, 0)

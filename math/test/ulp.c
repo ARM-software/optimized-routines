@@ -290,7 +290,7 @@ next_d2 (void *g)
 static int secondcall;
 
 /* Wrappers for vector functions.  */
-#if __aarch64__ && __linux__
+#if __aarch64__
 /* First element of hv fv and dv may be changed by -c argument.  */
 #if WANT_FP16_TESTS
 static float16_t hv[2] = { 1.0f, -INFINITY };
@@ -912,7 +912,7 @@ usage (void)
   puts ("-q: quiet.");
   puts ("-m: use mpfr even if faster method is available.");
   puts ("-f: disable fenv exceptions testing.");
-#if __aarch64__ && __linux__
+#if __aarch64__
   puts ("-c: neutral 'control value' to test behaviour when one lane can affect another. \n"
 	"    This should be different from tested input in other lanes, and non-special \n"
 	"    (i.e. should not trigger fenv exceptions). Default is 1.");
@@ -1163,7 +1163,7 @@ main (int argc, char *argv[])
 	case 'z':
 	  conf.ignore_zero_sign = 1;
 	  break;
-#if  __aarch64__ && __linux__
+#if __aarch64__
 	case 'c':
 	  argc--;
 	  argv++;

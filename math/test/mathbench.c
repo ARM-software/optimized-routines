@@ -58,7 +58,7 @@ dummyf (float x)
 {
   return x;
 }
-#if __aarch64__ && __linux__
+#if __aarch64__
 VPCS_ATTR static float64x2_t
 __vn_dummy (float64x2_t x)
 {
@@ -112,7 +112,7 @@ static const struct fun
   {
     double (*d) (double);
     float (*f) (float);
-#if __aarch64__ && __linux__
+#if __aarch64__
     VPCS_ATTR float64x2_t (*vnd) (float64x2_t);
     VPCS_ATTR float32x4_t (*vnf) (float32x4_t);
 #  if WANT_FP16_TESTS
@@ -139,7 +139,7 @@ static const struct fun
 #define SVH(func, lo, hi) {MATH_NAME_STRING (func), 'h', 's', lo, hi, {.svh = func}},
 D (dummy, 1.0, 2.0)
 F (dummyf, 1.0, 2.0)
-#if  __aarch64__ && __linux__
+#if __aarch64__
 VND (__vn_dummy, 1.0, 2.0)
 VNF (__vn_dummyf, 1.0, 2.0)
 #if WANT_FP16_TESTS
@@ -289,7 +289,7 @@ runf_latency (float f (float))
     prev = f (Af[i] + prev * z);
 }
 
-#if  __aarch64__ && __linux__
+#if __aarch64__
 static void
 run_vn_thruput (VPCS_ATTR float64x2_t f (float64x2_t))
 {
@@ -455,7 +455,7 @@ bench1 (const struct fun *f, int type, double lo, double hi)
     TIMEIT (runf_thruput, f->fun.f);
   else if (f->prec == 'f' && type == 'l' && f->vec == 0)
     TIMEIT (runf_latency, f->fun.f);
-#if __aarch64__ && __linux__
+#if __aarch64__
   else if (f->prec == 'd' && type == 't' && f->vec == 'n')
     TIMEIT (run_vn_thruput, f->fun.vnd);
   else if (f->prec == 'd' && type == 'l' && f->vec == 'n')

@@ -61,8 +61,7 @@ lgammaf_r_wrap (float x)
 #endif
 }
 
-#if __aarch64__ && __linux__
-
+#if __aarch64__
 VPCS_ATTR static float32x4_t
 _Z_sincospif_wrap (float32x4_t x)
 {
