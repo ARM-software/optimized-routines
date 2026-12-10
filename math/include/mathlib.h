@@ -8,11 +8,8 @@
 #ifndef _MATHLIB_H
 #define _MATHLIB_H
 
-void sincospif (float, float *, float *);
-void sincospi (double, double *, double *);
-
-/* SIMD declaration for autovectorisation with fast-math enabled. Only GCC is
-   supported, and vector routines are only supported on Linux on AArch64.  */
+/* Scalar declarations also serve GCC autovectorisation on AArch64 Linux
+   when fast-math is enabled.  */
 #if defined __aarch64__ && __linux__ && defined(__GNUC__)                     \
     && !defined(__clang__) && defined(__FAST_MATH__)
 #  define DECL_SIMD_aarch64 __attribute__ ((__simd__ ("notinbranch"), const))
@@ -34,8 +31,11 @@ DECL_SIMD_aarch64 double tanpi (double);
 
 long double erfinvl (long double);
 
-/* Some routines are not provided by AOR on every target.
-   Redeclare them here to add vector annotations.  */
+void sincosf (float, float *, float *);
+void sincospif (float, float *, float *);
+void sincospi (double, double *, double *);
+
+/* Redeclare standard libm functions to add the vector annotations.  */
 DECL_SIMD_aarch64 float acosf (float);
 DECL_SIMD_aarch64 float acoshf (float);
 DECL_SIMD_aarch64 float asinf (float);
@@ -59,7 +59,6 @@ DECL_SIMD_aarch64 float log2f (float);
 DECL_SIMD_aarch64 float logf (float);
 DECL_SIMD_aarch64 float powf (float, float);
 DECL_SIMD_aarch64 float sinf (float);
-void sincosf (float, float *, float *);
 DECL_SIMD_aarch64 float sinhf (float);
 DECL_SIMD_aarch64 float tanf (float);
 DECL_SIMD_aarch64 float tanhf (float);
