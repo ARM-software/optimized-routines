@@ -163,9 +163,8 @@ math-cflags += -DWANT_FP16_TESTS=$(WANT_FP16_TESTS)
 # Avoid auto-vectorization of scalar code and unroll loops
 networking-cflags += -O2 -fno-tree-vectorize -funroll-loops
 
-# Provide *_finite symbols and some of the glibc hidden symbols
-# so libmathlib can be used with binaries compiled against glibc
-# to interpose math functions with both static and dynamic linking
+# Provide GNU vector ABI names and additional glibc internal aliases.
+# Ordinary scalar libm names are always provided.
 USE_GLIBC_ABI ?= 1
 math-cflags += -DUSE_GLIBC_ABI=$(USE_GLIBC_ABI)
 

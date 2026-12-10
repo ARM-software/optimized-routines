@@ -56,9 +56,8 @@
 # endif
 #endif
 
-/* Provide *_finite symbols and some of the glibc hidden symbols
-   so libmathlib can be used with binaries compiled against glibc
-   to interpose math functions with both static and dynamic linking.  */
+/* Provide GNU vector ABI names and additional glibc internal aliases.
+   Ordinary scalar libm names are always provided.  */
 #ifndef USE_GLIBC_ABI
 # if __GNUC__
 #   define USE_GLIBC_ABI 1

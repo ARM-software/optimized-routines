@@ -27,6 +27,7 @@
 #include <time.h>
 #include <math.h>
 #include "mathlib.h"
+#include "math_names.h"
 
 /* Number of measurements, best result is reported.  */
 #define MEASURE 60
@@ -127,14 +128,14 @@ static const struct fun
   } fun;
 } funtab[] = {
 // clang-format off
-#define D(func, lo, hi) {#func, 'd', 0, lo, hi, {.d = func}},
-#define F(func, lo, hi) {#func, 'f', 0, lo, hi, {.f = func}},
-#define VND(func, lo, hi) {#func, 'd', 'n', lo, hi, {.vnd = func}},
-#define VNF(func, lo, hi) {#func, 'f', 'n', lo, hi, {.vnf = func}},
-#define VNH(func, lo, hi) {#func, 'h', 'n', lo, hi, {.vnh = func}},
-#define SVD(func, lo, hi) {#func, 'd', 's', lo, hi, {.svd = func}},
-#define SVF(func, lo, hi) {#func, 'f', 's', lo, hi, {.svf = func}},
-#define SVH(func, lo, hi) {#func, 'h', 's', lo, hi, {.svh = func}},
+#define D(func, lo, hi) {MATH_NAME_STRING (func), 'd', 0, lo, hi, {.d = func}},
+#define F(func, lo, hi) {MATH_NAME_STRING (func), 'f', 0, lo, hi, {.f = func}},
+#define VND(func, lo, hi) {MATH_NAME_STRING (func), 'd', 'n', lo, hi, {.vnd = func}},
+#define VNF(func, lo, hi) {MATH_NAME_STRING (func), 'f', 'n', lo, hi, {.vnf = func}},
+#define VNH(func, lo, hi) {MATH_NAME_STRING (func), 'h', 'n', lo, hi, {.vnh = func}},
+#define SVD(func, lo, hi) {MATH_NAME_STRING (func), 'd', 's', lo, hi, {.svd = func}},
+#define SVF(func, lo, hi) {MATH_NAME_STRING (func), 'f', 's', lo, hi, {.svf = func}},
+#define SVH(func, lo, hi) {MATH_NAME_STRING (func), 'h', 's', lo, hi, {.svh = func}},
 D (dummy, 1.0, 2.0)
 F (dummyf, 1.0, 2.0)
 #if  __aarch64__ && __linux__

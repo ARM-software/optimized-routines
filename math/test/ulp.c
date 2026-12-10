@@ -28,6 +28,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "mathlib.h"
+#include "math_names.h"
 #include "math_config.h"
 #include "c23_references.h"
 
@@ -467,14 +468,14 @@ struct fun
 static const struct fun fun[] = {
 #if USE_MPFR
 #  define F(x, x_wrap, x_long, x_mpfr, a, s, t, twice)                        \
-    { #x, a, s, twice, 0, { .t = x_wrap }, { .t = x_long }, { .t = x_mpfr } },
+    { MATH_NAME_STRING (x), a, s, twice, 0, { .t = x_wrap }, { .t = x_long }, { .t = x_mpfr } },
 #  define SVF(x, x_wrap, x_long, x_mpfr, a, s, t, twice)                      \
-    { #x, a, s, twice, 1, { .t##_pred = x_wrap }, { .t = x_long }, { .t = x_mpfr } },
+    { MATH_NAME_STRING (x), a, s, twice, 1, { .t##_pred = x_wrap }, { .t = x_long }, { .t = x_mpfr } },
 #else
 #  define F(x, x_wrap, x_long, x_mpfr, a, s, t, twice)                        \
-    { #x, a, s, twice, 0, { .t = x_wrap }, { .t = x_long } },
+    { MATH_NAME_STRING (x), a, s, twice, 0, { .t = x_wrap }, { .t = x_long } },
 #  define SVF(x, x_wrap, x_long, x_mpfr, a, s, t, twice)                      \
-    { #x, a, s, twice, 1, { .t##_pred = x_wrap }, { .t = x_long } },
+    { MATH_NAME_STRING (x), a, s, twice, 1, { .t##_pred = x_wrap }, { .t = x_long } },
 #endif
 #define H1(x) F (x##h, x##h, x, mpfr_##x, 1, 16, h1, 0)
 #define H2(x) F (x##h, x##h, x, mpfr_##x, 2, 16, h2, 0)
