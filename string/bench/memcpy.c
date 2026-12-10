@@ -222,11 +222,14 @@ memmove_forward_unaligned (const char *name, void *(*fn)(void *, const void *, s
 {
   printf ("%22s ", name);
 
+  if (fn == memcpy)
+    fn = memmove;
+
   for (int size = 1024; size <= 65536; size *= 2)
     {
       uint64_t t = clock_get_ns ();
       for (int i = 0; i < ITERS_UNALIGNED; i++)
-        fn (a, a + 256 + (i & 31), size);
+	fn (a, a + 256 + (i & 31), size);
       t = clock_get_ns () - t;
       printf ("%dK: %5.2f ", size / 1024, (double)size * ITERS_UNALIGNED / t);
     }
@@ -238,6 +241,9 @@ static void inline __attribute ((always_inline))
 memmove_backward_unaligned (const char *name, void *(*fn)(void *, const void *, size_t))
 {
   printf ("%22s ", name);
+
+  if (fn == memcpy)
+    fn = memmove;
 
   for (int size = 1024; size <= 65536; size *= 2)
     {
