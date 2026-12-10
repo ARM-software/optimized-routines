@@ -22,6 +22,7 @@
 #define zva_val	x5
 #define off	x3
 #define dstend2	x5
+#define dst2	x6
 
 /* This implementation is similar to __memset_aarch64 but avoids FP/AdvSIMD
    register instructions.  */
@@ -103,13 +104,10 @@ L(set_gt128):
 	/* For sizes above 128, perform initial stores before entering loop on
 	   aligned addresses.  */
 	stp	val, val, [dstin]
-	stp	val, val, [dst, 16]
 
 	/* We can use DC ZVA to zero memory when the fill byte is zero and the block
 	   size reported by DCZID_EL0 is 64 bytes.  */
-	cmp	count, 256
-	b.lo	L(no_zva)
-	cbnz valw, L(no_zva)
+	cbnz	valw, L(no_zva)
 #ifndef SKIP_ZVA_CHECK
 	mrs	zva_val, dczid_el0
 	and	zva_val, zva_val, 31
@@ -117,55 +115,56 @@ L(set_gt128):
 	b.ne	L(no_zva)
 #endif
 	/* Complete stores up to the first 64 byte aligned block.  */
+	stp	val, val, [dst, 16]
+	bic	dst, dstin, 63		/* Align dst down to 64 bytes.  */
+	tbnz	dstin, 5, 1f
 	stp	val, val, [dst, 32]
 	stp	val, val, [dst, 48]
-
-	bic	dst, dstin, 63		/* Align dst down to 64 bytes.  */
-
+1:
 	/* Compute count, accounting for the stores above and bias for the loop
 	   exit.  */
 	sub	count, dstend, dst
-	sub	count, count, 128 + 1 + 64 /* 128+1 is loop bias, 64 done.  */
-
-	/* Write last bytes before entering ZVA loop.  */
-	stp	val, val, [dstend, -64]
-	stp	val, val, [dstend, -48]
-	stp	val, val, [dstend, -32]
-	stp	val, val, [dstend, -16]
+	sub	dstend2, dstend, 1
+	bic	dstend2, dstend2, 15
+	subs	count, count, 128 + 64 + 1
+	b.lo	L(zva_remainder)
 
 	.p2align 4
 L(zva64_loop):
-	add	x6, dst, 64
+	add	dst2, dst, 64
 	add	dst, dst, 128
-	dc	zva, x6
+	dc	zva, dst2
 	dc	zva, dst
 	subs	count, count, 128
 	b.hs	L(zva64_loop)
-
-L(zva_remainder):
 	tbz	count, 6, L(done)
+L(zva_remainder):
 	add	dst, dst, 64
 	dc	zva, dst
-
 L(done):
+	tbz	count, 5, 2f
+	stp	val, val, [dst, 64]
+	stp	val, val, [dst, 80]
+2:
+	stp	val, val, [dstend2, -16]
+	stp	val, val, [dstend, -16]
 	ret
 
-	.p2align 3
 L(no_zva):
-	/* Compute count, accounting for the two stores in set_gt128 and bias for
+	/* Compute count, accounting for the stores in set_gt128 and bias for
 	   the loop exit.  */
 	sub	count, dstend, dst
-	sub	count, count, 64 + 32
+	sub	count, count, 64 + 16
 
 L(no_zva_loop):
 	/* Perform eight contiguous 16-byte stores per iteration.  */
+	stp	val, val, [dst, 16]
 	stp	val, val, [dst, 32]
 	stp	val, val, [dst, 48]
 	stp	val, val, [dst, 64]
-	stp	val, val, [dst, 80]
 	add	dst, dst, 64
 	subs	count, count, 64
-	b.hi	L(no_zva_loop)
+	b.hs	L(no_zva_loop)
 
 	/* Perform final stores for the tail of the range, potentially overlapping
 	   with previous ones.  */
