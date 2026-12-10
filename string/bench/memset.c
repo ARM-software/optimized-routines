@@ -17,6 +17,7 @@
 #define ITERS_SMALL	200000000
 #define ITERS_MEDIUM	100000000
 #define ITERS_LARGE	2000000
+#define ITERS_UNALIGN	200000
 
 #define NUM_TESTS 32768
 #define MIN_SIZE 32768
@@ -207,6 +208,32 @@ memset_large (const char *name, void *(*set)(void *, int, size_t))
   printf( "avg %5.2f\n", (double)total_size / tsum);
 }
 
+static void inline __attribute ((always_inline))
+memset_unaligned (const char *name, void *(*set)(void *, int, size_t))
+{
+  printf ("%22s ", name);
+
+  uint64_t tsum = 0, total_size = 0;
+
+  for (int step = 1; step <= 64; step = step * 2)
+  {
+    int mask = 63 & -step;
+    uint64_t t = clock_get_ns ();
+    uint64_t total = 0;
+    for (int size = 128; size <= 512; size += step)
+      {
+	for (int i = 0; i < ITERS_UNALIGN * step; i++)
+	  set (a + (i & mask), 0, size);
+	total += (size_t)size * ITERS_UNALIGN * step;
+      }
+    t = clock_get_ns () - t;
+    printf ("A%d: %5.2f ", step, (double)total / t);
+    tsum += t;
+    total_size += total;
+   }
+   printf ("avg %5.2f\n", (double)total_size / tsum);
+}
+
 int main (void)
 {
   init_memset_distribution ();
@@ -216,6 +243,7 @@ int main (void)
   DOTEST ("Random memset (bytes/ns):\n", memset_random);
   DOTEST ("Small unaligned memset 0-15 (bytes/ns):\n", memset_small);
   DOTEST ("Medium aligned memset (bytes/ns):\n", memset_medium);
+  DOTEST ("Avg memset 128-512 at align N (bytes/ns):\n", memset_unaligned);
   DOTEST ("Large aligned memset (bytes/ns):\n", memset_large);
   return 0;
 }
