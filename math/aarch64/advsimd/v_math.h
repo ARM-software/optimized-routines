@@ -12,7 +12,7 @@
 # error "Cannot build without AArch64"
 #endif
 
-#define VPCS_ATTR __attribute__ ((aarch64_vector_pcs))
+#include "math_attributes.h"
 #ifdef __clang__
 #  define FP16_ATTR __attribute__ ((target ("fp16")))
 #else

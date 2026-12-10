@@ -1207,7 +1207,7 @@ main (int argc, char *argv[])
       break;
   if (!f->name)
     {
-#ifndef __vpcs
+#if !__aarch64__
       /* Ignore vector math functions if vector math is not supported.  */
       if (strstr (argv[0], "_advsimd_") != NULL)
 	exit (0);

@@ -8,6 +8,8 @@
 #ifndef MATH_NAMES_H
 #define MATH_NAMES_H
 
+#include "math_attributes.h"
+
 /* MATH_NAME returns the implementation's symbol token.  For example,
    MATH_NAME (scalar, ha, f32, exp) is arm_math_scalar_ha_exp_f32.
    C types and attributes remain explicit at the definition.  */
@@ -18,7 +20,13 @@
 
 #define MATH_NAME_scalar arm_math_scalar
 #define MATH_NAME_sve arm_math_sve
-#define MATH_NAME_advsimd arm_math_advsimd
+
+/* Use a separate namespace for the default PCS.  */
+#if !defined __linux__
+# define MATH_NAME_advsimd arm_math_advsimd_novpcs
+#else
+# define MATH_NAME_advsimd arm_math_advsimd
+#endif
 
 #define MATH_NAME_base(prefix, fun, precision)                                \
   MATH_NAME_BASE (prefix, fun, precision)

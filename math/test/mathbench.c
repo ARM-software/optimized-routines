@@ -59,19 +59,19 @@ dummyf (float x)
   return x;
 }
 #if __aarch64__ && __linux__
-__vpcs static float64x2_t
+VPCS_ATTR static float64x2_t
 __vn_dummy (float64x2_t x)
 {
   return x;
 }
 
-__vpcs static float32x4_t
+VPCS_ATTR static float32x4_t
 __vn_dummyf (float32x4_t x)
 {
   return x;
 }
 #  if WANT_FP16_TESTS
-__vpcs static float16x8_t
+VPCS_ATTR static float16x8_t
 __vn_dummyf16 (float16x8_t x)
 {
   return x;
@@ -113,10 +113,10 @@ static const struct fun
     double (*d) (double);
     float (*f) (float);
 #if __aarch64__ && __linux__
-    __vpcs float64x2_t (*vnd) (float64x2_t);
-    __vpcs float32x4_t (*vnf) (float32x4_t);
+    VPCS_ATTR float64x2_t (*vnd) (float64x2_t);
+    VPCS_ATTR float32x4_t (*vnf) (float32x4_t);
 #  if WANT_FP16_TESTS
-    __vpcs float16x8_t (*vnh) (float16x8_t);
+    VPCS_ATTR float16x8_t (*vnh) (float16x8_t);
 #  endif
 #endif
 #if WANT_SVE_TESTS
@@ -291,14 +291,14 @@ runf_latency (float f (float))
 
 #if  __aarch64__ && __linux__
 static void
-run_vn_thruput (__vpcs float64x2_t f (float64x2_t))
+run_vn_thruput (VPCS_ATTR float64x2_t f (float64x2_t))
 {
   for (int i = 0; i < N; i += 2)
     f (vld1q_f64 (A + i));
 }
 
 static void
-runf_vn_thruput (__vpcs float32x4_t f (float32x4_t))
+runf_vn_thruput (VPCS_ATTR float32x4_t f (float32x4_t))
 {
   for (int i = 0; i < N; i += 4)
     f (vld1q_f32 (Af + i));
@@ -306,7 +306,7 @@ runf_vn_thruput (__vpcs float32x4_t f (float32x4_t))
 
 #  if WANT_FP16_TESTS
 static void
-runf16_vn_thruput (__vpcs float16x8_t f (float16x8_t))
+runf16_vn_thruput (VPCS_ATTR float16x8_t f (float16x8_t))
 {
   for (int i = 0; i < N; i += 8)
     f (vld1q_f16 (Ah + i));
@@ -314,7 +314,7 @@ runf16_vn_thruput (__vpcs float16x8_t f (float16x8_t))
 #  endif
 
 static void
-run_vn_latency (__vpcs float64x2_t f (float64x2_t))
+run_vn_latency (VPCS_ATTR float64x2_t f (float64x2_t))
 {
   volatile uint64x2_t vsel = (uint64x2_t) { 0, 0 };
   uint64x2_t sel = vsel;
@@ -324,7 +324,7 @@ run_vn_latency (__vpcs float64x2_t f (float64x2_t))
 }
 
 static void
-runf_vn_latency (__vpcs float32x4_t f (float32x4_t))
+runf_vn_latency (VPCS_ATTR float32x4_t f (float32x4_t))
 {
   volatile uint32x4_t vsel = (uint32x4_t) { 0, 0, 0, 0 };
   uint32x4_t sel = vsel;
@@ -335,7 +335,7 @@ runf_vn_latency (__vpcs float32x4_t f (float32x4_t))
 
 #  if WANT_FP16_TESTS
 static void
-runf16_vn_latency (__vpcs float16x8_t f (float16x8_t))
+runf16_vn_latency (VPCS_ATTR float16x8_t f (float16x8_t))
 {
   volatile uint16x8_t vsel = (uint16x8_t){ 0, 0, 0, 0, 0, 0, 0, 0 };
   uint16x8_t sel = vsel;

@@ -59,7 +59,7 @@
 /* Provide GNU vector ABI names and additional glibc internal aliases.
    Ordinary scalar libm names are always provided.  */
 #ifndef USE_GLIBC_ABI
-# if __GNUC__
+# if defined __linux__ && defined __GNUC__
 #   define USE_GLIBC_ABI 1
 # else
 #   define USE_GLIBC_ABI 0
