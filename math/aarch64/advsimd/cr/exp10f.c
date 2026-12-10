@@ -62,7 +62,7 @@ inline_exp10 (float64x2_t x, const struct data *d)
 }
 
 /* Single-precision correctly rounded vector exp10f routine.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cr_exp10) (float32x4_t x)
+float32x4_t VPCS_ATTR V_NAME_F1 (cr_exp10) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&exp10f_data);
 

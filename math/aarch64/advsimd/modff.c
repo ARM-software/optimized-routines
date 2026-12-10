@@ -1,7 +1,7 @@
 /*
  * Single-precision vector modf(x, *y) function.
  *
- * Copyright (c) 2024-2025, Arm Limited.
+ * Copyright (c) 2024-2026, Arm Limited.
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
  */
 
@@ -11,8 +11,7 @@
 #include "test_defs.h"
 
 /* Modff algorithm. Produces exact values in all rounding modes.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1_L1 (modf) (float32x4_t x,
-						    float *out_int)
+float32x4_t VPCS_ATTR V_NAME_F1_L1 (modf) (float32x4_t x, float *out_int)
 {
   float32x4x2_t res = v_modff_inline (x);
   vst1q_f32 (out_int, res.val[1]);

@@ -20,7 +20,7 @@
    _ZGVnN2v_lgamma (-0x1.f613ab0969f81p+1)
     got -0x1.fac67c10ca5bap-2
    want -0x1.fac67c10ca5b3p-2.  */
-float64x2_t VPCS_ATTR NOINLINE V_NAME_D1 (lgamma) (float64x2_t x)
+float64x2_t VPCS_ATTR V_NAME_D1 (lgamma) (float64x2_t x)
 {
   int sign;
   float64x2_t y = vdupq_n_f64 (0.0);

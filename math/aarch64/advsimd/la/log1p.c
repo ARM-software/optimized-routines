@@ -41,7 +41,7 @@ special_case (float64x2_t x, uint64x2_t cmp, const struct data *d)
    Maximum observed error is 1.95 + 0.5 ULP
    _ZGVnN2v_log1p(0x1.658f7035c4014p+11) got 0x1.fd61d0727429dp+2
 					want 0x1.fd61d0727429fp+2 .  */
-float64x2_t VPCS_ATTR NOINLINE V_NAME_D1 (log1p) (float64x2_t x)
+float64x2_t VPCS_ATTR V_NAME_D1 (log1p) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
