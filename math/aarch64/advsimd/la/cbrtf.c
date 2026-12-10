@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "v_poly_f32.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -49,7 +50,8 @@ shifted_lookup (const float *table, int32x4_t i)
    0x1.85a2aa and the exponent is a multiple of 3, for example:
    _ZGVnN4v_cbrtf(0x1.85a2aap+3) got 0x1.267936p+1
 				want 0x1.267932p+1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cbrt) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  cbrt) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
   uint32x4_t iax = vreinterpretq_u32_f32 (vabsq_f32 (x));
@@ -109,9 +111,10 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cbrt) (float32x4_t x)
   /* Copy sign.  */
   return vbslq_f32 (SignMask, x, y);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, cbrt), V_NAME_F1 (cbrt))
 
-HALF_WIDTH_ALIAS_F1 (cbrt)
+HALF_WIDTH_ALIAS_F1 (cbrt, MATH_NAME (advsimd, la, f32, cbrt))
 
 TEST_SIG (V, F, 1, cbrt, -10.0, 10.0)
-TEST_ULP (V_NAME_F1 (cbrt), 1.15)
-TEST_SYM_INTERVAL (V_NAME_F1 (cbrt), 0, inf, 1000000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, cbrt), 1.15)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cbrt), 0, inf, 1000000)

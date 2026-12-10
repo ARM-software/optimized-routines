@@ -9,6 +9,7 @@
 #include "test_defs.h"
 #include "v_poly_f32.h"
 #include "v_logf_inline.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -87,7 +88,8 @@ lookup (float32x4_t tbl, uint8x16_t idx)
    tail region:
    _ZGVnN4v_erfinvf(0x1.f7dbeep-1) got 0x1.b4793p+0
 				  want 0x1.b4793ap+0 .  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (erfinv) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, pa, f32,
+					  erfinv) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -155,17 +157,19 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (erfinv) (float32x4_t x)
 
   return vdivq_f32 (p, q);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, pa, f32, erfinv), V_NAME_F1 (erfinv))
 
-HALF_WIDTH_ALIAS_F1 (erfinv)
+HALF_WIDTH_ALIAS_F1 (erfinv, MATH_NAME (advsimd, pa, f32, erfinv))
 
 #if USE_MPFR
 # warning Not generating tests for _ZGVnN4v_erfinvf, as MPFR has no suitable reference
 #else
 TEST_SIG (V, F, 1, erfinv, -0.99, 0.99)
-TEST_ULP (V_NAME_F1 (erfinv), 4.49)
-TEST_SYM_INTERVAL (V_NAME_F1 (erfinv), 0, 0x1.fffffep-1, 40000)
+TEST_ULP (MATH_NAME (advsimd, pa, f32, erfinv), 4.49)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, pa, f32, erfinv), 0, 0x1.fffffep-1,
+		   40000)
 /* Test with control lane in each interval.  */
-TEST_CONTROL_VALUE (V_NAME_F1 (erfinv), 0.5)
-TEST_CONTROL_VALUE (V_NAME_F1 (erfinv), 0.8)
-TEST_CONTROL_VALUE (V_NAME_F1 (erfinv), 0.95)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, pa, f32, erfinv), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, pa, f32, erfinv), 0.8)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, pa, f32, erfinv), 0.95)
 #endif

@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -36,7 +37,7 @@ static const struct data
    z=1/x and shift = +-1/2. Maximum observed error is 2.76 ulps:
    _ZGVnN2v_atanpi(0x1.fa2d6912cd64fp-1) got 0x1.fc45a51bd497fp-3
 					want 0x1.fc45a51bd497cp-3.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (atanpi) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, atanpi) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -105,11 +106,12 @@ float64x2_t VPCS_ATTR V_NAME_D1 (atanpi) (float64x2_t x)
   /* y = shift + z * p(z^2).  */
   return vfmaq_f64 (shift, z, y);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, atanpi), V_NAME_D1 (atanpi))
 
-TEST_ULP (V_NAME_D1 (atanpi), 2.26)
-TEST_INTERVAL (V_NAME_D1 (atanpi), 0, 0x1p-30, 10000)
-TEST_INTERVAL (V_NAME_D1 (atanpi), -0, -0x1p-30, 1000)
-TEST_INTERVAL (V_NAME_D1 (atanpi), 0x1p-30, 0x1p53, 900000)
-TEST_INTERVAL (V_NAME_D1 (atanpi), -0x1p-30, -0x1p53, 90000)
-TEST_INTERVAL (V_NAME_D1 (atanpi), 0x1p53, inf, 10000)
-TEST_INTERVAL (V_NAME_D1 (atanpi), -0x1p53, -inf, 1000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, atanpi), 2.26)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atanpi), 0, 0x1p-30, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atanpi), -0, -0x1p-30, 1000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atanpi), 0x1p-30, 0x1p53, 900000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atanpi), -0x1p-30, -0x1p53, 90000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atanpi), 0x1p53, inf, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atanpi), -0x1p53, -inf, 1000)

@@ -7,6 +7,7 @@
 
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -49,8 +50,7 @@ specialcase (float32x4_t p, float32x4_t n, uint32x4_t e, const struct data *d)
    _ZGVnN4v_exp2f_1u (-0x1.f9fc6ap+6)
     got 0x1.6aeb28p-127
    want 0x1.6aeb24p-127.  */
-float32x4_t VPCS_ATTR
-_ZGVnN4v_exp2f_1u (float32x4_t x)
+float32x4_t VPCS_ATTR MATH_NAME (advsimd, ha, f32, exp2) (float32x4_t x)
 {
   /* exp2(x) = 2^n * poly(r), with poly(r) in [1/sqrt(2),sqrt(2)]
      x = n + r, with r in [-1/2, 1/2].  */
@@ -71,7 +71,8 @@ _ZGVnN4v_exp2f_1u (float32x4_t x)
     return specialcase (p, n, e, d);
   return scale * p;
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, ha, f32, exp2), _ZGVnN4v_exp2f_1u)
 
-TEST_ULP (_ZGVnN4v_exp2f_1u, 0.38)
-TEST_INTERVAL (_ZGVnN4v_exp2f_1u, 0, 0xffff0000, 10000)
-TEST_SYM_INTERVAL (_ZGVnN4v_exp2f_1u, 0x1p-14, 0x1p8, 500000)
+TEST_ULP (MATH_NAME (advsimd, ha, f32, exp2), 0.38)
+TEST_INTERVAL (MATH_NAME (advsimd, ha, f32, exp2), 0, 0xffff0000, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, ha, f32, exp2), 0x1p-14, 0x1p8, 500000)

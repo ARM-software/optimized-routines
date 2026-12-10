@@ -6,6 +6,7 @@
  */
 
 #include "v_sincos_common.h"
+#include "math_entry.h"
 #include "v_math.h"
 #include "test_defs.h"
 
@@ -51,8 +52,8 @@ special_case (float64x2_t x, uint64x2_t cmp)
    _ZGVnN2v_sincos_stret_cos (0x1.d187aa5fac8f7p+3)
     got -0x1.98c7cd085e031p-2
    want -0x1.98c7cd085e02ep-2.  */
-VPCS_ATTR float64x2x2_t
-_ZGVnN2v_sincos_stret (float64x2_t x)
+VPCS_ATTR float64x2x2_t MATH_NAME (advsimd, la, f64,
+				   sincos_stret) (float64x2_t x)
 {
   const struct v_sincos_data *d = ptr_barrier (&v_sincos_data);
   uint64x2_t special = vcagtq_f64 (x, d->range_val);
@@ -63,11 +64,14 @@ _ZGVnN2v_sincos_stret (float64x2_t x)
   return v_sincos_inline (x, d);
 }
 
-TEST_ULP (_ZGVnN2v_sincos_stret_sin, 2.68)
-TEST_ULP (_ZGVnN2v_sincos_stret_cos, 2.69)
+MATH_GNU_ALIAS (VD1_STRET, MATH_NAME (advsimd, la, f64, sincos_stret),
+		_ZGVnN2v_sincos_stret)
+
+TEST_ULP (MATH_NAME (advsimd, la, f64, sincos_stret_sin), 2.68)
+TEST_ULP (MATH_NAME (advsimd, la, f64, sincos_stret_cos), 2.69)
 #define V_SINCOS_STRET_INTERVAL(lo, hi, n)                                    \
-  TEST_INTERVAL (_ZGVnN2v_sincos_stret_sin, lo, hi, n)                        \
-  TEST_INTERVAL (_ZGVnN2v_sincos_stret_cos, lo, hi, n)
+  TEST_INTERVAL (MATH_NAME (advsimd, la, f64, sincos_stret_sin), lo, hi, n)   \
+  TEST_INTERVAL (MATH_NAME (advsimd, la, f64, sincos_stret_cos), lo, hi, n)
 V_SINCOS_STRET_INTERVAL (0, 0, 1)
 V_SINCOS_STRET_INTERVAL (-0, -0, 1)
 V_SINCOS_STRET_INTERVAL (0.5, 0.5, 1)

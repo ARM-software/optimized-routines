@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -57,7 +58,8 @@ zeroinfnan (uint32x4_t i, const struct data *d)
 /* Fast implementation of vector atan2f. Maximum observed error is 2.89 ULP:
    _ZGVnN4vv_atan2pif (0x1.bd397p+54, 0x1.e79a4ap+54) got 0x1.e2678ep-3
 						     want 0x1.e26794p-3.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (atan2pi) (float32x4_t y,
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  atan2pi) (float32x4_t y,
 						    float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
@@ -124,13 +126,14 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (atan2pi) (float32x4_t y,
   return vreinterpretq_f32_u32 (
       veorq_u32 (vreinterpretq_u32_f32 (ret), sign_xy));
 }
+MATH_GNU_ALIAS (VF2, MATH_NAME (advsimd, la, f32, atan2pi),
+		V_NAME_F2 (atan2pi))
 
-HALF_WIDTH_ALIAS_F2 (atan2pi)
+HALF_WIDTH_ALIAS_F2 (atan2pi, MATH_NAME (advsimd, la, f32, atan2pi))
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
-TEST_ULP (V_NAME_F2 (atan2pi), 2.39)
-TEST_INTERVAL (V_NAME_F2 (atan2pi), -10.0, 10.0, 50000)
-TEST_INTERVAL (V_NAME_F2 (atan2pi), -1.0, 1.0, 40000)
-TEST_INTERVAL (V_NAME_F2 (atan2pi), 0.0, 1.0, 40000)
-TEST_INTERVAL (V_NAME_F2 (atan2pi), 1.0, 100.0, 40000)
-TEST_INTERVAL (V_NAME_F2 (atan2pi), 1e6, 1e32, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, atan2pi), 2.39)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2pi), -10.0, 10.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2pi), -1.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2pi), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2pi), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2pi), 1e6, 1e32, 40000)

@@ -8,6 +8,7 @@
 #include "v_sincosf_common.h"
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static float32x4x2_t VPCS_ATTR NOINLINE
 special_case (float32x4_t x, uint32x4_t special)
@@ -42,8 +43,7 @@ special_case (float32x4_t x, uint32x4_t special)
    _ZGVnN4v_cexpif_cos (0x1.a2785ap+108)
     got -0x1.dc17fp-2
    want -0x1.dc17f4p-2.  */
-VPCS_ATTR float32x4x2_t
-_ZGVnN4v_cexpif (float32x4_t x)
+VPCS_ATTR float32x4x2_t MATH_NAME (advsimd, la, f32, cexpi) (float32x4_t x)
 {
   const struct v_sincosf_data *d = ptr_barrier (&v_sincosf_data);
   uint32x4_t special = check_ge_rangeval (x, d);
@@ -51,12 +51,14 @@ _ZGVnN4v_cexpif (float32x4_t x)
     return special_case (x, special);
   return v_sincosf_inline (x, d);
 }
+MATH_GNU_ALIAS (VF1_STRET, MATH_NAME (advsimd, la, f32, cexpi),
+		_ZGVnN4v_cexpif)
 
-TEST_ULP (_ZGVnN4v_cexpif_sin, 1.42)
-TEST_ULP (_ZGVnN4v_cexpif_cos, 1.43)
+TEST_ULP (MATH_NAME (advsimd, la, f32, cexpi_sin), 1.42)
+TEST_ULP (MATH_NAME (advsimd, la, f32, cexpi_cos), 1.43)
 #define V_CEXPIF_INTERVAL(lo, hi, n)                                          \
-  TEST_INTERVAL (_ZGVnN4v_cexpif_sin, lo, hi, n)                              \
-  TEST_INTERVAL (_ZGVnN4v_cexpif_cos, lo, hi, n)
+  TEST_INTERVAL (MATH_NAME (advsimd, la, f32, cexpi_sin), lo, hi, n)          \
+  TEST_INTERVAL (MATH_NAME (advsimd, la, f32, cexpi_cos), lo, hi, n)
 V_CEXPIF_INTERVAL (0, 0x1p20, 500000)
 V_CEXPIF_INTERVAL (-0, -0x1p20, 500000)
 V_CEXPIF_INTERVAL (0x1p20, inf, 10000)

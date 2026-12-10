@@ -10,6 +10,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "v_poly_f64.h"
+#include "math_entry.h"
 #define V_LOG_INLINE_POLY_ORDER 4
 #include "v_log_inline.h"
 
@@ -102,7 +103,7 @@ notails (float64x2_t x, const struct data *d)
    error function in single-precision. Largest observed error is 24.75 ULP:
    _ZGVnN2v_erfinv(0x1.fc861d81c2ba8p-1) got 0x1.ea05472686625p+0
 					want 0x1.ea0547268660cp+0.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (erfinv) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, pa, f64, erfinv) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
   /* Calculate inverse error using algorithm described in
@@ -149,17 +150,21 @@ float64x2_t VPCS_ATTR V_NAME_D1 (erfinv) (float64x2_t x)
 
   return vdivq_f64 (p, q);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, pa, f64, erfinv), V_NAME_D1 (erfinv))
 
 #if USE_MPFR
 # warning Not generating tests for _ZGVnN2v_erfinv, as MPFR has no suitable reference
 #else
 TEST_SIG (V, D, 1, erfinv, -0.99, 0.99)
-TEST_ULP (V_NAME_D1 (erfinv), 24.8)
-TEST_SYM_INTERVAL (V_NAME_D1 (erfinv), 0, 0x1.fffffffffffffp-1, 100000)
-TEST_SYM_INTERVAL (V_NAME_D1 (erfinv), 0, 0x1.fffffffffffffp-1, 100000)
-TEST_SYM_INTERVAL (V_NAME_D1 (erfinv), 0, 0x1.fffffffffffffp-1, 100000)
+TEST_ULP (MATH_NAME (advsimd, pa, f64, erfinv), 24.8)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, pa, f64, erfinv), 0,
+		   0x1.fffffffffffffp-1, 100000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, pa, f64, erfinv), 0,
+		   0x1.fffffffffffffp-1, 100000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, pa, f64, erfinv), 0,
+		   0x1.fffffffffffffp-1, 100000)
 /* Test with control lane in each interval.  */
-TEST_CONTROL_VALUE (V_NAME_D1 (erfinv), 0.5)
-TEST_CONTROL_VALUE (V_NAME_D1 (erfinv), 0.8)
-TEST_CONTROL_VALUE (V_NAME_D1 (erfinv), 0.95)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, pa, f64, erfinv), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, pa, f64, erfinv), 0.8)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, pa, f64, erfinv), 0.95)
 #endif

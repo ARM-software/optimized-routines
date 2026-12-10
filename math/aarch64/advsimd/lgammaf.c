@@ -9,11 +9,13 @@
 #include <math.h>
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Single-precision correctly rounded vector lgammaf_r routine.
    This implementation loops over scalar lgammaf_r, but discards
    the sign information.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (lgamma) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, base, f32,
+					  lgamma) (float32x4_t x)
 {
   int sign;
   float32x4_t y = vdupq_n_f32 (0.0f);
@@ -25,9 +27,11 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (lgamma) (float32x4_t x)
 
   return y;
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, base, f32, lgamma),
+		V_NAME_F1 (lgamma))
 
-HALF_WIDTH_ALIAS_F1 (lgamma)
+HALF_WIDTH_ALIAS_F1 (lgamma, MATH_NAME (advsimd, base, f32, lgamma))
 
-TEST_ULP (V_NAME_F1 (lgamma), 0.0)
-TEST_INTERVAL (V_NAME_F1 (lgamma), 0, inf, 20000)
-TEST_INTERVAL (V_NAME_F1 (lgamma), -0, -inf, 20000)
+TEST_ULP (MATH_NAME (advsimd, base, f32, lgamma), 0.0)
+TEST_INTERVAL (MATH_NAME (advsimd, base, f32, lgamma), 0, inf, 20000)
+TEST_INTERVAL (MATH_NAME (advsimd, base, f32, lgamma), -0, -inf, 20000)

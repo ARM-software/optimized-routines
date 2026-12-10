@@ -9,6 +9,7 @@
 #include "v_poly_f32.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -43,7 +44,8 @@ static const struct data
    The largest observed error in this region is 1.32 ulps,
    _ZGVnN4v_acosf (0x1.15ba56p-1) got 0x1.feb33p-1
 				 want 0x1.feb32ep-1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (acos) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  acos) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -78,14 +80,15 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (acos) (float32x4_t x)
 
   return vfmaq_f32 (add, mul, y);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, acos), V_NAME_F1 (acos))
 
-HALF_WIDTH_ALIAS_F1 (acos)
+HALF_WIDTH_ALIAS_F1 (acos, MATH_NAME (advsimd, la, f32, acos))
 
 TEST_SIG (V, F, 1, acos, -1.0, 1.0)
-TEST_ULP (V_NAME_F1 (acos), 0.82)
-TEST_INTERVAL (V_NAME_F1 (acos), 0, 0x1p-26, 5000)
-TEST_INTERVAL (V_NAME_F1 (acos), 0x1p-26, 0.5, 50000)
-TEST_INTERVAL (V_NAME_F1 (acos), 0.5, 1.0, 50000)
-TEST_INTERVAL (V_NAME_F1 (acos), 1.0, 0x1p11, 50000)
-TEST_INTERVAL (V_NAME_F1 (acos), 0x1p11, inf, 20000)
-TEST_INTERVAL (V_NAME_F1 (acos), -0, -inf, 20000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, acos), 0.82)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acos), 0, 0x1p-26, 5000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acos), 0x1p-26, 0.5, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acos), 0.5, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acos), 1.0, 0x1p11, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acos), 0x1p11, inf, 20000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acos), -0, -inf, 20000)

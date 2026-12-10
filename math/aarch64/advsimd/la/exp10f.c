@@ -10,6 +10,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "v_expf_special_inline.h"
+#include "math_entry.h"
 
 /* Value of |x| above which scale overflows without special treatment.  */
 #define SpecialBound 0x1.30a46f1561911p+5 /* ≈ 38.09.  */
@@ -50,7 +51,8 @@ static const struct data
    The maximum error is 1.86 +0.5 ULP:
    _ZGVnN4v_exp10f(0x1.be2b36p+1) got 0x1.7e79c4p+11
 				 want 0x1.7e79cp+11.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (exp10) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  exp10) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -77,16 +79,19 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (exp10) (float32x4_t x)
     return expf_special (poly, n, e, cmp, scale, &d->special_data);
   return vfmaq_f32 (scale, poly, scale);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, exp10), V_NAME_F1 (exp10))
 
-HALF_WIDTH_ALIAS_F1 (exp10)
+HALF_WIDTH_ALIAS_F1 (exp10, MATH_NAME (advsimd, la, f32, exp10))
 
 #if WANT_EXP10_TESTS
 TEST_SIG (S, F, 1, exp10, -9.9, 9.9)
 TEST_SIG (V, F, 1, exp10, -9.9, 9.9)
-TEST_ULP (V_NAME_F1 (exp10), 1.86)
-TEST_INTERVAL (V_NAME_F1 (exp10), 0, 0xffff0000, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (exp10), 0, 0x1p-23, 50000)
-TEST_SYM_INTERVAL (V_NAME_F1 (exp10), 0x1p-23, SpecialBound, 50000)
-TEST_SYM_INTERVAL (V_NAME_F1 (exp10), SpecialBound, 0x1.8p+7, 50000)
-TEST_SYM_INTERVAL (V_NAME_F1 (exp10), 0x1.8p+7, inf, 50000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, exp10), 1.86)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, exp10), 0, 0xffff0000, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, exp10), 0, 0x1p-23, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, exp10), 0x1p-23, SpecialBound,
+		   50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, exp10), SpecialBound, 0x1.8p+7,
+		   50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, exp10), 0x1.8p+7, inf, 50000)
 #endif

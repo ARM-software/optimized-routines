@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -102,7 +103,8 @@ special_case (uint32x4_t u_off, const struct data *d)
    Maximum error: 1.99 + 0.5
    _ZGVnN4v_log2f(0x1.558174p+0) got 0x1.a9be84p-2
 				want 0x1.a9be8p-2.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log2) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  log2) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -122,14 +124,15 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log2) (float32x4_t x)
     return special_case (u_off, d);
   return inline_log2f (u_off, n, d);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, log2), V_NAME_F1 (log2))
 
-HALF_WIDTH_ALIAS_F1 (log2)
+HALF_WIDTH_ALIAS_F1 (log2, MATH_NAME (advsimd, la, f32, log2))
 
 TEST_SIG (V, F, 1, log2, 0.01, 11.1)
-TEST_ULP (V_NAME_F1 (log2), 1.99)
-TEST_INTERVAL (V_NAME_F1 (log2), -0.0, -0x1p126, 100)
-TEST_INTERVAL (V_NAME_F1 (log2), 0x1p-149, 0x1p-126, 4000)
-TEST_INTERVAL (V_NAME_F1 (log2), 0x1p-126, 0x1p-23, 50000)
-TEST_INTERVAL (V_NAME_F1 (log2), 0x1p-23, 1.0, 50000)
-TEST_INTERVAL (V_NAME_F1 (log2), 1.0, 100, 50000)
-TEST_INTERVAL (V_NAME_F1 (log2), 100, inf, 50000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, log2), 1.99)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2), -0.0, -0x1p126, 100)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2), 0x1p-149, 0x1p-126, 4000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2), 0x1p-126, 0x1p-23, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2), 0x1p-23, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2), 1.0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2), 100, inf, 50000)

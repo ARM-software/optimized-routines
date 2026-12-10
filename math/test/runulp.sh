@@ -97,7 +97,7 @@ do
 
     # Ignore fenv exceptions for vector routines, as well as a special exception for
     # scalar erfinv, and sincos.
-    if [[ $F =~ _ZGV.* ]] || [[ $F =~ arm_math_(advsimd|sve).* ]] \
+    if [[ $F =~ _ZGV.* ]] || [[ $F =~ arm_math_.*(advsimd|sve)_ ]] || [[ $F =~ arm_math_(advsimd|sve).* ]] \
     || [[ "$F" == "erfinv" ]] || [[ $F =~ ^sincospi ]]; then
         t $F $LO $HI $N -z -f
     else

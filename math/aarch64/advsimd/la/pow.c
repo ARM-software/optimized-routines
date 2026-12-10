@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "v_math.h"
 #include "v_pow_inline.h"
+#include "math_entry.h"
 
 static double NOINLINE
 pow_scalar_special_case (double x, double y)
@@ -107,7 +108,8 @@ scalar_fallback (float64x2_t x, float64x2_t y)
    _ZGVnN2vv_pow(0x1.024a3e56b3c3p-136, 0x1.87910248b58acp-13)
      got 0x1.f71162f473251p-1
     want 0x1.f71162f473252p-1.  */
-float64x2_t VPCS_ATTR V_NAME_D2 (pow) (float64x2_t x, float64x2_t y)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, pow) (float64x2_t x,
+							 float64x2_t y)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -145,14 +147,15 @@ float64x2_t VPCS_ATTR V_NAME_D2 (pow) (float64x2_t x, float64x2_t y)
   /* Core computation of exp (y * log (x)).  */
   return v_pow_inline (x, y, d);
 }
+MATH_GNU_ALIAS (VD2, MATH_NAME (advsimd, la, f64, pow), V_NAME_D2 (pow))
 
 TEST_SIG (V, D, 2, pow)
-TEST_ULP (V_NAME_D2 (pow), 0.55)
+TEST_ULP (MATH_NAME (advsimd, la, f64, pow), 0.55)
 #define V_POW_INTERVAL2(xlo, xhi, ylo, yhi, n)                                \
-  TEST_INTERVAL2 (V_NAME_D2 (pow), xlo, xhi, ylo, yhi, n)                     \
-  TEST_INTERVAL2 (V_NAME_D2 (pow), xlo, xhi, -ylo, -yhi, n)                   \
-  TEST_INTERVAL2 (V_NAME_D2 (pow), -xlo, -xhi, ylo, yhi, n)                   \
-  TEST_INTERVAL2 (V_NAME_D2 (pow), -xlo, -xhi, -ylo, -yhi, n)
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), xlo, xhi, ylo, yhi, n)   \
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), xlo, xhi, -ylo, -yhi, n) \
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -xlo, -xhi, ylo, yhi, n) \
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -xlo, -xhi, -ylo, -yhi, n)
 #define EXPAND(str) str##000000000
 #define SHL52(str) EXPAND (str)
 /* Wide intervals spanning the whole domain.  */
@@ -171,8 +174,10 @@ V_POW_INTERVAL2 (0x1.ep-1, 0x1.1p0, 0x1p8, 0x1p16, 10000)
 V_POW_INTERVAL2 (0x1p-300, 0x1p-200, 0x1p-20, 0x1p-10, 10000)
 V_POW_INTERVAL2 (0x1p50, 0x1p100, 0x1p-20, 0x1p-10, 10000)
 /* Common intervals with constrained signs.  */
-TEST_INTERVAL2 (V_NAME_D2 (pow), -0.0, -10.0, 0.0, 10.0, 10000)
-TEST_INTERVAL2 (V_NAME_D2 (pow), 0.0, 10.0, -0.0, -10.0, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -0.0, -10.0, 0.0, 10.0,
+		10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 0.0, 10.0, -0.0, -10.0,
+		10000)
 #define V_POW_SPECIALX(ylo, yhi, n)                                           \
   V_POW_INTERVAL2 (0, 0, ylo, yhi, n)                                         \
   V_POW_INTERVAL2 (1, 1, ylo, yhi, n)                                         \
@@ -199,15 +204,22 @@ V_POW_SPECIALY (1.0, 1.0, 1)
 V_POW_SPECIALY (inf, inf, 1)
 V_POW_SPECIALY (0xffff000000000000, 0xffff000000000000, 1)
 /* x is negative.  */
-TEST_INTERVAL2 (V_NAME_D2 (pow), -0.0, -inf, 0, 0xffff000000000000, 1000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -0.0, -inf, 0,
+		0xffff000000000000, 1000)
 
 /* pow-specific cases, not shared with powr.  */
 
 /* x is negative, y is odd or even integer.  */
-TEST_INTERVAL2 (V_NAME_D2 (pow), -0.0, -10.0, 3.0, 3.0, 10000)
-TEST_INTERVAL2 (V_NAME_D2 (pow), -0.0, -10.0, 4.0, 4.0, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -0.0, -10.0, 3.0, 3.0,
+		10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -0.0, -10.0, 4.0, 4.0,
+		10000)
 /* 1.0^y.  */
-TEST_INTERVAL2 (V_NAME_D2 (pow), 1.0, 1.0, 0.0, 0x1p-50, 1000)
-TEST_INTERVAL2 (V_NAME_D2 (pow), 1.0, 1.0, 0x1p-50, 1.0, 1000)
-TEST_INTERVAL2 (V_NAME_D2 (pow), 1.0, 1.0, 1.0, 0x1p100, 1000)
-TEST_INTERVAL2 (V_NAME_D2 (pow), 1.0, 1.0, -1.0, -0x1p120, 1000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 1.0, 1.0, 0.0, 0x1p-50,
+		1000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 1.0, 1.0, 0x1p-50, 1.0,
+		1000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 1.0, 1.0, 1.0, 0x1p100,
+		1000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 1.0, 1.0, -1.0, -0x1p120,
+		1000)

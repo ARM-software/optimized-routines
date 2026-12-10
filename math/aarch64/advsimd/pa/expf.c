@@ -6,6 +6,7 @@
  */
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -54,8 +55,8 @@ special_case (float32x4_t poly, float32x4_t n, uint32x4_t e, uint32x4_t cmp1,
    Maximum error: 1741.71 +0.5 ULP
    arm_math_advsimd_fast_expf(-0x1.5b7322p+6) got 0x1.9b56bep-126
 					     want 0x1.9b491cp-126.  */
-float32x4_t VPCS_ATTR NOINLINE
-arm_math_advsimd_fast_expf (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, pa, f32,
+					  exp) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
   float32x4_t ln2_c2 = vld1q_f32 (&d->inv_ln2);
@@ -82,7 +83,8 @@ arm_math_advsimd_fast_expf (float32x4_t x)
   poly = vfmaq_f32 (v_f32 (1.0f), r, poly);
   return vreinterpretq_f32_u32 (vaddq_u32 (vreinterpretq_u32_f32 (poly), e));
 }
+MATH_ALIAS (VF1, MATH_NAME (advsimd, pa, f32, exp), arm_math_advsimd_fast_expf)
 
-TEST_ULP (arm_math_advsimd_fast_expf, 4096)
-TEST_SYM_INTERVAL (arm_math_advsimd_fast_expf, 0.0, 125.0f, 50000)
-TEST_SYM_INTERVAL (arm_math_advsimd_fast_expf, 125.0f, inf, 50000)
+TEST_ULP (MATH_NAME (advsimd, pa, f32, exp), 4096)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, pa, f32, exp), 0.0, 125.0f, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, pa, f32, exp), 125.0f, inf, 50000)

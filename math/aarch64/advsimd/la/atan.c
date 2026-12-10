@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -42,7 +43,7 @@ static const struct data
    _ZGVnN2v_atan (0x1.0008d737eb3e6p+0)
     got 0x1.92288c551a4c1p-1
    want 0x1.92288c551a4c3p-1.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (atan) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, atan) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
   float64x2_t c13 = vld1q_f64 (&d->c1);
@@ -126,14 +127,15 @@ float64x2_t VPCS_ATTR V_NAME_D1 (atan) (float64x2_t x)
   y = vfmsq_f64 (v_f64 (-1.0), z2, y);
   return vfmsq_f64 (shift, z, y);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, atan), V_NAME_D1 (atan))
 
 TEST_SIG (V, D, 1, atan, -10.0, 10.0)
-TEST_ULP (V_NAME_D1 (atan), 1.95)
-TEST_INTERVAL (V_NAME_D1 (atan), 0, 0x1p-30, 10000)
-TEST_INTERVAL (V_NAME_D1 (atan), -0, -0x1p-30, 1000)
-TEST_INTERVAL (V_NAME_D1 (atan), 0x1p-30, 0x1p53, 900000)
-TEST_INTERVAL (V_NAME_D1 (atan), -0x1p-30, -0x1p53, 90000)
-TEST_INTERVAL (V_NAME_D1 (atan), 0x1p53, inf, 10000)
-TEST_INTERVAL (V_NAME_D1 (atan), -0x1p53, -inf, 1000)
-TEST_CONTROL_VALUE (V_NAME_D1 (atan), 0.5)
-TEST_CONTROL_VALUE (V_NAME_D1 (atan), 1.5)
+TEST_ULP (MATH_NAME (advsimd, la, f64, atan), 1.95)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan), 0, 0x1p-30, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan), -0, -0x1p-30, 1000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan), 0x1p-30, 0x1p53, 900000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan), -0x1p-30, -0x1p53, 90000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan), 0x1p53, inf, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan), -0x1p53, -inf, 1000)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f64, atan), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f64, atan), 1.5)

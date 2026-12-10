@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "v_log1pf_inline.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -50,7 +51,8 @@ special_case (float32x4_t x, float32x4_t y, float32x4_t halfsign,
    The maximum error is 2.93 ULP:
    _ZGVnN4v_atanhf(0x1.f43d7p-5) got 0x1.f4dcfep-5
 				want 0x1.f4dcf8p-5.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atanh) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  atanh) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -77,15 +79,16 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atanh) (float32x4_t x)
   float32x4_t y = log1pf_inline (r, &d->log1pf_consts);
   return vmulq_f32 (halfsign, y);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, atanh), V_NAME_F1 (atanh))
 
-HALF_WIDTH_ALIAS_F1 (atanh)
+HALF_WIDTH_ALIAS_F1 (atanh, MATH_NAME (advsimd, la, f32, atanh))
 
 TEST_SIG (V, F, 1, atanh, -1.0, 1.0)
-TEST_ULP (V_NAME_F1 (atanh), 2.44)
-TEST_SYM_INTERVAL (V_NAME_F1 (atanh), 0, 0x1p-12, 500)
-TEST_SYM_INTERVAL (V_NAME_F1 (atanh), 0x1p-12, 1, 200000)
-TEST_SYM_INTERVAL (V_NAME_F1 (atanh), 1, inf, 1000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, atanh), 2.44)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atanh), 0, 0x1p-12, 500)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atanh), 0x1p-12, 1, 200000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atanh), 1, inf, 1000)
 /* atanh is asymptotic at 1, which is the default control value - have to set
  -c 0 specially to ensure fp exceptions are triggered correctly (choice of
  control lane is irrelevant if fp exceptions are disabled).  */
-TEST_CONTROL_VALUE (V_NAME_F1 (atanh), 0)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f32, atanh), 0)

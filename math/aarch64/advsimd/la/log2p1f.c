@@ -7,6 +7,7 @@
 
 #include "test_defs.h"
 #include "v_math.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -15,18 +16,17 @@ static const struct data
   float32x4_t c2, c4, c6, c8, c10, c12;
   float c1, c3, c5, c7, c9, c11, one_quarter, small;
   float32x4_t pinf, minf, nan;
-} data = {
-  /* Polynomial generated using FPMinimax in [-0.25, 0.5].  */
-  .c1 = 0x1.715476p0,	   .c2 = V4 (-0x1.71548p-1),
-  .c3 = 0x1.ec718p-2,	   .c4 = V4 (-0x1.714fecp-2),
-  .c5 = 0x1.27498ep-2,	   .c6 = V4 (-0x1.ecd864p-3),
-  .c7 = 0x1.ace5b4p-3,	   .c8 = V4 (-0x1.7800fcp-3),
-  .c9 = 0x1.226c92p-3,	   .c10 = V4 (-0x1.92cbb2p-4),
-  .c11 = 0x1.624cb2p-4,	   .c12 = V4 (-0x1.bb0f1p-5),
-  .four = V4 (0x40800000), .three_quarters = V4 (0x3f400000),
-  .one_quarter = 0.25f,	   .small = 0x1p-23f,
-  .pinf = V4 (INFINITY),   .minf = V4 (-INFINITY),
-  .nan = V4 (NAN)
+} data = { /* Polynomial generated using FPMinimax in [-0.25, 0.5].  */
+	   .c1 = 0x1.715476p0,	    .c2 = V4 (-0x1.71548p-1),
+	   .c3 = 0x1.ec718p-2,	    .c4 = V4 (-0x1.714fecp-2),
+	   .c5 = 0x1.27498ep-2,	    .c6 = V4 (-0x1.ecd864p-3),
+	   .c7 = 0x1.ace5b4p-3,	    .c8 = V4 (-0x1.7800fcp-3),
+	   .c9 = 0x1.226c92p-3,	    .c10 = V4 (-0x1.92cbb2p-4),
+	   .c11 = 0x1.624cb2p-4,    .c12 = V4 (-0x1.bb0f1p-5),
+	   .four = V4 (0x40800000), .three_quarters = V4 (0x3f400000),
+	   .one_quarter = 0.25f,    .small = 0x1p-23f,
+	   .pinf = V4 (INFINITY),   .minf = V4 (-INFINITY),
+	   .nan = V4 (NAN)
 };
 
 static inline float32x4_t
@@ -44,7 +44,8 @@ special_case (float32x4_t x, float32x4_t y, uint32x4_t cmp,
    Worst-case error is 1.93 ULP:
    _ZGVnN4v_log2p1f(0x1.8789fcp-2) got 0x1.de58d4p-2
 				  want 0x1.de58d8p-2.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log2p1) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  log2p1) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -99,10 +100,12 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log2p1) (float32x4_t x)
 
   return vfmaq_f32 (scaled_c1, m2, p);
 }
-HALF_WIDTH_ALIAS_F1 (log2p1)
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, log2p1), V_NAME_F1 (log2p1))
 
-TEST_ULP (V_NAME_F1 (log2p1), 1.43)
-TEST_SYM_INTERVAL (V_NAME_F1 (log2p1), 0.0, 0x1p-23, 30000)
-TEST_SYM_INTERVAL (V_NAME_F1 (log2p1), 0x1p-23, 1, 50000)
-TEST_INTERVAL (V_NAME_F1 (log2p1), 1, inf, 50000)
-TEST_INTERVAL (V_NAME_F1 (log2p1), -1.0, -inf, 1000)
+HALF_WIDTH_ALIAS_F1 (log2p1, MATH_NAME (advsimd, la, f32, log2p1))
+
+TEST_ULP (MATH_NAME (advsimd, la, f32, log2p1), 1.43)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, log2p1), 0.0, 0x1p-23, 30000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, log2p1), 0x1p-23, 1, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2p1), 1, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log2p1), -1.0, -inf, 1000)

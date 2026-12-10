@@ -10,6 +10,7 @@
 #include "test_defs.h"
 #include "test_sig.h"
 #include "v_trigf_fallback.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -71,7 +72,8 @@ special_case (float32x4_t x, float32x4_t y, uint32x4_t odd, uint32x4_t cmp)
    _ZGVnN4v_sinf (0x1.dbe63cp+36)
     got -0x1.d76b4p-2
    want -0x1.d76b44p-2.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (sin) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  sin) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
   uint32x4_t cmp = vcageq_f32 (x, d->range_val);
@@ -101,10 +103,11 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (sin) (float32x4_t x)
     return special_case (x, y, odd, cmp);
   return vreinterpretq_f32_u32 (veorq_u32 (vreinterpretq_u32_f32 (y), odd));
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, sin), V_NAME_F1 (sin))
 
-HALF_WIDTH_ALIAS_F1 (sin)
+HALF_WIDTH_ALIAS_F1 (sin, MATH_NAME (advsimd, la, f32, sin))
 
 TEST_SIG (V, F, 1, sin, -3.1, 3.1)
-TEST_ULP (V_NAME_F1 (sin), 1.42)
-TEST_SYM_INTERVAL (V_NAME_F1 (sin), 0, 0x1p20, 500000)
-TEST_SYM_INTERVAL (V_NAME_F1 (sin), 0x1p20, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, sin), 1.42)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, sin), 0, 0x1p20, 500000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, sin), 0x1p20, inf, 10000)

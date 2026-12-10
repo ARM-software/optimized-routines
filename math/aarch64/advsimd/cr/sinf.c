@@ -6,6 +6,7 @@
  */
 
 #include "v_math.h"
+#include "math_entry.h"
 #include "test_defs.h"
 #include "test_sig.h"
 
@@ -152,7 +153,7 @@ inline_reduction (float64x2_t x, const struct data *d)
 }
 
 /* Single-precision correctly rounded vector sinf routine.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cr_sin) (float32x4_t x)
+float32x4_t VPCS_ATTR MATH_NAME (advsimd, cr, f32, sin) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&sinf_data);
 
@@ -176,10 +177,10 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cr_sin) (float32x4_t x)
   return vreinterpretq_f32_u32 (veorq_u32 (vreinterpretq_u32_f32 (y), sign));
 }
 
-HALF_WIDTH_ALIAS_F1 (cr_sin)
-
 TEST_SIG (V, F, 1, cr_sin, -3.1, 3.1)
-TEST_ULP (V_NAME_F1 (cr_sin), 0.00)
-TEST_SYM_INTERVAL (V_NAME_F1 (cr_sin), 0, 0x1p-12, 50000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cr_sin), 0x1p-12, 0x1.6d28cep52, 500000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cr_sin), 0x1.6d28cep52, inf, 500000)
+TEST_ULP (MATH_NAME (advsimd, cr, f32, sin), 0.00)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f32, sin), 0, 0x1p-12, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f32, sin), 0x1p-12, 0x1.6d28cep52,
+		   500000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f32, sin), 0x1.6d28cep52, inf,
+		   500000)

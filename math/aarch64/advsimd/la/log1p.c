@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define WANT_V_LOG1P_K0_SHORTCUT 0
 #include "v_log1p_inline.h"
@@ -41,7 +42,7 @@ special_case (float64x2_t x, uint64x2_t cmp, const struct data *d)
    Maximum observed error is 1.95 + 0.5 ULP
    _ZGVnN2v_log1p(0x1.658f7035c4014p+11) got 0x1.fd61d0727429dp+2
 					want 0x1.fd61d0727429fp+2 .  */
-float64x2_t VPCS_ATTR V_NAME_D1 (log1p) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, log1p) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -57,11 +58,12 @@ float64x2_t VPCS_ATTR V_NAME_D1 (log1p) (float64x2_t x)
 
   return log1p_inline (x, &d->d);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, log1p), V_NAME_D1 (log1p))
 
 TEST_SIG (V, D, 1, log1p, -0.9, 10.0)
-TEST_ULP (V_NAME_D1 (log1p), 1.95)
-TEST_SYM_INTERVAL (V_NAME_D1 (log1p), 0.0, 0x1p-23, 50000)
-TEST_SYM_INTERVAL (V_NAME_D1 (log1p), 0x1p-23, 0.001, 50000)
-TEST_SYM_INTERVAL (V_NAME_D1 (log1p), 0.001, 1.0, 50000)
-TEST_INTERVAL (V_NAME_D1 (log1p), 1, inf, 40000)
-TEST_INTERVAL (V_NAME_D1 (log1p), -1.0, -inf, 500)
+TEST_ULP (MATH_NAME (advsimd, la, f64, log1p), 1.95)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, log1p), 0.0, 0x1p-23, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, log1p), 0x1p-23, 0.001, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, log1p), 0.001, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log1p), 1, inf, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log1p), -1.0, -inf, 500)

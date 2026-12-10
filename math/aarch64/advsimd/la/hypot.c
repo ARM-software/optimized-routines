@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -96,7 +97,8 @@ static float64x2_t VPCS_ATTR inline special_case (uint64x2_t special,
    _ZGVnN2vv_hypot (0x1.6a1b193ff85b5p-204, 0x1.bc50676c2a447p-222)
     got 0x1.6a1b19400964ep-204
    want 0x1.6a1b19400964dp-204.  */
-float64x2_t VPCS_ATTR V_NAME_D2 (hypot) (float64x2_t x, float64x2_t y)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, hypot) (float64x2_t x,
+							   float64x2_t y)
 {
   const struct data *d = ptr_barrier (&data);
   float64x2_t sqsum = vfmaq_f64 (vmulq_f64 (x, x), y, y);
@@ -109,14 +111,15 @@ float64x2_t VPCS_ATTR V_NAME_D2 (hypot) (float64x2_t x, float64x2_t y)
 
   return vsqrtq_f64 (sqsum);
 }
+MATH_GNU_ALIAS (VD2, MATH_NAME (advsimd, la, f64, hypot), V_NAME_D2 (hypot))
 
 TEST_SIG (V, D, 2, hypot, -10.0, 10.0)
-TEST_ULP (V_NAME_D2 (hypot), 0.71)
-TEST_INTERVAL2 (V_NAME_D2 (hypot), 0, inf, 0, inf, 10000)
-TEST_INTERVAL2 (V_NAME_D2 (hypot), 0, inf, -0, -inf, 10000)
-TEST_INTERVAL2 (V_NAME_D2 (hypot), -0, -inf, 0, inf, 10000)
-TEST_INTERVAL2 (V_NAME_D2 (hypot), -0, -inf, -0, -inf, 10000)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), inf, inf, inf, inf, 1)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), inf, inf, nan, nan, 1)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), nan, nan, inf, inf, 1)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), nan, nan, nan, nan, 1)
+TEST_ULP (MATH_NAME (advsimd, la, f64, hypot), 0.71)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), 0, inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), 0, inf, -0, -inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), -0, -inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), -0, -inf, -0, -inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), inf, inf, inf, inf, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), inf, inf, nan, nan, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), nan, nan, inf, inf, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, hypot), nan, nan, nan, nan, 1)

@@ -8,6 +8,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "v_log1pf_inline.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -82,7 +83,8 @@ special_case (float32x4_t x, uint16x4_t special_u16, const struct data *d)
    _ZGVnN4v_acoshf(0x1.007ef2p+0) got 0x1.fdcdccp-5
 				 want 0x1.fdcdd2p-5.  */
 
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (acosh) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  acosh) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
   uint32x4_t ix = vreinterpretq_u32_f32 (x);
@@ -96,12 +98,13 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (acosh) (float32x4_t x)
     return special_case (x, special, d);
   return inline_acoshf (x, d);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, acosh), V_NAME_F1 (acosh))
 
-HALF_WIDTH_ALIAS_F1 (acosh)
+HALF_WIDTH_ALIAS_F1 (acosh, MATH_NAME (advsimd, la, f32, acosh))
 
 TEST_SIG (V, F, 1, acosh, 1.0, 10.0)
-TEST_ULP (V_NAME_F1 (acosh), 2.72)
-TEST_INTERVAL (V_NAME_F1 (acosh), 0, 1, 500)
-TEST_INTERVAL (V_NAME_F1 (acosh), 1, 0x1p64, 100000)
-TEST_INTERVAL (V_NAME_F1 (acosh), 0x1p64, inf, 1000)
-TEST_INTERVAL (V_NAME_F1 (acosh), -0, -inf, 1000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, acosh), 2.72)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acosh), 0, 1, 500)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acosh), 1, 0x1p64, 100000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acosh), 0x1p64, inf, 1000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, acosh), -0, -inf, 1000)

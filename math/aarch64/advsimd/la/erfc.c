@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -86,7 +87,7 @@ lookup (uint64x2_t i)
    V_NAME_D1 (erfc)(0x1.46cfe976733p+4) got 0x1.e15fcbea3e7afp-608
 				       want 0x1.e15fcbea3e7adp-608.  */
 VPCS_ATTR
-float64x2_t V_NAME_D1 (erfc) (float64x2_t x)
+float64x2_t MATH_NAME (advsimd, la, f64, erfc) (float64x2_t x)
 {
   const struct data *dat = ptr_barrier (&data);
 
@@ -157,11 +158,12 @@ float64x2_t V_NAME_D1 (erfc) (float64x2_t x)
 
   return vfmaq_f64 (off, fac, y);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, erfc), V_NAME_D1 (erfc))
 
 TEST_SIG (V, D, 1, erfc, -6.0, 28.0)
-TEST_ULP (V_NAME_D1 (erfc), 1.21)
-TEST_SYM_INTERVAL (V_NAME_D1 (erfc), 0, 0x1p-26, 40000)
-TEST_INTERVAL (V_NAME_D1 (erfc), 0x1p-26, 28.0, 40000)
-TEST_INTERVAL (V_NAME_D1 (erfc), -0x1p-26, -6.0, 40000)
-TEST_INTERVAL (V_NAME_D1 (erfc), 28.0, inf, 40000)
-TEST_INTERVAL (V_NAME_D1 (erfc), -6.0, -inf, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, erfc), 1.21)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, erfc), 0, 0x1p-26, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, erfc), 0x1p-26, 28.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, erfc), -0x1p-26, -6.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, erfc), 28.0, inf, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, erfc), -6.0, -inf, 40000)

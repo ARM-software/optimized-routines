@@ -8,6 +8,7 @@
 #include "test_defs.h"
 #include "test_sig.h"
 #include "v_math.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -130,7 +131,7 @@ special_case (float64x2_t x, uint64x2_t special, float64x2_t y, float64x2_t ax,
    For |x| >= 1, the greatest observed error is 2.87 ULP.
    _ZGVnN2v_asinh(-0x1.177c6017ce58ap+0) got -0x1.e3ba3d5cb1a46p-1
 					want -0x1.e3ba3d5cb1a49p-1.  */
-VPCS_ATTR float64x2_t V_NAME_D1 (asinh) (float64x2_t x)
+VPCS_ATTR float64x2_t MATH_NAME (advsimd, la, f64, asinh) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
   float64x2_t ax = vabsq_f64 (x);
@@ -193,15 +194,16 @@ VPCS_ATTR float64x2_t V_NAME_D1 (asinh) (float64x2_t x)
   /* Copy sign.  */
   return vbslq_f64 (d->abs_mask, y, x);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, asinh), V_NAME_D1 (asinh))
 
 TEST_SIG (V, D, 1, asinh, -10.0, 10.0)
-TEST_ULP (V_NAME_D1 (asinh), 2.37)
-TEST_SYM_INTERVAL (V_NAME_D1 (asinh), 0, 0x1p-26, 50000)
-TEST_SYM_INTERVAL (V_NAME_D1 (asinh), 0x1p-26, 1, 50000)
-TEST_SYM_INTERVAL (V_NAME_D1 (asinh), 1, 0x1p511, 50000)
-TEST_SYM_INTERVAL (V_NAME_D1 (asinh), 0x1p511, inf, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, asinh), 2.37)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, asinh), 0, 0x1p-26, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, asinh), 0x1p-26, 1, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, asinh), 1, 0x1p511, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, asinh), 0x1p511, inf, 40000)
 /* Test vector asinh 3 times, with control lane < 1, > 1 and special.
    Ensures the v_sel is choosing the right option in all cases.  */
-TEST_CONTROL_VALUE (V_NAME_D1 (asinh), 0.5)
-TEST_CONTROL_VALUE (V_NAME_D1 (asinh), 2)
-TEST_CONTROL_VALUE (V_NAME_D1 (asinh), 0x1p600)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f64, asinh), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f64, asinh), 2)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f64, asinh), 0x1p600)

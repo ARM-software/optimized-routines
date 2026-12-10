@@ -7,6 +7,7 @@
 #include "v_math.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -94,7 +95,8 @@ special_case (float32x4_t x, const struct data *d)
   Maximum observed error: 2.85 + 0.5
   _ZGVnN4v_logf(0x1.557298p+0) got 0x1.26edecp-2
 			      want 0x1.26ede6p-2.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  log) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -117,13 +119,14 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log) (float32x4_t x)
     return vbslq_f32 (special, special_case (x, d), inline_logf (u_off, n, d));
   return inline_logf (u_off, n, d);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, log), V_NAME_F1 (log))
 
-HALF_WIDTH_ALIAS_F1 (log)
+HALF_WIDTH_ALIAS_F1 (log, MATH_NAME (advsimd, la, f32, log))
 
 TEST_SIG (V, F, 1, log, 0.01, 11.1)
-TEST_ULP (V_NAME_F1 (log), 2.85)
-TEST_INTERVAL (V_NAME_F1 (log), 0, inf, 50000)
-TEST_INTERVAL (V_NAME_F1 (log), 0, 0x1p-128f, 50000)
-TEST_INTERVAL (V_NAME_F1 (log), 0, 100, 50000)
-TEST_INTERVAL (V_NAME_F1 (log), 0x1p126, inf, 50000)
-TEST_INTERVAL (V_NAME_F1 (log), -0, -inf, 100)
+TEST_ULP (MATH_NAME (advsimd, la, f32, log), 2.85)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log), 0, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log), 0, 0x1p-128f, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log), 0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log), 0x1p126, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log), -0, -inf, 100)

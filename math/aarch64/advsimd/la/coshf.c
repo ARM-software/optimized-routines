@@ -9,6 +9,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -62,7 +63,8 @@ special_case (float32x4_t x, float32x4_t t, uint32x4_t special)
    Maximum error is 2.38 ULP:
    _ZGVnN4v_coshf (0x1.e8001ep+1) got 0x1.6a491ep+4
 				 want 0x1.6a4922p+4.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cosh) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  cosh) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -81,14 +83,16 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cosh) (float32x4_t x)
   float32x4_t half_over_t = vdivq_f32 (v_f32 (0.5), t);
   return vaddq_f32 (half_t, half_over_t);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, cosh), V_NAME_F1 (cosh))
 
-HALF_WIDTH_ALIAS_F1 (cosh)
+HALF_WIDTH_ALIAS_F1 (cosh, MATH_NAME (advsimd, la, f32, cosh))
 
 TEST_SIG (V, F, 1, cosh, -10.0, 10.0)
-TEST_ULP (V_NAME_F1 (cosh), 1.89)
-TEST_SYM_INTERVAL (V_NAME_F1 (cosh), 0, 0x1p-63, 1000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cosh), 0x1p-63, 1, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cosh), 1, 0x1.5a92d8p+6, 80000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cosh), 0x1.5a92d8p+6, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, cosh), 1.89)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cosh), 0, 0x1p-63, 1000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cosh), 0x1p-63, 1, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cosh), 1, 0x1.5a92d8p+6, 80000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cosh), 0x1.5a92d8p+6, inf,
+		   10000)
 /* Full range including NaNs.  */
-TEST_SYM_INTERVAL (V_NAME_F1 (cosh), 0, 0xffff0000, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cosh), 0, 0xffff0000, 50000)

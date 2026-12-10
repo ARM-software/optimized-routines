@@ -8,6 +8,7 @@
 #include "v_sincos_common.h"
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static float64x2x2_t VPCS_ATTR NOINLINE
 special_case (float64x2_t x, uint64x2_t cmp)
@@ -51,8 +52,7 @@ special_case (float64x2_t x, uint64x2_t cmp)
    _ZGVnN2v_cexpi_cos (0x1.d187aa5fac8f7p+3)
     got -0x1.98c7cd085e031p-2
    want -0x1.98c7cd085e02ep-2.  */
-VPCS_ATTR float64x2x2_t
-_ZGVnN2v_cexpi (float64x2_t x)
+VPCS_ATTR float64x2x2_t MATH_NAME (advsimd, la, f64, cexpi) (float64x2_t x)
 {
   const struct v_sincos_data *d = ptr_barrier (&v_sincos_data);
   uint64x2_t special = vcagtq_f64 (x, d->range_val);
@@ -62,12 +62,13 @@ _ZGVnN2v_cexpi (float64x2_t x)
 
   return v_sincos_inline (x, d);
 }
+MATH_GNU_ALIAS (VD1_STRET, MATH_NAME (advsimd, la, f64, cexpi), _ZGVnN2v_cexpi)
 
-TEST_ULP (_ZGVnN2v_cexpi_sin, 2.68)
-TEST_ULP (_ZGVnN2v_cexpi_cos, 2.69)
+TEST_ULP (MATH_NAME (advsimd, la, f64, cexpi_sin), 2.68)
+TEST_ULP (MATH_NAME (advsimd, la, f64, cexpi_cos), 2.69)
 #define V_CEXPI_INTERVAL(lo, hi, n)                                           \
-  TEST_INTERVAL (_ZGVnN2v_cexpi_sin, lo, hi, n)                               \
-  TEST_INTERVAL (_ZGVnN2v_cexpi_cos, lo, hi, n)
+  TEST_INTERVAL (MATH_NAME (advsimd, la, f64, cexpi_sin), lo, hi, n)          \
+  TEST_INTERVAL (MATH_NAME (advsimd, la, f64, cexpi_cos), lo, hi, n)
 V_CEXPI_INTERVAL (0, 0x1p23, 500000)
 V_CEXPI_INTERVAL (-0, -0x1p23, 500000)
 V_CEXPI_INTERVAL (0x1p23, inf, 10000)

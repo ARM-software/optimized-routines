@@ -28,6 +28,7 @@
 #include <math.h>
 #include "mathlib.h"
 #include "math_names.h"
+#include "test/legacy_targets.h"
 
 /* Number of measurements, best result is reported.  */
 #define MEASURE 60

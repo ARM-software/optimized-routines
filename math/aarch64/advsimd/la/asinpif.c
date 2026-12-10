@@ -7,6 +7,7 @@
 
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -38,7 +39,8 @@ static const struct data
 
    The largest observed error in this region is 3.49 ulps,
    _ZGVnN4v_asinpif(0x1.0d93fep-1) got 0x1.697aap-3 want 0x1.697a9ap-3.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (asinpi) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  asinpi) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -80,11 +82,12 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (asinpi) (float32x4_t x)
   /* Copy sign.  */
   return vbslq_f32 (v_u32 (AbsMask), y, x);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, asinpi), V_NAME_F1 (asinpi))
 
-HALF_WIDTH_ALIAS_F1 (asinpi)
+HALF_WIDTH_ALIAS_F1 (asinpi, MATH_NAME (advsimd, la, f32, asinpi))
 
-TEST_ULP (V_NAME_F1 (asinpi), 2.99)
-TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0, 0x1p-31, 5000)
-TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0x1p-31, 0.5, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0.5, 0x1p32f, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (asinpi), 0x1p32f, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, asinpi), 2.99)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, asinpi), 0, 0x1p-31, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, asinpi), 0x1p-31, 0.5, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, asinpi), 0.5, 0x1p32f, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, asinpi), 0x1p32f, inf, 10000)

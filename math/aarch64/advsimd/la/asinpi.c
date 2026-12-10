@@ -7,6 +7,7 @@
 
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -45,7 +46,7 @@ static const struct data
    _ZGVnN2v_asinpi (0x1.0479b7bd98553p-1) got 0x1.5beebec797326p-3
 					 want 0x1.5beebec797329p-3.  */
 
-float64x2_t VPCS_ATTR V_NAME_D1 (asinpi) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, asinpi) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
   float64x2_t ax = vabsq_f64 (x);
@@ -96,12 +97,13 @@ float64x2_t VPCS_ATTR V_NAME_D1 (asinpi) (float64x2_t x)
   /* Copy sign.  */
   return vbslq_f64 (d->abs_mask, y, x);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, asinpi), V_NAME_D1 (asinpi))
 
-TEST_ULP (V_NAME_D1 (asinpi), 2.54)
-TEST_INTERVAL (V_NAME_D1 (asinpi), 0, 0x1p-31, 5000)
-TEST_INTERVAL (V_NAME_D1 (asinpi), 0x1p-31, 0.5, 10000)
-TEST_INTERVAL (V_NAME_D1 (asinpi), 0.5, 0x1p32f, 10000)
-TEST_INTERVAL (V_NAME_D1 (asinpi), 0x1p32f, inf, 10000)
-TEST_INTERVAL (V_NAME_D1 (asinpi), 1.0, 0x1p11, 50000)
-TEST_INTERVAL (V_NAME_D1 (asinpi), 0x1p11, inf, 20000)
-TEST_INTERVAL (V_NAME_D1 (asinpi), -0, -inf, 20000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, asinpi), 2.54)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), 0, 0x1p-31, 5000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), 0x1p-31, 0.5, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), 0.5, 0x1p32f, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), 0x1p32f, inf, 10000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), 1.0, 0x1p11, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), 0x1p11, inf, 20000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, asinpi), -0, -inf, 20000)

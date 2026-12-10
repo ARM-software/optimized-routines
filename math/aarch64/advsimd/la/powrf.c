@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "v_powrf_inline.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* A scalar subroutine used to fix main powrf special cases.  */
 static inline float
@@ -92,7 +93,8 @@ v_powrf_x_is_neg_or_sub (float32x4_t x, float32x4_t y, const struct data *d)
    V_NAME_F2 (powr) (0x1.031706p+0, 0x1.ce2ec2p+12)
      got 0x1.fff868p+127
     want 0x1.fff862p+127.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (powr) (float32x4_t x, float32x4_t y)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  powr) (float32x4_t x, float32x4_t y)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -118,15 +120,19 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (powr) (float32x4_t x, float32x4_t y)
     return special_case (x, y, v_powrf_core (x, y, d), cmp);
   return v_powrf_core (x, y, d);
 }
+MATH_GNU_ALIAS (VF2, MATH_NAME (advsimd, la, f32, powr), V_NAME_F2 (powr))
 
-HALF_WIDTH_ALIAS_F2 (powr)
+HALF_WIDTH_ALIAS_F2 (powr, MATH_NAME (advsimd, la, f32, powr))
 
-TEST_ULP (V_NAME_F2 (powr), 2.08)
+TEST_ULP (MATH_NAME (advsimd, la, f32, powr), 2.08)
 #define V_POWRF_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
-  TEST_INTERVAL2 (V_NAME_F2 (powr), xlo, xhi, ylo, yhi, n)                    \
-  TEST_INTERVAL2 (V_NAME_F2 (powr), xlo, xhi, -ylo, -yhi, n)                  \
-  TEST_INTERVAL2 (V_NAME_F2 (powr), -xlo, -xhi, ylo, yhi, n)                  \
-  TEST_INTERVAL2 (V_NAME_F2 (powr), -xlo, -xhi, -ylo, -yhi, n)
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, powr), xlo, xhi, ylo, yhi, n)  \
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, powr), xlo, xhi, -ylo, -yhi,   \
+		  n)                                                          \
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, powr), -xlo, -xhi, ylo, yhi,   \
+		  n)                                                          \
+  TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, powr), -xlo, -xhi, -ylo, -yhi, \
+		  n)
 /* Wide intervals spanning the whole domain.  */
 V_POWRF_INTERVAL2 (0, 0x1p-126, 0, inf, 40000)
 V_POWRF_INTERVAL2 (0x1p-126, 1, 0, inf, 50000)
@@ -161,4 +167,5 @@ V_POWRF_SPECIALY (1.0, 1.0, 1)
 V_POWRF_SPECIALY (inf, inf, 1)
 V_POWRF_SPECIALY (0xffff0000, 0xffff0000, 1)
 /* x is negative.  */
-TEST_INTERVAL2 (V_NAME_F2 (powr), -0.0, -inf, 0, 0xffff0000, 1000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, powr), -0.0, -inf, 0, 0xffff0000,
+		1000)

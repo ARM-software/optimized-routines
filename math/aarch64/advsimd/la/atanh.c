@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define WANT_V_LOG1P_K0_SHORTCUT 0
 #include "v_log1p_inline.h"
@@ -41,7 +42,7 @@ special_case (float64x2_t ax, float64x2_t halfsign, float64x2_t y,
    The greatest observed error is 2.81 + 0.5 ULP:
    _ZGVnN2v_atanh(0x1.ffae6288b601p-6) got 0x1.ffd8ff31b5019p-6
 				      want 0x1.ffd8ff31b501cp-6.  */
-VPCS_ATTR float64x2_t V_NAME_D1 (atanh) (float64x2_t x)
+VPCS_ATTR float64x2_t MATH_NAME (advsimd, la, f64, atanh) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -59,9 +60,10 @@ VPCS_ATTR float64x2_t V_NAME_D1 (atanh) (float64x2_t x)
   y = log1p_inline (y, &d->log1p_consts);
   return vmulq_f64 (y, halfsign);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, atanh), V_NAME_D1 (atanh))
 
 TEST_SIG (V, D, 1, atanh, -1.0, 1.0)
-TEST_ULP (V_NAME_D1 (atanh), 2.81)
-TEST_SYM_INTERVAL (V_NAME_D1 (atanh), 0, 0x1p-23, 10000)
-TEST_SYM_INTERVAL (V_NAME_D1 (atanh), 0x1p-23, 1, 90000)
-TEST_SYM_INTERVAL (V_NAME_D1 (atanh), 1, inf, 100)
+TEST_ULP (MATH_NAME (advsimd, la, f64, atanh), 2.81)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, atanh), 0, 0x1p-23, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, atanh), 0x1p-23, 1, 90000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, atanh), 1, inf, 100)

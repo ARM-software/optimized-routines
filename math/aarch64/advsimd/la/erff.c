@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -54,7 +55,8 @@ lookup (uint32x4_t i)
    Maximum error: 1.93 ULP
      _ZGVnN4v_erff(0x1.c373e6p-9) got 0x1.fd686cp-9
 				 want 0x1.fd6868p-9.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (erf) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  erf) (float32x4_t x)
 {
   const struct data *dat = ptr_barrier (&data);
 
@@ -85,11 +87,12 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (erf) (float32x4_t x)
   /* Copy sign.  */
   return vbslq_f32 (v_u32 (AbsMask), y, x);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, erf), V_NAME_F1 (erf))
 
-HALF_WIDTH_ALIAS_F1 (erf)
+HALF_WIDTH_ALIAS_F1 (erf, MATH_NAME (advsimd, la, f32, erf))
 
 TEST_SIG (V, F, 1, erf, -4.0, 4.0)
-TEST_ULP (V_NAME_F1 (erf), 1.43)
-TEST_SYM_INTERVAL (V_NAME_F1 (erf), 0, 3.9375, 40000)
-TEST_SYM_INTERVAL (V_NAME_F1 (erf), 3.9375, inf, 40000)
-TEST_SYM_INTERVAL (V_NAME_F1 (erf), 0, inf, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, erf), 1.43)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, erf), 0, 3.9375, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, erf), 3.9375, inf, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, erf), 0, inf, 40000)

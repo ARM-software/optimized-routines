@@ -7,6 +7,7 @@
 
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -47,7 +48,7 @@ static const struct data
    The largest observed error in this region is 2.55 ulp:
    _ZGVnN2v_acospi (0x1.d90d50357410cp-1) got 0x1.ffd43d5dd3a9ep-4
 					 want 0x1.ffd43d5dd3a9bp-4.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (acospi) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, acospi) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -105,9 +106,10 @@ float64x2_t VPCS_ATTR V_NAME_D1 (acospi) (float64x2_t x)
 
   return vfmsq_f64 (add, mul, y);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, acospi), V_NAME_D1 (acospi))
 
-TEST_ULP (V_NAME_D1 (acospi), 2.05)
-TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0, 0x1p-31, 5000)
-TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0x1p-31, 0.5, 10000)
-TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0.5, 0x1p32f, 10000)
-TEST_SYM_INTERVAL (V_NAME_D1 (acospi), 0x1p32f, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, acospi), 2.05)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, acospi), 0, 0x1p-31, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, acospi), 0x1p-31, 0.5, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, acospi), 0.5, 0x1p32f, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, acospi), 0x1p32f, inf, 10000)

@@ -8,6 +8,8 @@
 #ifndef _MATHLIB_H
 #define _MATHLIB_H
 
+#include "arm_math.h"
+
 /* Scalar declarations also serve GCC autovectorisation on AArch64 Linux
    when fast-math is enabled.  */
 #if defined __aarch64__ && __linux__ && defined(__GNUC__)                     \
@@ -95,8 +97,6 @@ DECL_SIMD_aarch64 double tanh (double);
 # undef __vpcs
 # define __vpcs __attribute__ ((__aarch64_vector_pcs__))
 
-__vpcs float16x8_t _ZGVnN8v_cr_expf16 (float16x8_t);
-
 /* Vector functions following the vector PCS using ABI names.  */
 __vpcs float32x4_t _ZGVnN4v_acosf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_acoshf (float32x4_t);
@@ -111,11 +111,6 @@ __vpcs float32x4_t _ZGVnN4v_cbrtf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_cosf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_coshf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_cospif (float32x4_t);
-__vpcs float32x4_t _ZGVnN4v_cr_cosf (float32x4_t);
-__vpcs float32x4_t _ZGVnN4v_cr_exp10f (float32x4_t);
-__vpcs float32x4_t _ZGVnN4v_cr_exp2f (float32x4_t);
-__vpcs float32x4_t _ZGVnN4v_cr_expf (float32x4_t);
-__vpcs float32x4_t _ZGVnN4v_cr_sinf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_erfcf (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_erff (float32x4_t);
 __vpcs float32x4_t _ZGVnN4v_erfinvf (float32x4_t);

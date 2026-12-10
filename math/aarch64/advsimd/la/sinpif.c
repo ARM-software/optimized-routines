@@ -10,6 +10,7 @@
 #include "v_poly_f32.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -24,7 +25,8 @@ static const struct data
     Maximum Error 3.03 ULP:
     _ZGVnN4v_sinpif(0x1.c597ccp-2) got 0x1.f7cd56p-1
 				  want 0x1.f7cd5p-1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (sinpi) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  sinpi) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -42,11 +44,12 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (sinpi) (float32x4_t x)
 
   return vreinterpretq_f32_u32 (veorq_u32 (vreinterpretq_u32_f32 (y), odd));
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, sinpi), V_NAME_F1 (sinpi))
 
-HALF_WIDTH_ALIAS_F1 (sinpi)
+HALF_WIDTH_ALIAS_F1 (sinpi, MATH_NAME (advsimd, la, f32, sinpi))
 
-TEST_ULP (V_NAME_F1 (sinpi), 2.54)
-TEST_SYM_INTERVAL (V_NAME_F1 (sinpi), 0, 0x1p-31, 5000)
-TEST_SYM_INTERVAL (V_NAME_F1 (sinpi), 0x1p-31, 0.5, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (sinpi), 0.5, 0x1p31f, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (sinpi), 0x1p31f, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, sinpi), 2.54)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, sinpi), 0, 0x1p-31, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, sinpi), 0x1p-31, 0.5, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, sinpi), 0.5, 0x1p31f, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, sinpi), 0x1p31f, inf, 10000)

@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "v_expm1_inline.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -72,7 +73,7 @@ special_case (float64x2_t x, float64x2_t t, float64x2_t halfsign,
    The greatest observed error is 2.52 ULP:
    _ZGVnN2v_sinh(0x1.9f6ff2ab6fb19p-2) got 0x1.aaed83a3153ccp-2
 				      want 0x1.aaed83a3153c9p-2.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (sinh) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, sinh) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -97,11 +98,12 @@ float64x2_t VPCS_ATTR V_NAME_D1 (sinh) (float64x2_t x)
   t = vaddq_f64 (t, vdivq_f64 (t, vaddq_f64 (t, v_f64 (1.0))));
   return vmulq_f64 (t, halfsign);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, sinh), V_NAME_D1 (sinh))
 
 TEST_SIG (V, D, 1, sinh, -10.0, 10.0)
-TEST_ULP (V_NAME_D1 (sinh), 2.03)
-TEST_SYM_INTERVAL (V_NAME_D1 (sinh), 0, 0x1p-26, 1000)
-TEST_SYM_INTERVAL (V_NAME_D1 (sinh), 0x1p-26, 0x1p9, 500000)
-TEST_SYM_INTERVAL (V_NAME_D1 (sinh), 0x1p9, inf, 1000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, sinh), 2.03)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, sinh), 0, 0x1p-26, 1000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, sinh), 0x1p-26, 0x1p9, 500000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, sinh), 0x1p9, inf, 1000)
 /* Full range including NaNs.  */
-TEST_SYM_INTERVAL (V_NAME_D1 (sinh), 0, 0xffff0000, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, sinh), 0, 0xffff0000, 50000)

@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -51,7 +52,8 @@ zeroinfnan (uint32x4_t i, const struct data *d)
    2.13 ULP in [0x1.9300d6p+6 0x1.93c0c6p+6] x [0x1.8c2dbp+6 0x1.8cea6p+6]:
    _ZGVnN4vv_atan2f (0x1.14a9d4p-87, 0x1.0eb886p-87) got 0x1.97aea2p-1
 						    want 0x1.97ae9ep-1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (atan2) (float32x4_t y, float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  atan2) (float32x4_t y, float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -118,14 +120,14 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (atan2) (float32x4_t y, float32x4_t x)
   return vreinterpretq_f32_u32 (
       veorq_u32 (vreinterpretq_u32_f32 (ret), sign_xy));
 }
+MATH_GNU_ALIAS (VF2, MATH_NAME (advsimd, la, f32, atan2), V_NAME_F2 (atan2))
 
-HALF_WIDTH_ALIAS_F2 (atan2)
+HALF_WIDTH_ALIAS_F2 (atan2, MATH_NAME (advsimd, la, f32, atan2))
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
 TEST_SIG (V, F, 2, atan2)
-TEST_ULP (V_NAME_F2 (atan2), 1.63)
-TEST_INTERVAL (V_NAME_F2 (atan2), -10.0, 10.0, 50000)
-TEST_INTERVAL (V_NAME_F2 (atan2), -1.0, 1.0, 40000)
-TEST_INTERVAL (V_NAME_F2 (atan2), 0.0, 1.0, 40000)
-TEST_INTERVAL (V_NAME_F2 (atan2), 1.0, 100.0, 40000)
-TEST_INTERVAL (V_NAME_F2 (atan2), 1e6, 1e32, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, atan2), 1.63)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2), -10.0, 10.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2), -1.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, atan2), 1e6, 1e32, 40000)

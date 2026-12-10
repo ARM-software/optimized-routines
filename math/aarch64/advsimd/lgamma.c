@@ -9,6 +9,7 @@
 #include <math.h>
 #include "v_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Double-precision correctly rounded vector lgamma_r routine.
    This implementation loops over scalar lgamma_r, but discards
@@ -20,7 +21,7 @@
    _ZGVnN2v_lgamma (-0x1.f613ab0969f81p+1)
     got -0x1.fac67c10ca5bap-2
    want -0x1.fac67c10ca5b3p-2.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (lgamma) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, base, f64, lgamma) (float64x2_t x)
 {
   int sign;
   float64x2_t y = vdupq_n_f64 (0.0);
@@ -30,7 +31,9 @@ float64x2_t VPCS_ATTR V_NAME_D1 (lgamma) (float64x2_t x)
 
   return y;
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, base, f64, lgamma),
+		V_NAME_D1 (lgamma))
 
-TEST_ULP (V_NAME_D1 (lgamma), 6.55)
-TEST_INTERVAL (V_NAME_D1 (lgamma), 0, inf, 20000)
-TEST_INTERVAL (V_NAME_D1 (lgamma), -0, -inf, 20000)
+TEST_ULP (MATH_NAME (advsimd, base, f64, lgamma), 6.55)
+TEST_INTERVAL (MATH_NAME (advsimd, base, f64, lgamma), 0, inf, 20000)
+TEST_INTERVAL (MATH_NAME (advsimd, base, f64, lgamma), -0, -inf, 20000)

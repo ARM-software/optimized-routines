@@ -175,6 +175,7 @@ $(mathbench-funcs-gen): $(mathbench-funcs) | $$(@D)
 $(math-tools-autogen-headers): | $$(@D)
 	cat $^ | sort -u > $@
 
+$(math-build-dir)/test/ulp.o $(math-build-dir)/test/mathbench.o: $(wildcard $(math-src-dir)/test/*.h)
 $(math-build-dir)/test/mathbench.o: $(mathbench-funcs-gen)
 $(math-build-dir)/test/ulp.o: $(math-src-dir)/test/ulp.h $(ulp-funcs-gen) $(ulp-wrappers-gen)
 

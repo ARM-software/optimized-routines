@@ -29,6 +29,7 @@
 #include <string.h>
 #include "mathlib.h"
 #include "math_names.h"
+#include "test/legacy_targets.h"
 #include "math_config.h"
 #include "c23_references.h"
 
@@ -1208,7 +1209,7 @@ main (int argc, char *argv[])
     {
 #ifndef __vpcs
       /* Ignore vector math functions if vector math is not supported.  */
-      if (strncmp (argv[0], "_ZGVnN", 6) == 0)
+      if (strstr (argv[0], "_advsimd_") != NULL)
 	exit (0);
 #endif
 #if !WANT_SVE_TESTS

@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -93,7 +94,8 @@ special_case (float32x4_t x, float32x4_t q, uint32x4_t special)
    version of expm1f. The maximum error is 2.08 + 0.5 ULP:
    _ZGVnN4v_tanhf (0x1.fa5eep-5) got 0x1.f9ba02p-5
 				want 0x1.f9ba08p-5.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (tanh) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  tanh) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -111,13 +113,16 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (tanh) (float32x4_t x)
   /* Complete fast path if no special lanes.  */
   return vdivq_f32 (q, vaddq_f32 (q, d->two));
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, tanh), V_NAME_F1 (tanh))
 
-HALF_WIDTH_ALIAS_F1 (tanh)
+HALF_WIDTH_ALIAS_F1 (tanh, MATH_NAME (advsimd, la, f32, tanh))
 
 TEST_SIG (V, F, 1, tanh, -10.0, 10.0)
-TEST_ULP (V_NAME_F1 (tanh), 2.09)
-TEST_SYM_INTERVAL (V_NAME_F1 (tanh), 0, 0x1p-23, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (tanh), 0x1p-23, 0x1.205966p+3, 100000)
-TEST_SYM_INTERVAL (V_NAME_F1 (tanh), 0x1.205966p+3, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, tanh), 2.09)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, tanh), 0, 0x1p-23, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, tanh), 0x1p-23, 0x1.205966p+3,
+		   100000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, tanh), 0x1.205966p+3, inf,
+		   10000)
 /* Full range including NaNs.  */
-TEST_SYM_INTERVAL (V_NAME_F1 (tanh), 0, 0xffff0000, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, tanh), 0, 0xffff0000, 50000)

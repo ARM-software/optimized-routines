@@ -12,6 +12,7 @@
 /* Enable accurate reduction to keep special case error < 3.  */
 #define WANT_ACCURATE_REDUCTION 1
 #include "v_trig_fallback.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -89,7 +90,7 @@ special_case (float64x2_t x, float64x2_t n, float64x2_t d, uint64x2_t special)
    _ZGVnN2v_tan (0x1.4457047ef78d8p+20)
     got -0x1.f6ccd8ecf7dedp+37
    want -0x1.f6ccd8ecf7deap+37.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (tan) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, tan) (float64x2_t x)
 {
   const struct data *dat = ptr_barrier (&data);
   /* Our argument reduction cannot calculate q with sufficient accuracy for
@@ -145,9 +146,11 @@ float64x2_t VPCS_ATTR V_NAME_D1 (tan) (float64x2_t x)
 
   return vdivq_f64 (n, d);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, tan), V_NAME_D1 (tan))
 
 TEST_SIG (V, D, 1, tan, -3.1, 3.1)
-TEST_ULP (V_NAME_D1 (tan), 2.99)
-TEST_SYM_INTERVAL (V_NAME_D1 (tan), 0, TinyBound, 5000)
-TEST_SYM_INTERVAL (V_NAME_D1 (tan), TinyBound, RangeVal, 100000)
-TEST_SYM_INTERVAL (V_NAME_D1 (tan), RangeVal, inf, 5000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, tan), 2.99)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, tan), 0, TinyBound, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, tan), TinyBound, RangeVal,
+		   100000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, tan), RangeVal, inf, 5000)

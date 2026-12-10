@@ -35,37 +35,37 @@
 
 #if USE_GLIBC_ABI
 
-#  define HALF_WIDTH_ALIAS_H1(fun)                                            \
+# define HALF_WIDTH_ALIAS_H1(fun, target)                                    \
     float16x4_t VPCS_ATTR _ZGVnN4v_##fun##f16 (float16x4_t x)                 \
     {                                                                         \
-      return vget_low_f16 (_ZGVnN8v_##fun##f16 (vcombine_f16 (x, x)));        \
+      return vget_low_f16 (target (vcombine_f16 (x, x)));                     \
     }
 
-#  define HALF_WIDTH_ALIAS_H2(fun)                                            \
+# define HALF_WIDTH_ALIAS_H2(fun, target)                                    \
     float16x4_t VPCS_ATTR _ZGVnN4vv_##fun##f16 (float16x4_t x, float16x4_t y) \
     {                                                                         \
       return vget_low_f16 (                                                   \
-	  _ZGVnN8vv_##fun##f16 (vcombine_f16 (x, x), vcombine_f16 (y, y)));   \
+	  target (vcombine_f16 (x, x), vcombine_f16 (y, y)));                 \
     }
 
-# define HALF_WIDTH_ALIAS_F1(fun)                                             \
+# define HALF_WIDTH_ALIAS_F1(fun, target)                                    \
     float32x2_t VPCS_ATTR _ZGVnN2v_##fun##f (float32x2_t x)                   \
     {                                                                         \
-      return vget_low_f32 (_ZGVnN4v_##fun##f (vcombine_f32 (x, x)));          \
+      return vget_low_f32 (target (vcombine_f32 (x, x)));                     \
     }
 
-# define HALF_WIDTH_ALIAS_F2(fun)                                             \
+# define HALF_WIDTH_ALIAS_F2(fun, target)                                    \
     float32x2_t VPCS_ATTR _ZGVnN2vv_##fun##f (float32x2_t x, float32x2_t y)   \
     {                                                                         \
       return vget_low_f32 (                                                   \
-	  _ZGVnN4vv_##fun##f (vcombine_f32 (x, x), vcombine_f32 (y, y)));     \
+	  target (vcombine_f32 (x, x), vcombine_f32 (y, y)));                 \
     }
 
 #else
-#  define HALF_WIDTH_ALIAS_H1(fun)
-#  define HALF_WIDTH_ALIAS_H2(fun)
-#  define HALF_WIDTH_ALIAS_F1(fun)
-#  define HALF_WIDTH_ALIAS_F2(fun)
+# define HALF_WIDTH_ALIAS_H1(fun, target)
+# define HALF_WIDTH_ALIAS_H2(fun, target)
+# define HALF_WIDTH_ALIAS_F1(fun, target)
+# define HALF_WIDTH_ALIAS_F2(fun, target)
 #endif
 
 #include <stdint.h>

@@ -10,6 +10,7 @@
 #include "test_defs.h"
 #include "test_sig.h"
 #include "v_exp_special_case_inline.h"
+#include "math_entry.h"
 
 /* Value of |x| above which scale overflows without special treatment.  */
 #define SpecialBound 0x1.6232bdd76683cp+9 /* ln(2^1022) ~ 708.40.  */
@@ -61,7 +62,7 @@ lookup_sbits (uint64x2_t i)
    Maximum measured error is 1.9 + 0.5ulp.
    _ZGVnN2v_expm1(0x1.63b3d5efc2e51p-2) got 0x1.a94d602bf433ep-2
 				       want 0x1.a94d602bf433cp-2.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (exp) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, exp) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -96,11 +97,14 @@ float64x2_t VPCS_ATTR V_NAME_D1 (exp) (float64x2_t x)
 
   return vfmaq_f64 (scale, poly, scale);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, exp), V_NAME_D1 (exp))
 
 TEST_SIG (V, D, 1, exp, -9.9, 9.9)
-TEST_ULP (V_NAME_D1 (exp), 1.9)
-TEST_INTERVAL (V_NAME_D1 (exp), 0, 0xffff000000000000, 10000)
-TEST_SYM_INTERVAL (V_NAME_D1 (exp), 0, 0x1p-23, 10000)
-TEST_SYM_INTERVAL (V_NAME_D1 (exp), 0x1p-23, SpecialBound, 100000)
-TEST_SYM_INTERVAL (V_NAME_D1 (exp), SpecialBound, ScaleBound, 10000)
-TEST_SYM_INTERVAL (V_NAME_D1 (exp), SpecialBound, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, exp), 1.9)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, exp), 0, 0xffff000000000000, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, exp), 0, 0x1p-23, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, exp), 0x1p-23, SpecialBound,
+		   100000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, exp), SpecialBound, ScaleBound,
+		   10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, exp), SpecialBound, inf, 10000)

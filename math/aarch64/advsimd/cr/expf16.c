@@ -7,8 +7,9 @@
 
 #include "mathlib.h"
 #include "v_math.h"
-#include "test_sig.h"
 #include "test_defs.h"
+#include "test_sig.h"
+#include "math_entry.h"
 
 /* For |x| >= 18, exp(x) rounds to zero or infinity in binary16.  */
 #define SpecialBound 0x1.2p+4
@@ -55,7 +56,8 @@ inline_expf16 (float32x4_t x, const struct data *d)
 }
 
 /* Half-precision correctly rounded vector expf routine.  */
-float16x8_t VPCS_ATTR FP16_ATTR NOINLINE V_NAME_H1 (cr_exp) (float16x8_t x)
+float16x8_t VPCS_ATTR FP16_ATTR NOINLINE MATH_NAME (advsimd, cr, f16,
+						    exp) (float16x8_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -80,9 +82,10 @@ float16x8_t VPCS_ATTR FP16_ATTR NOINLINE V_NAME_H1 (cr_exp) (float16x8_t x)
 }
 
 TEST_SIG (V, H, 1, cr_exp, -9.9, 9.9)
-TEST_ULP_CR (V_NAME_H1 (cr_exp))
-TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0, 0x1p-10, 5000)
-TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0x1p-10, 0.5, 10000)
-TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0.5, SpecialBound, 20000)
-TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), SpecialBound, 0x1.8p4, 20000)
-TEST_SYM_INTERVAL (V_NAME_H1 (cr_exp), 0x1.8p4, inf, 10000)
+TEST_ULP_CR (MATH_NAME (advsimd, cr, f16, exp))
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f16, exp), 0, 0x1p-10, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f16, exp), 0x1p-10, 0.5, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f16, exp), 0.5, SpecialBound, 20000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f16, exp), SpecialBound, 0x1.8p4,
+		   20000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f16, exp), 0x1.8p4, inf, 10000)

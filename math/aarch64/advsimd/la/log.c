@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -128,7 +129,7 @@ special_case (uint64x2_t u_off, const struct data *d)
    The maximum observed error is 1.67 + 0.5 ULP:
    _ZGVnN2v_log(0x1.a6129884398a3p+0) got 0x1.ffffff1cca043p-2
 				     want 0x1.ffffff1cca045p-2.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (log) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, log) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -145,11 +146,12 @@ float64x2_t VPCS_ATTR V_NAME_D1 (log) (float64x2_t x)
     return special_case (u_off, d);
   return inline_log (u, u_off, d);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, log), V_NAME_D1 (log))
 
 TEST_SIG (V, D, 1, log, 0.01, 11.1)
-TEST_ULP (V_NAME_D1 (log), 1.67)
-TEST_INTERVAL (V_NAME_D1 (log), 0, inf, 50000)
-TEST_INTERVAL (V_NAME_D1 (log), 0, 0x1p-1022, 50000)
-TEST_INTERVAL (V_NAME_D1 (log), 0, 100, 50000)
-TEST_INTERVAL (V_NAME_D1 (log), 0x1p-1022, inf, 50000)
-TEST_INTERVAL (V_NAME_D1 (log), -0, -inf, 100)
+TEST_ULP (MATH_NAME (advsimd, la, f64, log), 1.67)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log), 0, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log), 0, 0x1p-1022, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log), 0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log), 0x1p-1022, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log), -0, -inf, 100)

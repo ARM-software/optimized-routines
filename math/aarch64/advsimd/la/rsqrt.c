@@ -7,6 +7,7 @@
 
 #include "test_defs.h"
 #include "v_math.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -59,7 +60,7 @@ special_case (float64x2_t x, uint64x2_t special, const struct data *d)
   Maximum observed error: 1.45 + 0.5
   _ZGVnN2v_rsqrt(0x1.d13fb41254643p+1023) got 0x1.0c8dee1b29dfap-512
 					 want 0x1.0c8dee1b29df8p-512.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (rsqrt) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, rsqrt) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -71,10 +72,11 @@ float64x2_t VPCS_ATTR V_NAME_D1 (rsqrt) (float64x2_t x)
     }
   return inline_rsqrt (x);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, rsqrt), V_NAME_D1 (rsqrt))
 
-TEST_ULP (V_NAME_D1 (rsqrt), 1.95)
-TEST_SYM_INTERVAL (V_NAME_D1 (rsqrt), 0, 1, 5000)
-TEST_SYM_INTERVAL (V_NAME_D1 (rsqrt), 1, 100, 5000)
-TEST_INTERVAL (V_NAME_D1 (rsqrt), 0, 0x1p-1021, 5000)
-TEST_INTERVAL (V_NAME_D1 (rsqrt), 100, inf, 5000)
-TEST_INTERVAL (V_NAME_D1 (rsqrt), -100, -inf, 5000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, rsqrt), 1.95)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, rsqrt), 0, 1, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, rsqrt), 1, 100, 5000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, rsqrt), 0, 0x1p-1021, 5000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, rsqrt), 100, inf, 5000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, rsqrt), -100, -inf, 5000)

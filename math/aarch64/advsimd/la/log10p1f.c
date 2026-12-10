@@ -7,6 +7,7 @@
 
 #include "test_defs.h"
 #include "v_math.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -54,7 +55,8 @@ special_case (float32x4_t x, float32x4_t y, uint32x4_t cmp,
    Worst-case error is 3.39 ULP:
    _ZGVnN4v_log10p1f(0x1.8789fcp-2) got 0x1.000002p+1
 				   want 0x1.fffffep+0.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log10p1) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  log10p1) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -107,10 +109,13 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (log10p1) (float32x4_t x)
 
   return vfmaq_f32 (scaled_c1, m2, p);
 }
-HALF_WIDTH_ALIAS_F1 (log10p1)
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, log10p1),
+		V_NAME_F1 (log10p1))
 
-TEST_ULP (V_NAME_F1 (log10p1), 2.89)
-TEST_SYM_INTERVAL (V_NAME_F1 (log10p1), 0.0, 0x1p-23, 30000)
-TEST_SYM_INTERVAL (V_NAME_F1 (log10p1), 0x1p-23, 1, 50000)
-TEST_INTERVAL (V_NAME_F1 (log10p1), 1, inf, 50000)
-TEST_INTERVAL (V_NAME_F1 (log10p1), -1.0, -inf, 1000)
+HALF_WIDTH_ALIAS_F1 (log10p1, MATH_NAME (advsimd, la, f32, log10p1))
+
+TEST_ULP (MATH_NAME (advsimd, la, f32, log10p1), 2.89)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, log10p1), 0.0, 0x1p-23, 30000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, log10p1), 0x1p-23, 1, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log10p1), 1, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, log10p1), -1.0, -inf, 1000)

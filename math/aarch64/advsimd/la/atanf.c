@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -60,7 +61,8 @@ atanf_inline (float32x4_t z, float32x4_t shift, const struct data *d)
    _ZGVnN4v_atanf (0x1.03d4cep+0)
     got 0x1.95ed3ap-1
    want 0x1.95ed36p-1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atan) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  atan) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -87,13 +89,15 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (atan) (float32x4_t x)
   return atanf_inline (x, v_f32 (0.0f), d);
 }
 
-HALF_WIDTH_ALIAS_F1 (atan)
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, atan), V_NAME_F1 (atan))
+
+HALF_WIDTH_ALIAS_F1 (atan, MATH_NAME (advsimd, la, f32, atan))
 
 TEST_SIG (V, F, 1, atan, -10.0, 10.0)
-TEST_ULP (V_NAME_F1 (atan), 1.62)
-TEST_SYM_INTERVAL (V_NAME_F1 (atan), 0, 0x1p-30, 5000)
-TEST_SYM_INTERVAL (V_NAME_F1 (atan), 0x1p-30, 1, 40000)
-TEST_SYM_INTERVAL (V_NAME_F1 (atan), 1, 0x1p30, 40000)
-TEST_SYM_INTERVAL (V_NAME_F1 (atan), 0x1p30, inf, 1000)
-TEST_CONTROL_VALUE (V_NAME_F1 (atan), 0.5)
-TEST_CONTROL_VALUE (V_NAME_F1 (atan), 1.5)
+TEST_ULP (MATH_NAME (advsimd, la, f32, atan), 1.62)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atan), 0, 0x1p-30, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atan), 0x1p-30, 1, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atan), 1, 0x1p30, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, atan), 0x1p30, inf, 1000)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f32, atan), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f32, atan), 1.5)

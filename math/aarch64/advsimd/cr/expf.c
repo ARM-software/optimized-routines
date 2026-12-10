@@ -9,6 +9,7 @@
 #include "test_defs.h"
 #include "test_sig.h"
 #include "expf_utils.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -60,7 +61,7 @@ inline_exp (float64x2_t x, const struct data *d)
 }
 
 /* Single-precision correctly rounded vector expf routine.  */
-float32x4_t VPCS_ATTR V_NAME_F1 (cr_exp) (float32x4_t x)
+float32x4_t VPCS_ATTR MATH_NAME (advsimd, cr, f32, exp) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&expf_data);
 
@@ -91,8 +92,8 @@ float32x4_t VPCS_ATTR V_NAME_F1 (cr_exp) (float32x4_t x)
 }
 
 TEST_SIG (V, F, 1, cr_exp, -9.9, 9.9)
-TEST_ULP_CR (V_NAME_F1 (cr_exp))
-TEST_INTERVAL (V_NAME_F1 (cr_exp), 0, 0xffff0000, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cr_exp), 0, 0x1p-23, 50000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cr_exp), 0x1p-23, 0x1p9, 50000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cr_exp), 0x1p9, inf, 50000)
+TEST_ULP_CR (MATH_NAME (advsimd, cr, f32, exp))
+TEST_INTERVAL (MATH_NAME (advsimd, cr, f32, exp), 0, 0xffff0000, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f32, exp), 0, 0x1p-23, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f32, exp), 0x1p-23, 0x1p9, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, cr, f32, exp), 0x1p9, inf, 50000)

@@ -10,6 +10,7 @@
 #include "v_math.h"
 #define WANT_ACCURATE_REDUCTION 0
 #include "v_trig_fallback.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -17,14 +18,13 @@ static const struct data
   double inv_pi, pi_1, pi_2, pi_3;
   float64x2_t c0, c2, c4;
   float64x2_t range_val;
-} data = {
-  /* Worst-case error is 3.3 ulp in [-pi/2, pi/2].  */
-  .c0 = V2 (-0x1.555555555547bp-3),  .c1 = 0x1.1111111108a4dp-7,
-  .c2 = V2 (-0x1.a01a019936f27p-13), .c3 = 0x1.71de37a97d93ep-19,
-  .c4 = V2 (-0x1.ae633919987c6p-26), .c5 = 0x1.60e277ae07cecp-33,
-  .c6 = -0x1.9e9540300a1p-41,	     .inv_pi = 0x1.45f306dc9c883p-2,
-  .pi_1 = 0x1.921fb54442d18p+1,	     .pi_2 = 0x1.1a62633145c06p-53,
-  .pi_3 = 0x1.c1cd129024e09p-106,    .range_val = V2 (0x1p23)
+} data = { /* Worst-case error is 3.3 ulp in [-pi/2, pi/2].  */
+	   .c0 = V2 (-0x1.555555555547bp-3),  .c1 = 0x1.1111111108a4dp-7,
+	   .c2 = V2 (-0x1.a01a019936f27p-13), .c3 = 0x1.71de37a97d93ep-19,
+	   .c4 = V2 (-0x1.ae633919987c6p-26), .c5 = 0x1.60e277ae07cecp-33,
+	   .c6 = -0x1.9e9540300a1p-41,	      .inv_pi = 0x1.45f306dc9c883p-2,
+	   .pi_1 = 0x1.921fb54442d18p+1,      .pi_2 = 0x1.1a62633145c06p-53,
+	   .pi_3 = 0x1.c1cd129024e09p-106,    .range_val = V2 (0x1p23)
 };
 
 static float64x2_t VPCS_ATTR NOINLINE
@@ -71,7 +71,7 @@ special_case (float64x2_t x, float64x2_t y, uint64x2_t odd, uint64x2_t cmp)
    _ZGVnN2v_cos (0x1.ad06044746e06p-2)
     got 0x1.d3b778d480fd6p-1
    want 0x1.d3b778d480fd9p-1.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (cos) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, cos) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
   uint64x2_t cmp = vcageq_f64 (x, d->range_val);
@@ -112,8 +112,9 @@ float64x2_t VPCS_ATTR V_NAME_D1 (cos) (float64x2_t x)
 
   return vreinterpretq_f64_u64 (veorq_u64 (vreinterpretq_u64_f64 (y), odd));
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, cos), V_NAME_D1 (cos))
 
 TEST_SIG (V, D, 1, cos, -3.1, 3.1)
-TEST_ULP (V_NAME_D1 (cos), 2.78)
-TEST_SYM_INTERVAL (V_NAME_D1 (cos), 0, 0x1p23, 500000)
-TEST_SYM_INTERVAL (V_NAME_D1 (cos), 0x1p23, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, cos), 2.78)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, cos), 0, 0x1p23, 500000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, cos), 0x1p23, inf, 10000)

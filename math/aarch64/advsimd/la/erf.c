@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -63,7 +64,7 @@ lookup (uint64x2_t i)
    Maximum measure error: 2.29 ULP
    V_NAME_D1 (erf)(-0x1.00003c924e5d1p-8) got -0x1.20dd59132ebadp-8
 					 want -0x1.20dd59132ebafp-8.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (erf) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, erf) (float64x2_t x)
 {
   const struct data *dat = ptr_barrier (&data);
 
@@ -120,9 +121,10 @@ float64x2_t VPCS_ATTR V_NAME_D1 (erf) (float64x2_t x)
   /* Copy sign.  */
   return vbslq_f64 (v_u64 (AbsMask), y, x);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, erf), V_NAME_D1 (erf))
 
 TEST_SIG (V, D, 1, erf, -6.0, 6.0)
-TEST_ULP (V_NAME_D1 (erf), 1.79)
-TEST_SYM_INTERVAL (V_NAME_D1 (erf), 0, 5.9921875, 40000)
-TEST_SYM_INTERVAL (V_NAME_D1 (erf), 5.9921875, inf, 40000)
-TEST_SYM_INTERVAL (V_NAME_D1 (erf), 0, inf, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, erf), 1.79)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, erf), 0, 5.9921875, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, erf), 5.9921875, inf, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, erf), 0, inf, 40000)

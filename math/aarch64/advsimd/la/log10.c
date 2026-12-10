@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -138,7 +139,7 @@ special_case (uint64x2_t u_off, const struct data *d)
    Maximum measured at 2.46 ulp for x in [0.96, 0.97]
    _ZGVnN2v_log10(0x1.13192407fcb46p+0) got 0x1.fff6be3cae4bbp-6
 				       want 0x1.fff6be3cae4b9p-6.  */
-float64x2_t VPCS_ATTR V_NAME_D1 (log10) (float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, log10) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -158,13 +159,14 @@ float64x2_t VPCS_ATTR V_NAME_D1 (log10) (float64x2_t x)
      not consider what registers are used in the special case function.  */
   return log10_core (u, u_off, d);
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, log10), V_NAME_D1 (log10))
 
 TEST_SIG (V, D, 1, log10, 0.01, 11.1)
-TEST_ULP (V_NAME_D1 (log10), 1.97)
-TEST_INTERVAL (V_NAME_D1 (log10), -0.0, -inf, 1000)
-TEST_INTERVAL (V_NAME_D1 (log10), 0, 0x1p-149, 1000)
-TEST_INTERVAL (V_NAME_D1 (log10), 0x1p-149, 0x1p-126, 4000)
-TEST_INTERVAL (V_NAME_D1 (log10), 0x1p-126, 0x1p-23, 50000)
-TEST_INTERVAL (V_NAME_D1 (log10), 0x1p-23, 1.0, 50000)
-TEST_INTERVAL (V_NAME_D1 (log10), 1.0, 100, 50000)
-TEST_INTERVAL (V_NAME_D1 (log10), 100, inf, 50000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, log10), 1.97)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), -0.0, -inf, 1000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), 0, 0x1p-149, 1000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), 0x1p-149, 0x1p-126, 4000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), 0x1p-126, 0x1p-23, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), 0x1p-23, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), 1.0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log10), 100, inf, 50000)

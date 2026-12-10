@@ -10,6 +10,7 @@
 #include "v_poly_f32.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -33,7 +34,8 @@ special_case (float32x4_t x, float32x4_t y, uint32x4_t odd, uint32x4_t cmp)
     Maximum Error: 3.17 ULP:
     _ZGVnN4v_cospif(0x1.d341a8p-5) got 0x1.f7cd56p-1
 				  want 0x1.f7cd5p-1.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cospi) (float32x4_t x)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  cospi) (float32x4_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -59,11 +61,12 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F1 (cospi) (float32x4_t x)
   /* Reintroduce the sign bit for inputs which round to odd.  */
   return vreinterpretq_f32_u32 (veorq_u32 (vreinterpretq_u32_f32 (y), odd));
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, cospi), V_NAME_F1 (cospi))
 
-HALF_WIDTH_ALIAS_F1 (cospi)
+HALF_WIDTH_ALIAS_F1 (cospi, MATH_NAME (advsimd, la, f32, cospi))
 
-TEST_ULP (V_NAME_F1 (cospi), 2.67)
-TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0, 0x1p-31, 5000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0x1p-31, 0.5, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0.5, 0x1p32f, 10000)
-TEST_SYM_INTERVAL (V_NAME_F1 (cospi), 0x1p32f, inf, 10000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, cospi), 2.67)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0, 0x1p-31, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0x1p-31, 0.5, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0.5, 0x1p32f, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0x1p32f, inf, 10000)

@@ -7,6 +7,7 @@
 
 #include "test_defs.h"
 #include "v_math.h"
+#include "math_entry.h"
 static const struct data
 {
 
@@ -63,7 +64,7 @@ special_case (float64x2_t x, float64x2_t y, uint64x2_t cmp)
    Worst-case error is 3.0 ULP:
    _ZGVnN2v_log2p1(0x1.07062df05d415p-23) got 0x1.7b76ae4a7f996p-23
 					 want 0x1.7b76ae4a7f999p-23 .  */
-VPCS_ATTR float64x2_t V_NAME_D1 (log2p1) (float64x2_t x)
+VPCS_ATTR float64x2_t MATH_NAME (advsimd, la, f64, log2p1) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -122,9 +123,10 @@ VPCS_ATTR float64x2_t V_NAME_D1 (log2p1) (float64x2_t x)
     return special_case (x, y, special_cases);
   return y;
 }
+MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, log2p1), V_NAME_D1 (log2p1))
 
-TEST_ULP (V_NAME_D1 (log2p1), 2.5)
-TEST_SYM_INTERVAL (V_NAME_D1 (log2p1), 0.0, 0x1p-23, 30000)
-TEST_SYM_INTERVAL (V_NAME_D1 (log2p1), 0x1p-23, 1, 50000)
-TEST_INTERVAL (V_NAME_D1 (log2p1), 1, inf, 50000)
-TEST_INTERVAL (V_NAME_D1 (log2p1), -1.0, -inf, 1000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, log2p1), 2.5)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, log2p1), 0.0, 0x1p-23, 30000)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, log2p1), 0x1p-23, 1, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log2p1), 1, inf, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, log2p1), -1.0, -inf, 1000)

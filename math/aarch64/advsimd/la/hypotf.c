@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -96,7 +97,8 @@ static float32x4_t VPCS_ATTR inline special_case (uint32x4_t special,
    Maximum error observed is 1.21 ULP:
    _ZGVnN4vv_hypotf (0x1.6a419cp-13, 0x1.82a852p-22) got 0x1.6a41d2p-13
 						    want 0x1.6a41dp-13.  */
-float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (hypot) (float32x4_t x, float32x4_t y)
+float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
+					  hypot) (float32x4_t x, float32x4_t y)
 {
   const struct data *d = ptr_barrier (&data);
   float32x4_t sqsum = vfmaq_f32 (vmulq_f32 (x, x), y, y);
@@ -108,17 +110,19 @@ float32x4_t VPCS_ATTR NOINLINE V_NAME_F2 (hypot) (float32x4_t x, float32x4_t y)
     return special_case (special, sqsum, x, y, d);
   return vsqrtq_f32 (sqsum);
 }
+MATH_GNU_ALIAS (VF2, MATH_NAME (advsimd, la, f32, hypot), V_NAME_F2 (hypot))
 
-HALF_WIDTH_ALIAS_F2 (hypot)
+HALF_WIDTH_ALIAS_F2 (hypot, MATH_NAME (advsimd, la, f32, hypot))
 
 TEST_SIG (V, F, 2, hypot, -10.0, 10.0)
-TEST_ULP (V_NAME_F2 (hypot), 0.71)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), 0, inf, 0, inf, 10000)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), 0, inf, -0, -inf, 10000)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), -0, -inf, 0, inf, 10000)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), -0, -inf, -0, -inf, 10000)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), -inf, inf, -inf, inf, 10000)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), inf, inf, inf, inf, 1)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), inf, inf, nan, nan, 1)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), nan, nan, inf, inf, 1)
-TEST_INTERVAL2 (V_NAME_F2 (hypot), nan, nan, nan, nan, 1)
+TEST_ULP (MATH_NAME (advsimd, la, f32, hypot), 0.71)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), 0, inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), 0, inf, -0, -inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), -0, -inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), -0, -inf, -0, -inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), -inf, inf, -inf, inf,
+		10000)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), inf, inf, inf, inf, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), inf, inf, nan, nan, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), nan, nan, inf, inf, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f32, hypot), nan, nan, nan, nan, 1)

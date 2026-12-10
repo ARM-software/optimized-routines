@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -74,7 +75,8 @@ lookup (uint32x4_t i)
    Maximum error: 1.63 ULP (~1.0 ULP for x < 0.0).
    _ZGVnN4v_erfcf(0x1.1dbf7ap+3) got 0x1.f51212p-120
 				want 0x1.f51216p-120.  */
-NOINLINE VPCS_ATTR float32x4_t V_NAME_F1 (erfc) (float32x4_t x)
+NOINLINE VPCS_ATTR float32x4_t MATH_NAME (advsimd, la, f32,
+					  erfc) (float32x4_t x)
 {
   const struct data *dat = ptr_barrier (&data);
 
@@ -122,13 +124,14 @@ NOINLINE VPCS_ATTR float32x4_t V_NAME_F1 (erfc) (float32x4_t x)
 
   return vfmaq_f32 (off, fac, y);
 }
+MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, erfc), V_NAME_F1 (erfc))
 
-HALF_WIDTH_ALIAS_F1 (erfc)
+HALF_WIDTH_ALIAS_F1 (erfc, MATH_NAME (advsimd, la, f32, erfc))
 
 TEST_SIG (V, F, 1, erfc, -4.0, 10.0)
-TEST_ULP (V_NAME_F1 (erfc), 1.14)
-TEST_SYM_INTERVAL (V_NAME_F1 (erfc), 0, 0x1p-26, 40000)
-TEST_INTERVAL (V_NAME_F1 (erfc), 0x1p-26, 10.0625, 40000)
-TEST_INTERVAL (V_NAME_F1 (erfc), -0x1p-26, -4.0, 40000)
-TEST_INTERVAL (V_NAME_F1 (erfc), 10.0625, inf, 40000)
-TEST_INTERVAL (V_NAME_F1 (erfc), -4.0, -inf, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f32, erfc), 1.14)
+TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, erfc), 0, 0x1p-26, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, erfc), 0x1p-26, 10.0625, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, erfc), -0x1p-26, -4.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, erfc), 10.0625, inf, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f32, erfc), -4.0, -inf, 40000)

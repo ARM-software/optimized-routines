@@ -8,6 +8,7 @@
 #include "v_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -67,7 +68,8 @@ zeroinfnan (uint64x2_t i, const struct data *d)
    Maximum observed error is 1.97 ulps:
    _ZGVnN2vv_atan2 (0x1.42337dba73768p+5, 0x1.422d748cd3e29p+5)
    got 0x1.9224810264efcp-1 want 0x1.9224810264efep-1.  */
-float64x2_t VPCS_ATTR V_NAME_D2 (atan2) (float64x2_t y, float64x2_t x)
+float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, atan2) (float64x2_t y,
+							   float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -157,12 +159,12 @@ float64x2_t VPCS_ATTR V_NAME_D2 (atan2) (float64x2_t y, float64x2_t x)
   return vreinterpretq_f64_u64 (
       veorq_u64 (vreinterpretq_u64_f64 (ret), sign_xy));
 }
+MATH_GNU_ALIAS (VD2, MATH_NAME (advsimd, la, f64, atan2), V_NAME_D2 (atan2))
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
 TEST_SIG (V, D, 2, atan2)
-TEST_ULP (V_NAME_D2 (atan2), 1.47)
-TEST_INTERVAL (V_NAME_D2 (atan2), -10.0, 10.0, 50000)
-TEST_INTERVAL (V_NAME_D2 (atan2), -1.0, 1.0, 40000)
-TEST_INTERVAL (V_NAME_D2 (atan2), 0.0, 1.0, 40000)
-TEST_INTERVAL (V_NAME_D2 (atan2), 1.0, 100.0, 40000)
-TEST_INTERVAL (V_NAME_D2 (atan2), 1e6, 1e32, 40000)
+TEST_ULP (MATH_NAME (advsimd, la, f64, atan2), 1.47)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan2), -10.0, 10.0, 50000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan2), -1.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan2), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan2), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (advsimd, la, f64, atan2), 1e6, 1e32, 40000)
