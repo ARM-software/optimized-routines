@@ -8,6 +8,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Shift 0x1p45
 #define P20 0x1.5555555555555p-2 /* 1/3.  */
@@ -59,8 +60,7 @@
    Maximum measured error: 1.71 ULP
    erfc(0x1.46cfe976733p+4) got 0x1.e15fcbea3e7afp-608
 			   want 0x1.e15fcbea3e7adp-608.  */
-double
-erfc (double x)
+double MATH_NAME (scalar, pa, f64, erfc) (double x)
 {
   /* Get top words and sign.  */
   uint64_t ix = asuint64 (x);
@@ -143,6 +143,7 @@ erfc (double x)
      underflow exception for positive x.  */
   return __math_uflow (0);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, erfc), erfc)
 
 TEST_SIG (S, D, 1, erfc, -6.0, 28.0)
 TEST_ULP (erfc, 1.21)

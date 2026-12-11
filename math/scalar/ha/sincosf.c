@@ -10,13 +10,13 @@
 #include "math_config.h"
 #include "sincosf.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Fast sincosf implementation.  Worst-case ULP is 0.5607, maximum relative
    error is 0.5303 * 2^-23.  A single-step range reduction is used for
    small values.  Large inputs have their range reduced using fast integer
    arithmetic.  */
-void
-sincosf (float y, float *sinp, float *cosp)
+void MATH_NAME (scalar, ha, f32, sincos) (float y, float *sinp, float *cosp)
 {
   double x = y;
   double s;
@@ -78,6 +78,7 @@ sincosf (float y, float *sinp, float *cosp)
 #endif
     }
 }
+MATH_ALIAS (SF1_L2, MATH_NAME (scalar, ha, f32, sincos), sincosf)
 
 TEST_ULP (sincosf_sinf, 0.06)
 TEST_ULP (sincosf_cosf, 0.06)

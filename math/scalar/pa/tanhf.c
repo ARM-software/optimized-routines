@@ -7,6 +7,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* 0x1.205966p+3, above which tanhf rounds to 1 (or -1 for negative).  */
 #define BoringBound 0x41102cb3
@@ -56,8 +57,7 @@ expm1f_inline (float x)
    expm1f. The maximum error is 2.58 ULP:
    tanhf(0x1.fa5eep-5) got 0x1.f9ba02p-5
 		      want 0x1.f9ba08p-5.  */
-float
-tanhf (float x)
+float MATH_NAME (scalar, pa, f32, tanh) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t iax = ix & AbsMask;
@@ -77,6 +77,7 @@ tanhf (float x)
   float q = expm1f_inline (2 * x);
   return q / (q + 2);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, tanh), tanhf)
 
 TEST_SIG (S, F, 1, tanh, -10.0, 10.0)
 TEST_ULP (tanhf, 2.09)

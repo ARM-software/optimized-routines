@@ -11,6 +11,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 #define N (1 << EXP_TABLE_BITS)
 #define Shift __exp_data.exp2_shift
@@ -74,8 +75,7 @@ top12 (double x)
   return asuint64 (x) >> 52;
 }
 
-double
-exp2 (double x)
+double MATH_NAME (scalar, ha, f64, exp2) (double x)
 {
   uint32_t abstop;
   uint64_t ki, idx, top, sbits;
@@ -136,16 +136,19 @@ exp2 (double x)
      is no spurious underflow here even without fma.  */
   return eval_as_double (scale + scale * tmp);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, ha, f64, exp2), exp2)
+
 #if USE_GLIBC_ABI
-strong_alias (exp2, __exp2_finite)
-hidden_alias (exp2, __ieee754_exp2)
-# if LDBL_MANT_DIG == 53
+MATH_ALIAS (SD1, MATH_NAME (scalar, ha, f64, exp2), __exp2_finite)
+MATH_HIDDEN_ALIAS (SD1, MATH_NAME (scalar, ha, f64, exp2), __ieee754_exp2)
+#endif
+
+#if USE_GLIBC_ABI && LDBL_MANT_DIG == 53
 long double
 exp2l (long double x)
 {
-  return exp2 (x);
+  return MATH_NAME (scalar, ha, f64, exp2) (x);
 }
-# endif
 #endif
 
 TEST_SIG (S, D, 1, exp2, -9.9, 9.9)

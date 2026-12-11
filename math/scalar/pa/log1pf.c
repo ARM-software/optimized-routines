@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Ln2 (0x1.62e43p-1f)
 #define SignMask (0x80000000)
@@ -56,7 +57,7 @@ eval_poly (float m, uint32_t e)
   return fmaf (m, m * horner_8_f32 (m, __log1pf_data.coeffs), m);
 
 #else
-#error No log1pf approximation exists with the requested precision. Options are 13 or 25.
+# error No log1pf approximation exists with the requested precision. Options are 13 or 25.
 #endif
 }
 
@@ -69,8 +70,7 @@ biased_exponent (uint32_t ix)
 /* log1pf approximation using polynomial on reduced interval. Worst-case error
    when using Estrin is roughly 2.02 ULP:
    log1pf(0x1.21e13ap-2) got 0x1.fe8028p-3 want 0x1.fe802cp-3.  */
-float
-log1pf (float x)
+float MATH_NAME (scalar, pa, f32, log1p) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t ia = ix & ~SignMask;
@@ -152,6 +152,7 @@ log1pf (float x)
   /* Apply the scaling back.  */
   return fmaf (scale_back, Ln2, p);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, log1p), log1pf)
 
 TEST_SIG (S, F, 1, log1p, -0.9, 10.0)
 TEST_ULP (log1pf, 1.52)

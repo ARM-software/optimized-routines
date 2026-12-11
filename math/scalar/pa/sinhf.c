@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffff
 #define Half 0x3f000000
@@ -21,8 +22,7 @@
    sinh(x) = (exp(x) - exp(-x)) / 2.
    The maximum error is 2.26 ULP:
    sinhf(0x1.e34a9ep-4) got 0x1.e469ep-4 want 0x1.e469e4p-4.  */
-float
-sinhf (float x)
+float MATH_NAME (scalar, pa, f32, sinh) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t iax = ix & AbsMask;
@@ -61,6 +61,7 @@ sinhf (float x)
 		    (t + t / (t + 1)) / -2  for x < 0.  */
   return (t + t / (t + 1)) * halfsign;
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, sinh), sinhf)
 
 TEST_SIG (S, F, 1, sinh, -10.0, 10.0)
 TEST_ULP (sinhf, 1.76)

@@ -9,6 +9,7 @@
 #include "poly_scalar_f64.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define Half 0x3fe0000000000000
@@ -49,8 +50,7 @@
 
    For x in [-1.0, -0.5], use this other identity to deduce the negative inputs
    from their absolute value: acos(x) = pi - acos(-x).  */
-double
-acos (double x)
+double MATH_NAME (scalar, pa, f64, acos) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t ia = ix & AbsMask;
@@ -89,6 +89,7 @@ acos (double x)
 
   return (x <= -0.5) ? fma (-2.0, p, Pi) : 2.0 * p;
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, acos), acos)
 
 TEST_SIG (S, D, 1, acos, -1.0, 1.0)
 TEST_ULP (acos, 1.02)

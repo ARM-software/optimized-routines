@@ -8,6 +8,7 @@
 #include "poly_scalar_f64.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define InvLn2 0x1.71547652b82fep0
@@ -50,8 +51,7 @@ expm1_inline (double x)
    expm1. The greatest observed error is 2.77 ULP:
    tanh(-0x1.c4a4ca0f9f3b7p-3) got -0x1.bd6a21a163627p-3
 			      want -0x1.bd6a21a163624p-3.  */
-double
-tanh (double x)
+double MATH_NAME (scalar, pa, f64, tanh) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t ia = ix & AbsMask;
@@ -71,6 +71,7 @@ tanh (double x)
   double q = expm1_inline (2 * x);
   return q / (q + 2);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, tanh), tanh)
 
 TEST_SIG (S, D, 1, tanh, -10.0, 10.0)
 TEST_ULP (tanh, 2.27)

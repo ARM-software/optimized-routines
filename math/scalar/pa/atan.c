@@ -8,6 +8,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "atan_common.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define PiOver2 0x1.921fb54442d18p+0
@@ -20,8 +21,7 @@
    z=1/x and shift = pi/2. Maximum observed error is 2.27 ulps:
    atan(0x1.0005af27c23e9p+0) got 0x1.9225645bdd7c1p-1
 			     want 0x1.9225645bdd7c3p-1.  */
-double
-atan (double x)
+double MATH_NAME (scalar, pa, f64, atan) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t sign = ix & ~AbsMask;
@@ -62,6 +62,7 @@ atan (double x)
   /* Copy sign.  */
   return asdouble (asuint64 (y) ^ sign);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, atan), atan)
 
 TEST_SIG (S, D, 1, atan, -10.0, 10.0)
 TEST_ULP (atan, 1.78)

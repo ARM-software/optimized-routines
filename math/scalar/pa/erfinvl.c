@@ -8,6 +8,7 @@
 #include <math.h>
 #include <stdbool.h>
 #include <float.h>
+#include "math_entry.h"
 
 #include "math_config.h"
 #include "poly_scalar_f64.h"
@@ -82,8 +83,7 @@ __erfinv (double x)
    starting point for Newton refinement. This implementation is a port to C of
    the version in the SpecialFunctions.jl Julia package, with relaxed stopping
    criteria for the Newton refinement.  */
-long double
-erfinvl (long double x)
+long double MATH_NAME (scalar, pa, ldbl, erfinv) (long double x)
 {
   if (x == 0)
     return 0;
@@ -112,3 +112,4 @@ erfinvl (long double x)
     }
   return y;
 }
+MATH_ALIAS (SL1, MATH_NAME (scalar, pa, ldbl, erfinv), erfinvl)

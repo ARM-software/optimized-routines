@@ -8,6 +8,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Shift 0x1p17f
 #define OneThird 0x1.555556p-2f
@@ -36,8 +37,7 @@
    Maximum error: 1.63 ULP (~1.0 ULP for x < 0.0).
    erfcf(0x1.1dbf7ap+3) got 0x1.f51212p-120
 		       want 0x1.f51216p-120.  */
-float
-erfcf (float x)
+float MATH_NAME (scalar, pa, f32, erfc) (float x)
 {
   /* Get top words and sign.  */
   uint32_t ix = asuint (x);
@@ -93,6 +93,7 @@ erfcf (float x)
      exception for positive x.  */
   return sign ? 2.0f : __math_uflowf (0);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, erfc), erfcf)
 
 TEST_SIG (S, F, 1, erfc, -4.0, 10.0)
 TEST_ULP (erfcf, 1.14)

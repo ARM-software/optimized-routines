@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffff
 #define Half 0x3f000000
@@ -52,8 +53,7 @@
 
    The largest observed error in this region is 1.28 ulps,
      acosf(-0x1.002072p-1) got 0x1.0c1e84p+1 want 0x1.0c1e82p+1.  */
-float
-acosf (float x)
+float MATH_NAME (scalar, pa, f32, acos) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t ia = ix & AbsMask;
@@ -88,6 +88,7 @@ acosf (float x)
 
   return (x <= -0.5) ? fmaf (-2.0f, p, Pif) : 2.0f * p;
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, acos), acosf)
 
 TEST_SIG (S, F, 1, acos, -1.0, 1.0)
 TEST_ULP (acosf, 0.82)

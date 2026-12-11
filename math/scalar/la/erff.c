@@ -10,6 +10,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 #define TwoOverSqrtPiMinusOne 0x1.06eba8p-3f
 #define A __erff_data.erff_poly_A
@@ -26,8 +27,7 @@ top12 (float x)
    using either a pure polynomial approximation or
    the exponential of a polynomial.
    Worst-case error is 1.09ulps at 0x1.c111acp-1.  */
-float
-erff (float x)
+float MATH_NAME (scalar, la, f32, erf) (float x)
 {
   float r, x2, u;
 
@@ -106,6 +106,7 @@ erff (float x)
     }
   return r;
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, la, f32, erf), erff)
 
 TEST_SIG (S, F, 1, erf, -6.0, 6.0)
 TEST_ULP (erff, 0.6)

@@ -8,6 +8,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 TEST_SIG (S, D, 1, cbrt, -10.0, 10.0)
 
@@ -24,8 +25,7 @@ TEST_SIG (S, D, 1, cbrt, -10.0, 10.0)
    integer.
    cbrt(0x1.fffff403f0bc6p+1) got 0x1.965fe72821e9bp+0
 			     want 0x1.965fe72821e99p+0.  */
-double
-cbrt (double x)
+double MATH_NAME (scalar, pa, f64, cbrt) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t iax = ix & AbsMask;
@@ -64,6 +64,7 @@ cbrt (double x)
      Which can be done easily using ldexp.  */
   return asdouble (asuint64 (ldexp (a * T (2 + e % 3), e / 3)) | sign);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, cbrt), cbrt)
 
 TEST_ULP (cbrt, 1.30)
 TEST_SYM_INTERVAL (cbrt, 0, inf, 1000000)

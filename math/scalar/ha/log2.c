@@ -11,6 +11,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 #define T __log2_data.tab
 #define T2 __log2_data.tab2
@@ -28,8 +29,7 @@ top16 (double x)
   return asuint64 (x) >> 48;
 }
 
-double
-log2 (double x)
+double MATH_NAME (scalar, ha, f64, log2) (double x)
 {
   double z, r, r2, r4, y, invc, logc, kd, hi, lo, t1, t2, t3, p;
   uint64_t ix, iz, tmp;
@@ -134,16 +134,19 @@ log2 (double x)
 #endif
   return eval_as_double (y);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, ha, f64, log2), log2)
+
 #if USE_GLIBC_ABI
-strong_alias (log2, __log2_finite)
-hidden_alias (log2, __ieee754_log2)
-# if LDBL_MANT_DIG == 53
+MATH_ALIAS (SD1, MATH_NAME (scalar, ha, f64, log2), __log2_finite)
+MATH_HIDDEN_ALIAS (SD1, MATH_NAME (scalar, ha, f64, log2), __ieee754_log2)
+#endif
+
+#if USE_GLIBC_ABI && LDBL_MANT_DIG == 53
 long double
 log2l (long double x)
 {
-  return log2 (x);
+  return MATH_NAME (scalar, ha, f64, log2) (x);
 }
-# endif
 #endif
 
 TEST_SIG (S, D, 1, log2, 0.01, 11.1)

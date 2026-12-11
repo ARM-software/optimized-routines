@@ -10,13 +10,13 @@
 #include "sincosf.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 /* Fast sinf implementation.  Worst-case ULP is 0.5607, maximum relative
    error is 0.5303 * 2^-23.  A single-step range reduction is used for
    small values.  Large inputs have their range reduced using fast integer
    arithmetic.  */
-float
-sinf (float y)
+float MATH_NAME (scalar, ha, f32, sin) (float y)
 {
   double x = y;
   double s;
@@ -67,6 +67,7 @@ sinf (float y)
   else
     return __math_invalidf (y);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, sin), sinf)
 
 TEST_SIG (S, F, 1, sin, -3.1, 3.1)
 TEST_ULP (sinf, 0.06)

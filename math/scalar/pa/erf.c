@@ -8,6 +8,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define TwoOverSqrtPiMinusOne 0x1.06eba8214db69p-3
 #define Shift 0x1p45
@@ -41,8 +42,7 @@
    Maximum measure error: 2.29 ULP
    erf(-0x1.00003c924e5d1p-8) got -0x1.20dd59132ebadp-8
 			     want -0x1.20dd59132ebafp-8.  */
-double
-arm_math_erf (double x)
+double MATH_NAME (scalar, pa, f64, erf) (double x)
 {
   /* Get absolute value and sign.  */
   uint64_t ix = asuint64 (x);
@@ -94,6 +94,7 @@ arm_math_erf (double x)
   /* Boring domain (|x| >= 6.0).  */
   return asdouble (sign | asuint64 (1.0));
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, erf), arm_math_erf)
 
 TEST_ULP (arm_math_erf, 1.79)
 TEST_SYM_INTERVAL (arm_math_erf, 0, 5.9921875, 40000)

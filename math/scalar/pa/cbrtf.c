@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffff
 #define SignMask 0x80000000
@@ -22,8 +23,7 @@
    exponent is a multiple of 3, for example:
    cbrtf(0x1.81410ep+30) got 0x1.255d96p+10
 			want 0x1.255d92p+10.  */
-float
-cbrtf (float x)
+float MATH_NAME (scalar, pa, f32, cbrt) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t iax = ix & AbsMask;
@@ -60,6 +60,7 @@ cbrtf (float x)
      Which can be done easily using ldexpf.  */
   return asfloat (asuint (ldexpf (a * T (2 + e % 3), e / 3)) | sign);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, cbrt), cbrtf)
 
 TEST_SIG (S, F, 1, cbrt, -10.0, 10.0)
 TEST_ULP (cbrtf, 1.03)

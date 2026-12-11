@@ -11,6 +11,7 @@
 #include "math_config.h"
 #include "pow_common.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /*
 Worst-case error: 0.54 ULP (~= ulperr_exp + 1024*Ln2*relerr_log*2^53)
@@ -244,8 +245,7 @@ exp_inline (double x, double xtail, uint32_t sign_bias)
   return eval_as_double (scale + scale * tmp);
 }
 
-double
-pow (double x, double y)
+double MATH_NAME (scalar, ha, f64, pow) (double x, double y)
 {
   uint32_t sign_bias = 0;
   uint64_t ix, iy;
@@ -346,16 +346,19 @@ pow (double x, double y)
 #endif
   return exp_inline (ehi, elo, sign_bias);
 }
+MATH_ALIAS (SD2, MATH_NAME (scalar, ha, f64, pow), pow)
+
 #if USE_GLIBC_ABI
-strong_alias (pow, __pow_finite)
-hidden_alias (pow, __ieee754_pow)
-# if LDBL_MANT_DIG == 53
+MATH_ALIAS (SD2, MATH_NAME (scalar, ha, f64, pow), __pow_finite)
+MATH_HIDDEN_ALIAS (SD2, MATH_NAME (scalar, ha, f64, pow), __ieee754_pow)
+#endif
+
+#if USE_GLIBC_ABI && LDBL_MANT_DIG == 53
 long double
 powl (long double x, long double y)
 {
-  return pow (x, y);
+  return MATH_NAME (scalar, ha, f64, pow) (x, y);
 }
-# endif
 #endif
 
 TEST_ULP (pow, 0.05)

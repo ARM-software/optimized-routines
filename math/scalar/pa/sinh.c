@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "exp_inline.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define Half 0x3fe0000000000000
@@ -20,8 +21,7 @@
    The greatest observed error is 2.57 ULP:
    __v_sinh(0x1.9fb1d49d1d58bp-2) got 0x1.ab34e59d678dcp-2
 				 want 0x1.ab34e59d678d9p-2.  */
-double
-sinh (double x)
+double MATH_NAME (scalar, pa, f64, sinh) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t iax = ix & AbsMask;
@@ -52,6 +52,7 @@ sinh (double x)
 		    (t + t / (t + 1)) / -2  for x < 0.  */
   return (t + t / (t + 1)) * halfsign;
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, sinh), sinh)
 
 TEST_SIG (S, D, 1, sinh, -10.0, 10.0)
 TEST_ULP (sinh, 2.08)

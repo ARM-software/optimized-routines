@@ -5,9 +5,11 @@
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
  */
 
+#include <float.h>
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Polynomial coefficients and lookup tables.  */
 #define T __log10_data.tab
@@ -37,8 +39,7 @@ top16 (double x)
      doubles. The greatest observed error is 1.61 ulp, at around 0.965:
      log10(0x1.dc8710333a29bp-1) got -0x1.fee26884905a6p-6
 				want -0x1.fee26884905a8p-6.  */
-double
-log10 (double x)
+double MATH_NAME (scalar, pa, f64, log10) (double x)
 {
   double w, z, r, r2, r3, y, invc, logc, kd, hi, lo;
   uint64_t ix, iz, tmp;
@@ -128,17 +129,19 @@ log10 (double x)
 
   return eval_as_double (y);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, log10), log10)
 
 #if USE_GLIBC_ABI
-strong_alias (log10, __log10_finite)
-hidden_alias (log10, __ieee754_log10)
-# if LDBL_MANT_DIG == 53
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, log10), __log10_finite)
+MATH_HIDDEN_ALIAS (SD1, MATH_NAME (scalar, pa, f64, log10), __ieee754_log10)
+#endif
+
+#if USE_GLIBC_ABI && LDBL_MANT_DIG == 53
 long double
 log10l (long double x)
 {
-  return log10 (x);
+  return MATH_NAME (scalar, pa, f64, log10) (x);
 }
-# endif
 #endif
 
 TEST_SIG (S, D, 1, log10, 0.01, 11.1)

@@ -10,6 +10,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 /*
 LOGF_TABLE_BITS = 4
@@ -24,8 +25,7 @@ Relative error: 1.957 * 2^-26 (before rounding).  */
 #define N (1 << LOGF_TABLE_BITS)
 #define OFF 0x3f330000
 
-float
-logf (float x)
+float MATH_NAME (scalar, ha, f32, log) (float x)
 {
   double z, r, r2, y, y0, invc, logc;
   uint32_t ix, iz, tmp;
@@ -73,9 +73,11 @@ logf (float x)
   y = y * r2 + (y0 + r);
   return eval_as_float (y);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log), logf)
+
 #if USE_GLIBC_ABI
-strong_alias (logf, __logf_finite)
-hidden_alias (logf, __ieee754_logf)
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log), __logf_finite)
+MATH_HIDDEN_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log), __ieee754_logf)
 #endif
 
 TEST_SIG (S, F, 1, log, 0.01, 11.1)

@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define InvLn2 0x1.71547652b82fep0
 #define Ln2hi 0x1.62e42fefa39efp-1
@@ -26,8 +27,7 @@
    The maximum error observed error is 2.17 ULP:
    expm1(0x1.63f90a866748dp-2) got 0x1.a9af56603878ap-2
 			      want 0x1.a9af566038788p-2.  */
-double
-expm1 (double x)
+double MATH_NAME (scalar, pa, f64, expm1) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t ax = ix & AbsMask;
@@ -75,6 +75,7 @@ expm1 (double x)
   /* expm1(x) ~= 2 * (p * t + (t - 1/2)).  */
   return 2 * fma (p, t, t - 0.5);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, expm1), expm1)
 
 TEST_SIG (S, D, 1, expm1, -9.9, 9.9)
 TEST_ULP (expm1, 1.68)

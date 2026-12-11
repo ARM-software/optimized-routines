@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define Half 0x3fe0000000000000
@@ -56,8 +57,7 @@
    The largest observed error in this region is 2.69 ulps,
    asin(0x1.044e8cefee301p-1) got 0x1.1111dd54ddf96p-1
 			     want 0x1.1111dd54ddf99p-1.  */
-double
-asin (double x)
+double MATH_NAME (scalar, pa, f64, asin) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t ia = ix & AbsMask;
@@ -95,6 +95,7 @@ asin (double x)
   /* Copy sign.  */
   return asdouble (asuint64 (y) | sign);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, asin), asin)
 
 TEST_SIG (S, D, 1, asin, -1.0, 1.0)
 TEST_ULP (asin, 2.20)

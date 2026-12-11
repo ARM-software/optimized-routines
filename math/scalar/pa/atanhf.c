@@ -9,6 +9,7 @@
 #include "mathlib.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffff
 #define Half 0x3f000000
@@ -58,8 +59,7 @@ log1pf_inline (float x)
    version of log1p. Maximum error is 3.08 ULP:
    atanhf(0x1.ff0d5p-5) got 0x1.ffb768p-5
 		       want 0x1.ffb76ep-5.  */
-float
-atanhf (float x)
+float MATH_NAME (scalar, pa, f32, atanh) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t iax = ix & AbsMask;
@@ -78,6 +78,7 @@ atanhf (float x)
   float ax = asfloat (iax);
   return halfsign * log1pf_inline ((2 * ax) / (1 - ax));
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, atanh), atanhf)
 
 TEST_SIG (S, F, 1, atanh, -1.0, 1.0)
 TEST_ULP (atanhf, 2.59)

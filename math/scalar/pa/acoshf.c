@@ -8,6 +8,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Ln2 (0x1.62e4p-1f)
 #define MinusZero 0x80000000
@@ -28,8 +29,7 @@
    0 <= x <= 2: Calculate the result using log1p. For x < 1, acosh(x) is
    undefined. For 1 <= x <= 2, the greatest error is 2.78 ULP:
    acoshf(0x1.07887p+0) got 0x1.ef9e9cp-3 want 0x1.ef9ea2p-3.  */
-float
-acoshf (float x)
+float MATH_NAME (scalar, pa, f32, acosh) (float x)
 {
   uint32_t ix = asuint (x);
 
@@ -45,6 +45,7 @@ acoshf (float x)
   float xm1 = x - 1;
   return log1pf (xm1 + sqrtf (2 * xm1 + xm1 * xm1));
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, acosh), acoshf)
 
 TEST_SIG (S, F, 1, acosh, 1.0, 10.0)
 TEST_ULP (acoshf, 2.30)

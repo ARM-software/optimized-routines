@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask (0x7fffffff)
 #define SqrtFltMax (0x1.749e96p+10f)
@@ -34,8 +35,7 @@
      even double x without overflow, so calculate this as ln(x) +
      ln(2). This largest observed error in this region is 3.39ulps.
      asinhf(0x1.749e9ep+10) got 0x1.fffff8p+2 want 0x1.fffffep+2.  */
-float
-asinhf (float x)
+float MATH_NAME (scalar, pa, f32, asinh) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t ia = ix & AbsMask;
@@ -64,6 +64,7 @@ asinhf (float x)
 
   return asfloat (asuint (logf (ax + sqrtf (ax * ax + 1))) | sign);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, asinh), asinhf)
 
 TEST_SIG (S, F, 1, asinh, -10.0, 10.0)
 TEST_ULP (asinhf, 2.9)

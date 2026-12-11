@@ -8,6 +8,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 const static struct
 {
@@ -33,8 +34,7 @@ const static struct
    Largest error is 4.71 ULP, in the tail region:
    erfinvf(0x1.f84e9ap-1) got 0x1.b8326ap+0
 			 want 0x1.b83274p+0.  */
-float
-erfinvf (float x)
+float MATH_NAME (scalar, pa, f32, erfinv) (float x)
 {
   if (x == 1.0f)
     return __math_oflowf (0);
@@ -68,6 +68,7 @@ erfinvf (float x)
   return horner_5_f32 (t, data.P_50)
 	 / (copysignf (t, x) * horner_2_f32 (t, data.Q_50));
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, erfinv), erfinvf)
 
 #if USE_MPFR
 # warning Not generating tests for erfinvf, as MPFR has no suitable reference

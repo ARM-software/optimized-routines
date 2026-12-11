@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "exp_inline.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define SpecialBound                                                          \
@@ -36,8 +37,7 @@ specialcase (double x, uint64_t iax)
    The greatest observed error in the non-special region is 1.03 ULP:
    cosh(0x1.502cd8e56ab3bp+0) got 0x1.fe54962842d0ep+0
 			     want 0x1.fe54962842d0fp+0.  */
-double
-cosh (double x)
+double MATH_NAME (scalar, pa, f64, cosh) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t iax = ix & AbsMask;
@@ -53,6 +53,7 @@ cosh (double x)
   double t = exp_inline (ax, 0);
   return 0.5 * t + 0.5 / t;
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, cosh), cosh)
 
 TEST_SIG (S, D, 1, cosh, -10.0, 10.0)
 TEST_ULP (cosh, 1.43)

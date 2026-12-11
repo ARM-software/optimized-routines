@@ -7,6 +7,7 @@
 
 #include <math.h>
 #include <stdint.h>
+#include "math_entry.h"
 
 #include "math_config.h"
 #include "test_sig.h"
@@ -34,8 +35,7 @@
    accurate.
 
    ULP error: 0.797 ulp (nearest rounding.).  */
-float
-log10f (float x)
+float MATH_NAME (scalar, ha, f32, log10) (float x)
 {
   double z, r, r2, y, y0, invc, logc;
   uint32_t ix, iz, tmp;
@@ -87,6 +87,7 @@ log10f (float x)
 
   return eval_as_float (y);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log10), log10f)
 
 TEST_SIG (S, F, 1, log10, 0.01, 11.1)
 TEST_ULP (log10f, 0.30)

@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 #define TwoOverSqrtPiMinusOne 0x1.06eba8214db69p-3
 #define C 0x1.b0ac16p-1
@@ -33,8 +34,7 @@ top32 (double x)
 /* Fast erf implementation using a mix of
    rational and polynomial approximations.
    Highest measured error is 1.01 ULPs at 0x1.39956ac43382fp+0.  */
-double
-erf (double x)
+double MATH_NAME (scalar, la, f64, erf) (double x)
 {
   /* Get top word and sign.  */
   uint32_t ix = top32 (x);
@@ -244,6 +244,7 @@ erf (double x)
 	return 1.0;
     }
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, la, f64, erf), erf)
 
 TEST_SIG (S, D, 1, erf, -6.0, 6.0)
 TEST_ULP (erf, 0.51)

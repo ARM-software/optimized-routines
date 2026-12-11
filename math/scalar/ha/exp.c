@@ -11,6 +11,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 #define N (1 << EXP_TABLE_BITS)
 #define InvLn2N __exp_data.invln2N
@@ -154,22 +155,23 @@ exp_inline (double x, double xtail)
   return eval_as_double (scale + scale * tmp);
 }
 
-double
-exp (double x)
+double MATH_NAME (scalar, ha, f64, exp) (double x)
 {
   return exp_inline (x, 0);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, ha, f64, exp), exp)
 
 #if USE_GLIBC_ABI
-strong_alias (exp, __exp_finite)
-hidden_alias (exp, __ieee754_exp)
-# if LDBL_MANT_DIG == 53
+MATH_ALIAS (SD1, MATH_NAME (scalar, ha, f64, exp), __exp_finite)
+MATH_HIDDEN_ALIAS (SD1, MATH_NAME (scalar, ha, f64, exp), __ieee754_exp)
+#endif
+
+#if USE_GLIBC_ABI && LDBL_MANT_DIG == 53
 long double
 expl (long double x)
 {
-  return exp (x);
+  return MATH_NAME (scalar, ha, f64, exp) (x);
 }
-# endif
 #endif
 
 TEST_SIG (S, D, 1, exp, -9.9, 9.9)

@@ -8,6 +8,7 @@
 #include "poly_scalar_f64.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 const static struct
 {
@@ -46,8 +47,7 @@ const static struct
    Largest observed error is 24.46 ULP, in the extreme tail:
    erfinv(0x1.fd9504351b757p-1) got 0x1.ff72c1092917p+0
 			       want 0x1.ff72c10929158p+0.  */
-double
-erfinv (double x)
+double MATH_NAME (scalar, pa, f64, erfinv) (double x)
 {
   double a = fabs (x);
 
@@ -73,6 +73,7 @@ erfinv (double x)
   return horner_8_f64 (t, data.P_57)
 	 / (copysign (t, x) * horner_9_f64 (t, data.Q_57));
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, erfinv), erfinv)
 
 #if USE_MPFR
 # warning Not generating tests for erfinv, as MPFR has no suitable reference

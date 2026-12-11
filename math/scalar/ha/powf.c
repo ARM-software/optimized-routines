@@ -10,6 +10,7 @@
 #include "math_config.h"
 #include "powf_common.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /*
 POWF_LOG2_POLY_ORDER = 5
@@ -104,8 +105,7 @@ exp2_inline (double xd, uint32_t sign_bias)
   return eval_as_float (y);
 }
 
-float
-powf (float x, float y)
+float MATH_NAME (scalar, ha, f32, pow) (float x, float y)
 {
   uint32_t sign_bias = 0;
   uint32_t ix, iy;
@@ -200,9 +200,11 @@ powf (float x, float y)
     }
   return exp2_inline (ylogx, sign_bias);
 }
+MATH_ALIAS (SF2, MATH_NAME (scalar, ha, f32, pow), powf)
+
 #if USE_GLIBC_ABI
-strong_alias (powf, __powf_finite)
-hidden_alias (powf, __ieee754_powf)
+MATH_ALIAS (SF2, MATH_NAME (scalar, ha, f32, pow), __powf_finite)
+MATH_HIDDEN_ALIAS (SF2, MATH_NAME (scalar, ha, f32, pow), __ieee754_powf)
 #endif
 
 TEST_ULP (powf, 0.4)

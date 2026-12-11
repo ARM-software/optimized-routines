@@ -6,6 +6,7 @@
  */
 
 #include <stdbool.h>
+#include "math_entry.h"
 
 #include "atan_common.h"
 #include "math_config.h"
@@ -36,8 +37,7 @@ biased_exponent (double f)
    close together. The greatest observed error is 2.28 ULP:
    atan2(-0x1.5915b1498e82fp+732, 0x1.54d11ef838826p+732)
    got -0x1.954f42f1fa841p-1 want -0x1.954f42f1fa843p-1.  */
-double
-atan2 (double y, double x)
+double MATH_NAME (scalar, pa, f64, atan2) (double y, double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t iy = asuint64 (y);
@@ -148,8 +148,8 @@ atan2 (double y, double x)
   /* Account for the sign of x and y.  */
   return asdouble (asuint64 (ret) ^ sign_xy);
 }
+MATH_ALIAS (SD2, MATH_NAME (scalar, pa, f64, atan2), atan2)
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
 TEST_SIG (S, D, 2, atan2)
 TEST_ULP (atan2, 1.78)
 TEST_INTERVAL (atan2, -10.0, 10.0, 50000)

@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define ExpM26 0x3e50000000000000 /* asuint64(0x1.0p-26).  */
@@ -39,8 +40,7 @@
      values, for instance:
      asinh(0x1.5255a4cf10319p+975) got 0x1.52652f4cb26cbp+9
 				  want 0x1.52652f4cb26ccp+9.  */
-double
-asinh (double x)
+double MATH_NAME (scalar, pa, f64, asinh) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t ia = ix & AbsMask;
@@ -70,6 +70,7 @@ asinh (double x)
 
   return asdouble (asuint64 (log (ax + sqrt (ax * ax + 1))) | sign);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, asinh), asinh)
 
 TEST_SIG (S, D, 1, asinh, -10.0, 10.0)
 TEST_ULP (asinh, 1.54)

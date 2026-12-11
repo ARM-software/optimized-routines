@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Shift 0x1.8p23f
 #define InvLn2 0x1.715476p+0f
@@ -24,8 +25,7 @@
    The maximum error is 1.51 ULP:
    expm1f(0x1.8baa96p-2) got 0x1.e2fb9p-2
 			want 0x1.e2fb94p-2.  */
-float
-expm1f (float x)
+float MATH_NAME (scalar, pa, f32, expm1) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t ax = ix & AbsMask;
@@ -69,6 +69,7 @@ expm1f (float x)
   /* expm1(x) ~= 2 * (p * t + (t - 1/2)).  */
   return 2 * fmaf (p, t, t - 0.5f);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, expm1), expm1f)
 
 TEST_SIG (S, F, 1, expm1, -9.9, 9.9)
 TEST_ULP (expm1f, 1.02)

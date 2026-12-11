@@ -9,6 +9,7 @@
 #include "poly_scalar_f64.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffffffffffff
 #define Half 0x3fe0000000000000
@@ -58,8 +59,7 @@ log1p_inline (double x)
    version of log1p. Greatest observed error is 3.00 ULP:
    atanh(0x1.e58f3c108d714p-4) got 0x1.e7da77672a647p-4
 			      want 0x1.e7da77672a64ap-4.  */
-double
-atanh (double x)
+double MATH_NAME (scalar, pa, f64, atanh) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t sign = ix & ~AbsMask;
@@ -75,6 +75,7 @@ atanh (double x)
   double ax = asdouble (ia);
   return halfsign * log1p_inline ((2 * ax) / (1 - ax));
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, atanh), atanh)
 
 TEST_SIG (S, D, 1, atanh, -1.0, 1.0)
 TEST_ULP (atanh, 3.00)

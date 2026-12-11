@@ -8,6 +8,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "poly_scalar_f32.h"
+#include "math_entry.h"
 
 /* Useful constants.  */
 #define NegPio2_1 (-0x1.921fb6p+0f)
@@ -92,8 +93,7 @@ top12 (float x)
 /* Fast single-precision tan implementation.
    Maximum ULP error: 3.293ulps.
    tanf(0x1.c849eap+16) got -0x1.fe8d98p-1 want -0x1.fe8d9ep-1.  */
-float
-tanf (float x)
+float MATH_NAME (scalar, pa, f32, tan) (float x)
 {
   /* Get top words.  */
   uint32_t ix = asuint (x);
@@ -173,6 +173,7 @@ tanf (float x)
   /* A unified way of assembling the result on both interval types.  */
   return fmaf (scale, p, offset);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, tan), tanf)
 
 TEST_SIG (S, F, 1, tan, -3.1, 3.1)
 TEST_ULP (tanf, 2.80)

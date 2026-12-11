@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Ln2Hi 0x1.62e42fefa3800p-1
 #define Ln2Lo 0x1.ef35793c76730p-45
@@ -37,8 +38,7 @@ eval_poly (double f)
    Maximum measured error: 1.75ULP.
    log1p(-0x1.2e1aea97b3e5cp-2) got -0x1.65fb8659a2f9p-2
 			       want -0x1.65fb8659a2f92p-2.  */
-double
-log1p (double x)
+double MATH_NAME (scalar, pa, f64, log1p) (double x)
 {
   uint64_t ix = asuint64 (x);
   uint64_t ia = ix & AbsMask;
@@ -122,6 +122,7 @@ log1p (double x)
   double y = fma (Ln2Lo, kd, cm);
   return y + fma (Ln2Hi, kd, p);
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, log1p), log1p)
 
 TEST_SIG (S, D, 1, log1p, -0.9, 10.0)
 TEST_ULP (log1p, 1.26)

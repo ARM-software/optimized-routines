@@ -10,6 +10,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 /*
 EXP2F_TABLE_BITS = 5
@@ -31,8 +32,7 @@ top12 (float x)
   return asuint (x) >> 20;
 }
 
-float
-exp2f (float x)
+float MATH_NAME (scalar, ha, f32, exp2) (float x)
 {
   uint32_t abstop;
   uint64_t ki, t;
@@ -74,9 +74,11 @@ exp2f (float x)
   y = y * s;
   return eval_as_float (y);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, exp2), exp2f)
+
 #if USE_GLIBC_ABI
-strong_alias (exp2f, __exp2f_finite)
-hidden_alias (exp2f, __ieee754_exp2f)
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, exp2), __exp2f_finite)
+MATH_HIDDEN_ALIAS (SF1, MATH_NAME (scalar, ha, f32, exp2), __ieee754_exp2f)
 #endif
 
 TEST_SIG (S, F, 1, exp2, -9.9, 9.9)

@@ -6,6 +6,7 @@
  */
 
 #include <stdbool.h>
+#include "math_entry.h"
 
 #include "atanf_common.h"
 #include "math_config.h"
@@ -41,8 +42,7 @@ biased_exponent (float f)
    2.88ulps in [99.0, 101.0] x [99.0, 101.0]:
    atan2f(0x1.9332d8p+6, 0x1.8cb6c4p+6) got 0x1.964646p-1
 				       want 0x1.964640p-1.  */
-float
-atan2f (float y, float x)
+float MATH_NAME (scalar, pa, f32, atan2) (float y, float x)
 {
   uint32_t ix = asuint (x);
   uint32_t iy = asuint (y);
@@ -156,8 +156,8 @@ atan2f (float y, float x)
   /* Account for the sign of x and y.  */
   return asfloat (asuint (ret) ^ sign_xy);
 }
+MATH_ALIAS (SF2, MATH_NAME (scalar, pa, f32, atan2), atan2f)
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
 TEST_SIG (S, F, 2, atan2)
 TEST_ULP (atan2f, 2.4)
 TEST_INTERVAL (atan2f, -10.0, 10.0, 50000)

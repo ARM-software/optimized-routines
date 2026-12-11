@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define AbsMask 0x7fffffff
 #define TinyBound 0x20000000 /* 0x1p-63: Round to 1 below this.  */
@@ -39,8 +40,7 @@ specialcase (float x, uint32_t iax)
    coshf(0x1.65898cp+6) got 0x1.f00aep+127 want 0x1.f00adcp+127.
    The maximum error observed for TinyBound < |x| < SpecialBound is 1.02 ULP:
    coshf(0x1.50a3cp+0) got 0x1.ff21dcp+0 want 0x1.ff21dap+0.  */
-float
-coshf (float x)
+float MATH_NAME (scalar, pa, f32, cosh) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t iax = ix & AbsMask;
@@ -57,6 +57,7 @@ coshf (float x)
   float t = expf (ax);
   return 0.5f * t + 0.5f / t;
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, cosh), coshf)
 
 TEST_SIG (S, F, 1, cosh, -10.0, 10.0)
 TEST_ULP (coshf, 1.89)

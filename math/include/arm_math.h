@@ -39,7 +39,63 @@ extern "C"
      identify the contribution class; each routine documents its full contract.
      Entries without an accuracy component have not moved into a bucket yet. */
 
+  float arm_math_scalar_ha_cos_f32 (float);
+  double arm_math_scalar_ha_exp_f64 (double);
+  double arm_math_scalar_ha_exp10_f64 (double);
+  double arm_math_scalar_ha_exp2_f64 (double);
+  float arm_math_scalar_ha_exp2_f32 (float);
+  float arm_math_scalar_ha_exp_f32 (float);
+  double arm_math_scalar_ha_log_f64 (double);
+  float arm_math_scalar_ha_log10_f32 (float);
+  double arm_math_scalar_ha_log2_f64 (double);
+  float arm_math_scalar_ha_log2_f32 (float);
+  float arm_math_scalar_ha_log_f32 (float);
+  double arm_math_scalar_ha_pow_f64 (double, double);
+  float arm_math_scalar_ha_pow_f32 (float, float);
+  void arm_math_scalar_ha_sincos_f32 (float, float *, float *);
+  float arm_math_scalar_ha_sin_f32 (float);
+  double arm_math_scalar_la_erf_f64 (double);
+  float arm_math_scalar_la_erf_f32 (float);
+
 #if __aarch64__
+  /* Keep scalar PA routines on AArch64 for now. Before enabling them on
+     other targets, validate their performance and accuracy requirements.  */
+  double arm_math_scalar_pa_acos_f64 (double);
+  float arm_math_scalar_pa_acos_f32 (float);
+  double arm_math_scalar_pa_acosh_f64 (double);
+  float arm_math_scalar_pa_acosh_f32 (float);
+  double arm_math_scalar_pa_asin_f64 (double);
+  float arm_math_scalar_pa_asin_f32 (float);
+  double arm_math_scalar_pa_asinh_f64 (double);
+  float arm_math_scalar_pa_asinh_f32 (float);
+  double arm_math_scalar_pa_atan_f64 (double);
+  double arm_math_scalar_pa_atan2_f64 (double, double);
+  float arm_math_scalar_pa_atan2_f32 (float, float);
+  float arm_math_scalar_pa_atan_f32 (float);
+  double arm_math_scalar_pa_atanh_f64 (double);
+  float arm_math_scalar_pa_atanh_f32 (float);
+  double arm_math_scalar_pa_cbrt_f64 (double);
+  float arm_math_scalar_pa_cbrt_f32 (float);
+  double arm_math_scalar_pa_cosh_f64 (double);
+  float arm_math_scalar_pa_cosh_f32 (float);
+  double arm_math_scalar_pa_erf_f64 (double);
+  double arm_math_scalar_pa_erfc_f64 (double);
+  float arm_math_scalar_pa_erfc_f32 (float);
+  float arm_math_scalar_pa_erf_f32 (float);
+  double arm_math_scalar_pa_erfinv_f64 (double);
+  float arm_math_scalar_pa_erfinv_f32 (float);
+  long double arm_math_scalar_pa_erfinv_ldbl (long double);
+  double arm_math_scalar_pa_expm1_f64 (double);
+  float arm_math_scalar_pa_expm1_f32 (float);
+  double arm_math_scalar_pa_log10_f64 (double);
+  double arm_math_scalar_pa_log1p_f64 (double);
+  float arm_math_scalar_pa_log1p_f32 (float);
+  double arm_math_scalar_pa_sinh_f64 (double);
+  float arm_math_scalar_pa_sinh_f32 (float);
+  float arm_math_scalar_pa_tan_f32 (float);
+  double arm_math_scalar_pa_tanh_f64 (double);
+  float arm_math_scalar_pa_tanh_f32 (float);
+
 # if defined __linux__
   float32x4_t VPCS_ATTR arm_math_advsimd_cr_sin_f32 (float32x4_t);
   float32x4_t VPCS_ATTR arm_math_advsimd_cr_cos_f32 (float32x4_t);

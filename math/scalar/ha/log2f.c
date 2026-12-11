@@ -10,6 +10,7 @@
 #include "math_config.h"
 #include "test_defs.h"
 #include "test_sig.h"
+#include "math_entry.h"
 
 /*
 LOG2F_TABLE_BITS = 4
@@ -23,8 +24,7 @@ Relative error: 1.9 * 2^-26 (before rounding).  */
 #define A __log2f_data.poly
 #define OFF 0x3f330000
 
-float
-log2f (float x)
+float MATH_NAME (scalar, ha, f32, log2) (float x)
 {
   double z, r, r2, p, y, y0, invc, logc;
   uint32_t ix, iz, top, tmp;
@@ -74,9 +74,11 @@ log2f (float x)
   y = y * r2 + p;
   return eval_as_float (y);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log2), log2f)
+
 #if USE_GLIBC_ABI
-strong_alias (log2f, __log2f_finite)
-hidden_alias (log2f, __ieee754_log2f)
+MATH_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log2), __log2f_finite)
+MATH_HIDDEN_ALIAS (SF1, MATH_NAME (scalar, ha, f32, log2), __ieee754_log2f)
 #endif
 
 TEST_SIG (S, F, 1, log2, 0.01, 11.1)

@@ -9,6 +9,7 @@
 #include "math_config.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define Ln2 (0x1.62e42fefa39efp-1)
 #define MinusZero (0x8000000000000000)
@@ -34,8 +35,7 @@
    undefined. For 1 <= x <= 2, the largest observed error is 2.69 ULP:
    acosh(0x1.073528248093p+0) got 0x1.e4d9bd20684f3p-3
 			     want 0x1.e4d9bd20684f6p-3.  */
-double
-acosh (double x)
+double MATH_NAME (scalar, pa, f64, acosh) (double x)
 {
   uint64_t ix = asuint64 (x);
 
@@ -51,6 +51,7 @@ acosh (double x)
   double xm1 = x - 1;
   return log1p (xm1 + sqrt (2 * xm1 + xm1 * xm1));
 }
+MATH_ALIAS (SD1, MATH_NAME (scalar, pa, f64, acosh), acosh)
 
 TEST_SIG (S, D, 1, acosh, 1.0, 10.0)
 TEST_ULP (acosh, 2.19)

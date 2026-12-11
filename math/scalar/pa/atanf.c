@@ -8,6 +8,7 @@
 #include "atanf_common.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define PiOver2 0x1.921fb6p+0f
 #define AbsMask 0x7fffffff
@@ -21,8 +22,7 @@
    Maximum error is 2.88 ulps:
    atanf(0x1.0565ccp+0) got 0x1.97771p-1
 		       want 0x1.97770ap-1.  */
-float
-atanf (float x)
+float MATH_NAME (scalar, pa, f32, atan) (float x)
 {
   uint32_t ix = asuint (x);
   uint32_t sign = ix & ~AbsMask;
@@ -63,6 +63,7 @@ atanf (float x)
   /* Copy sign.  */
   return asfloat (asuint (y) ^ sign);
 }
+MATH_ALIAS (SF1, MATH_NAME (scalar, pa, f32, atan), atanf)
 
 TEST_SIG (S, F, 1, atan, -10.0, 10.0)
 TEST_ULP (atanf, 2.38)
