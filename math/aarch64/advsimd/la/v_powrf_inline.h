@@ -151,7 +151,7 @@ exp2_core (const struct data *d, float64x2_t ylogx)
 {
   /* N*x = k + r with r in [-1/2, 1/2].  */
   float64x2_t kd = vrndnq_f64 (ylogx);
-  int64x2_t ki = vcvtaq_s64_f64 (ylogx);
+  int64x2_t ki = vcvtnq_s64_f64 (ylogx);
   float64x2_t r = vsubq_f64 (ylogx, kd);
 
   /* exp2(x) = 2^(k/N) * 2^r ~= s * (C0*r^3 + C1*r^2 + C2*r + 1).  */

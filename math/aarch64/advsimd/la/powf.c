@@ -162,6 +162,8 @@ V_POWF_INTERVAL2 (0x1.ep-1, 0x1.1p0, 0x1p8, 0x1p14, 50000)
   V_POWF_INTERVAL2 (xlo, xhi, inf, inf, n)                                    \
   V_POWF_INTERVAL2 (xlo, xhi, nan, nan, n)                                    \
   V_POWF_INTERVAL2 (xlo, xhi, 0xffff0000, 0xffff0000, n)
+/* Tie case of exp2's reduction: 32*y = ±0.5.  */
+V_POWF_INTERVAL2 (2.0, 2.0, 0x1p-6, 0x1p-6, 1)
 /* x is 0, inf or nan. |y| is finite.  */
 V_POWF_SPECIALX (0.0, inf, 1000)
 /* x is 0, inf or nan. |y| is special.  */
