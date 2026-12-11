@@ -139,7 +139,7 @@ v_exp_inline (float64x2_t x, float64x2_t neg_xtail, const struct data *d)
   /* z - kd is in [-1, 1] in non-nearest rounding modes.  */
   float64x2_t exp_consts = vld1q_f64 (&d->inv_ln2_n);
   float64x2_t z = vmulq_laneq_f64 (x, exp_consts, 0);
-  float64x2_t kd = vrndnq_f64 (z);
+  float64x2_t kd = vrndaq_f64 (z);
   uint64x2_t ki = vreinterpretq_u64_s64 (vcvtaq_s64_f64 (z));
   float64x2_t ln2_n = vld1q_f64 (&d->ln2_lo_n);
   float64x2_t r = vfmsq_laneq_f64 (x, kd, ln2_n, 1);

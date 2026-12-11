@@ -206,6 +206,14 @@ V_POW_SPECIALY (0xffff000000000000, 0xffff000000000000, 1)
 /* x is negative.  */
 TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), -0.0, -inf, 0,
 		0xffff000000000000, 1000)
+/* Tie case of v_exp_inline's reduction: x=2, y = +/- 1/512 which yields
+   z = +/- 1/2.
+   A control value of 2 keeps the first call on the vector path and verifies
+   the vector and scalar paths return the same result.  */
+TEST_CONTROL_VALUE (MATH_NAME (advsimd, la, f64, pow), 2.0)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 2.0, 2.0, 0x1p-9, 0x1p-9, 1)
+TEST_INTERVAL2 (MATH_NAME (advsimd, la, f64, pow), 2.0, 2.0, -0x1p-9, -0x1p-9,
+		1)
 
 /* pow-specific cases, not shared with powr.  */
 
