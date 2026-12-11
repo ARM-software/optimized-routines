@@ -27,6 +27,7 @@ static const struct fun
   F(__memcmp_aarch64, 1)
 # if __ARM_FEATURE_SVE
   F(__memcmp_aarch64_sve, 1)
+  F(__memcmp_aarch64_sve2, 1)
 # endif
 # if __ARM_FEATURE_SVE2
 # endif
