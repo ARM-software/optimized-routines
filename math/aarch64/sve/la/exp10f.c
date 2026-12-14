@@ -9,6 +9,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* For x < -SpecialBound, the result is subnormal and not handled
    correctly by FEXPA.  */
@@ -117,7 +118,7 @@ special_case (svfloat32_t x, const svbool_t pg, const struct data *d)
    _ZGVsMxv_exp10f (-0x1.041162p-4)
     got 0x1.ba5c6cp-1
    want 0x1.ba5c6ap-1.  */
-svfloat32_t SV_NAME_F1 (exp10) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, exp10) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t special = svacgt (pg, x, d->special_bound);
@@ -125,18 +126,19 @@ svfloat32_t SV_NAME_F1 (exp10) (svfloat32_t x, const svbool_t pg)
     return special_case (x, pg, d);
   return sv_exp10f_inline (x, svptrue_b32 (), d);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, exp10), SV_NAME_F1 (exp10))
 
 #if WANT_EXP10_TESTS
 TEST_SIG (SV, F, 1, exp10, -9.9, 9.9)
-TEST_ULP (SV_NAME_F1 (exp10), 0.60)
+TEST_ULP (MATH_NAME (sve, la, f32, exp10), 0.60)
 /* Positive x.  */
-TEST_INTERVAL (SV_NAME_F1 (exp10), 0, SpecialBound, 50000)
-TEST_INTERVAL (SV_NAME_F1 (exp10), SpecialBound, InfBound, 50000)
-TEST_INTERVAL (SV_NAME_F1 (exp10), InfBound, inf, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10), 0, SpecialBound, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10), SpecialBound, InfBound, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10), InfBound, inf, 50000)
 /* Negative x.  */
-TEST_INTERVAL (SV_NAME_F1 (exp10), -0, ZeroBound, 50000)
-TEST_INTERVAL (SV_NAME_F1 (exp10), ZeroBound, -inf, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10), -0, ZeroBound, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10), ZeroBound, -inf, 50000)
 /* Full range including NaNs.  */
-TEST_INTERVAL (SV_NAME_F1 (exp10), 0, 0xffff0000, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10), 0, 0xffff0000, 50000)
 #endif
 CLOSE_SVE_ATTR

@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define SignMask (0x8000000000000000)
 #define One (0x3ff0000000000000)
@@ -126,7 +127,7 @@ special_case (svfloat64_t ax, svfloat64_t y, svuint64_t sign, svbool_t special,
    |x| >= 1:
    _ZGVsMxv_asinh(0x1.170469d024505p+0) got 0x1.e3181c43b0f36p-1
 				       want 0x1.e3181c43b0f39p-1.  */
-svfloat64_t SV_NAME_D1 (asinh) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, asinh) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -199,16 +200,17 @@ svfloat64_t SV_NAME_D1 (asinh) (svfloat64_t x, const svbool_t pg)
 
   return svreinterpret_f64 (sveor_x (pg, svreinterpret_u64 (y), sign));
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, asinh), SV_NAME_D1 (asinh))
 
 TEST_SIG (SV, D, 1, asinh, -10.0, 10.0)
-TEST_ULP (SV_NAME_D1 (asinh), 2.52)
-TEST_SYM_INTERVAL (SV_NAME_D1 (asinh), 0, 0x1p-26, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (asinh), 0x1p-26, 1, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (asinh), 1, 0x1p511, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (asinh), 0x1p511, inf, 40000)
+TEST_ULP (MATH_NAME (sve, la, f64, asinh), 2.52)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, asinh), 0, 0x1p-26, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, asinh), 0x1p-26, 1, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, asinh), 1, 0x1p511, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, asinh), 0x1p511, inf, 40000)
 /* Test vector asinh 3 times, with control lane < 1, > 1 and special.
    Ensures the v_sel is choosing the right option in all cases.  */
-TEST_CONTROL_VALUE (SV_NAME_D1 (asinh), 0.5)
-TEST_CONTROL_VALUE (SV_NAME_D1 (asinh), 2)
-TEST_CONTROL_VALUE (SV_NAME_D1 (asinh), 0x1p600)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, asinh), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, asinh), 2)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, asinh), 0x1p600)
 CLOSE_SVE_ATTR

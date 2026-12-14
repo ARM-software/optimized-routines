@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -48,7 +49,7 @@ static const struct data
    error is 2.80 ulps:
    _ZGVsMxv_atanpi(0x1.f19587d63c76fp-1) got 0x1.f6b1304817d02p-3
 					want 0x1.f6b1304817d05p-3.  */
-svfloat64_t SV_NAME_D1 (atanpi) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, atanpi) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -115,10 +116,11 @@ svfloat64_t SV_NAME_D1 (atanpi) (svfloat64_t x, const svbool_t pg)
   y = svmla_x (pg, sv_f64 (d->c0), z2, y);
   return svmla_x (pg, shift, z, y);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, atanpi), SV_NAME_D1 (atanpi))
 
-TEST_ULP (SV_NAME_D1 (atanpi), 2.30)
-TEST_INTERVAL (SV_NAME_D1 (atanpi), 0.0, 1.0, 40000)
-TEST_INTERVAL (SV_NAME_D1 (atanpi), 1.0, 100.0, 40000)
-TEST_INTERVAL (SV_NAME_D1 (atanpi), 100, inf, 40000)
-TEST_INTERVAL (SV_NAME_D1 (atanpi), -0, -inf, 40000)
+TEST_ULP (MATH_NAME (sve, la, f64, atanpi), 2.30)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atanpi), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atanpi), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atanpi), 100, inf, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atanpi), -0, -inf, 40000)
 CLOSE_SVE_ATTR

@@ -333,6 +333,115 @@ extern "C"
 # endif
 #endif
 
+#if __aarch64__ && __linux__
+  svfloat64x2_t arm_math_sve_la_sincos_stret_f64 (svfloat64_t, svbool_t);
+  svfloat64x2_t arm_math_sve_la_sincospi_stret_f64 (svfloat64_t, svbool_t);
+  svfloat32x2_t arm_math_sve_la_sincospi_stret_f32 (svfloat32_t, svbool_t);
+  svfloat32x2_t arm_math_sve_la_sincos_stret_f32 (svfloat32_t, svbool_t);
+  svfloat16_t arm_math_sve_ha_exp_f16 (svfloat16_t, svbool_t);
+  svfloat64_t arm_math_sve_la_acos_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_acos_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_acosh_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_acosh_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_acospi_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_acospi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_asin_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_asin_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_asinh_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_asinh_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_asinpi_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_asinpi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_atan_f64 (svfloat64_t, svbool_t);
+  svfloat64_t arm_math_sve_la_atan2_f64 (svfloat64_t, svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_atan2_f32 (svfloat32_t, svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_atan2pi_f64 (svfloat64_t, svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_atan2pi_f32 (svfloat32_t, svfloat32_t, svbool_t);
+  svfloat32_t arm_math_sve_la_atan_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_atanh_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_atanh_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_atanpi_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_atanpi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_cbrt_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_cbrt_f32 (svfloat32_t, svbool_t);
+  svfloat64x2_t arm_math_sve_la_cexpi_f64 (svfloat64_t, svbool_t);
+  svfloat32x2_t arm_math_sve_la_cexpi_f32 (svfloat32_t, svbool_t);
+  svfloat64x2_t arm_math_sve_la_cexpipi_f64 (svfloat64_t, svbool_t);
+  svfloat32x2_t arm_math_sve_la_cexpipi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_cos_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_cos_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_cosh_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_cosh_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_cospi_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_cospi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_erf_f64 (svfloat64_t, svbool_t);
+  svfloat64_t arm_math_sve_la_erfc_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_erfc_f32 (svfloat32_t, svbool_t);
+  svfloat32_t arm_math_sve_la_erf_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_exp_f64 (svfloat64_t, svbool_t);
+  svfloat64_t arm_math_sve_la_exp10_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_exp10_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_exp10m1_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_exp10m1_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_exp2_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_exp2_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_exp2m1_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_exp2m1_f32 (svfloat32_t, svbool_t);
+  svfloat32_t arm_math_sve_la_exp_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_expm1_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_expm1_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_hypot_f64 (svfloat64_t, svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_hypot_f32 (svfloat32_t, svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_log_f64 (svfloat64_t, svbool_t);
+  svfloat64_t arm_math_sve_la_log10_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_log10_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_log10p1_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_log10p1_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_log1p_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_log1p_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_log2_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_log2_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_log2p1_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_log2p1_f32 (svfloat32_t, svbool_t);
+  svfloat32_t arm_math_sve_la_log_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_pow_f64 (svfloat64_t, svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_pow_f32 (svfloat32_t, svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_powr_f64 (svfloat64_t, svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_powr_f32 (svfloat32_t, svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_rsqrt_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_rsqrt_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_sin_f64 (svfloat64_t, svbool_t);
+  void arm_math_sve_la_sincos_f64 (svfloat64_t, double *, double *, svbool_t);
+  void arm_math_sve_la_sincos_f32 (svfloat32_t, float *, float *, svbool_t);
+  void arm_math_sve_la_sincospi_f64 (svfloat64_t, double *, double *,
+				     svbool_t);
+  void arm_math_sve_la_sincospi_f32 (svfloat32_t, float *, float *, svbool_t);
+  svfloat32_t arm_math_sve_la_sin_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_sinh_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_sinh_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_sinpi_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_sinpi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_tan_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_tan_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_tanh_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_tanh_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_la_tanpi_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_la_tanpi_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_modf_f64 (svfloat64_t, double *, svbool_t);
+  svfloat64x2_t arm_math_sve_modf_stret_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_modf_f32 (svfloat32_t, float *, svbool_t);
+  svfloat32x2_t arm_math_sve_modf_stret_f32 (svfloat32_t, svbool_t);
+
+  svfloat32_t arm_math_sve_pa_cos_f32 (svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_pa_erfinv_f64 (svfloat64_t, svbool_t);
+  svfloat32_t arm_math_sve_pa_erfinv_f32 (svfloat32_t, svbool_t);
+  svfloat32_t arm_math_sve_pa_exp_f32 (svfloat32_t, svbool_t);
+  svfloat32_t arm_math_sve_pa_pow_f32 (svfloat32_t, svfloat32_t, svbool_t);
+  svfloat64_t arm_math_sve_pa_powi_f64 (svfloat64_t, svint64_t, svbool_t);
+  svfloat32_t arm_math_sve_pa_powi_f32 (svfloat32_t, svint32_t, svbool_t);
+  svfloat32_t arm_math_sve_pa_sin_f32 (svfloat32_t, svbool_t);
+
+#endif
+
 #ifdef __cplusplus
 }
 #endif

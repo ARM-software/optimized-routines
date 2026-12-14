@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_poly_f64.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -60,7 +61,7 @@ shifted_lookup (const svbool_t pg, const float64_t *table, svint64_t i)
    * 2^e will be observed for any input m * 2^(e + 3*i), where i is an integer.
    _ZGVsMxv_cbrt (0x0.3fffb8d4413f3p-1022) got 0x1.965f53b0e5d97p-342
 					  want 0x1.965f53b0e5d95p-342.  */
-svfloat64_t SV_NAME_D1 (cbrt) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, cbrt) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -122,13 +123,15 @@ svfloat64_t SV_NAME_D1 (cbrt) (svfloat64_t x, const svbool_t pg)
   /* Copy sign.  */
   return svreinterpret_f64 (svorr_x (pg, svreinterpret_u64 (y), sign));
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, cbrt), SV_NAME_D1 (cbrt))
 
 /* Worse-case ULP error assumes that scalar fallback is GLIBC 2.40 cbrt, which
    has ULP error of 3.67 at 0x1.7a337e1ba1ec2p-257 [1]. Largest observed error
    in the vector path is 1.79 ULP.
    [1] Innocente, V., & Zimmermann, P. (2024). Accuracy of Mathematical
    Functions in Single, Double, Double Extended, and Quadruple Precision.  */
+
 TEST_SIG (SV, D, 1, cbrt, -10.0, 10.0)
-TEST_ULP (SV_NAME_D1 (cbrt), 3.17)
-TEST_SYM_INTERVAL (SV_NAME_D1 (cbrt), 0, inf, 1000000)
+TEST_ULP (MATH_NAME (sve, la, f64, cbrt), 3.17)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, cbrt), 0, inf, 1000000)
 CLOSE_SVE_ATTR

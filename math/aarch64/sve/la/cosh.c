@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -98,7 +99,7 @@ special_case (svfloat64_t x, svbool_t pg, svbool_t special, svfloat64_t t,
    The greatest observed error is 2.10 + 0.5 ULP:
    _ZGVsMxv_cosh (-0x1.2acb2978bd15ep+4) got 0x1.ebbd8806ea342p+25
 					want 0x1.ebbd8806ea33fp+25.  */
-svfloat64_t SV_NAME_D1 (cosh) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, cosh) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -115,12 +116,15 @@ svfloat64_t SV_NAME_D1 (cosh) (svfloat64_t x, const svbool_t pg)
   svfloat64_t inv_twoexp = svdivr_x (pg, half_exp, 0.25);
   return svadd_x (pg, half_exp, inv_twoexp);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, cosh), SV_NAME_D1 (cosh))
 
 TEST_SIG (SV, D, 1, cosh, -10.0, 10.0)
-TEST_ULP (SV_NAME_D1 (cosh), 2.11)
-TEST_SYM_INTERVAL (SV_NAME_D1 (cosh), 0, 0x1p-26, 10000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (cosh), 0, 0x1.633c28f5c28f6p+9, 100000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (cosh), 0x1.633c28f5c28f6p+9, inf, 100000)
+TEST_ULP (MATH_NAME (sve, la, f64, cosh), 2.11)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, cosh), 0, 0x1p-26, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, cosh), 0, 0x1.633c28f5c28f6p+9,
+		   100000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, cosh), 0x1.633c28f5c28f6p+9, inf,
+		   100000)
 /* Full range including NaNs.  */
-TEST_SYM_INTERVAL (SV_NAME_D1 (cosh), 0, 0xffff0000, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, cosh), 0, 0xffff0000, 50000)
 CLOSE_SVE_ATTR

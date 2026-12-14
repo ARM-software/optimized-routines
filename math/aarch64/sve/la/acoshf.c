@@ -7,6 +7,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define One (0x3f800000U)
 #define Thres (0x20000000U) /* asuint(0x1p64) - One.  */
@@ -46,7 +47,7 @@ static svfloat32_t inline special_case (svfloat32_t x, svfloat32_t xm1,
    Maximum error is 2.47 ULPs:
    SV_NAME_F1 (acosh) (0x1.01ca76p+0) got 0x1.e435a6p-4
 				     want 0x1.e435a2p-4.  */
-svfloat32_t SV_NAME_F1 (acosh) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, acosh) (svfloat32_t x, const svbool_t pg)
 {
   const struct sv_log1pf_data *d = ptr_barrier (&sv_log1pf_data);
 
@@ -61,11 +62,12 @@ svfloat32_t SV_NAME_F1 (acosh) (svfloat32_t x, const svbool_t pg)
     return special_case (x, xm1, y, pg, special, d);
   return sv_log1pf_inline (y, pg);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, acosh), SV_NAME_F1 (acosh))
 
 TEST_SIG (SV, F, 1, acosh, 1.0, 10.0)
-TEST_ULP (SV_NAME_F1 (acosh), 1.97)
-TEST_INTERVAL (SV_NAME_F1 (acosh), 0, 1, 500)
-TEST_INTERVAL (SV_NAME_F1 (acosh), 1, 0x1p64, 100000)
-TEST_INTERVAL (SV_NAME_F1 (acosh), 0x1p64, inf, 1000)
-TEST_INTERVAL (SV_NAME_F1 (acosh), -0, -inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f32, acosh), 1.97)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acosh), 0, 1, 500)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acosh), 1, 0x1p64, 100000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acosh), 0x1p64, inf, 1000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acosh), -0, -inf, 1000)
 CLOSE_SVE_ATTR

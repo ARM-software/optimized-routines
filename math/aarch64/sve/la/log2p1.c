@@ -7,6 +7,7 @@
 
 #include "test_defs.h"
 #include "sv_math.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -58,7 +59,7 @@ special_case (svfloat64_t x, svfloat64_t y, svbool_t special, svbool_t pg)
    Worst-case error is 3.0 ULP:
    _ZGVsMxv_log2p1(0x1.62e029c6f784fp-18) got 0x1.fff9d9148a06fp-18
 					 want 0x1.fff9d9148a072p-18 .  */
-svfloat64_t SV_NAME_D1 (log2p1) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, log2p1) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -119,10 +120,11 @@ svfloat64_t SV_NAME_D1 (log2p1) (svfloat64_t x, const svbool_t pg)
     return special_case (x, svmla_x (pg, cm_k_ln2, p, f), special_cases, pg);
   return svmla_x (pg, cm_k_ln2, p, f);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, log2p1), SV_NAME_D1 (log2p1))
 
-TEST_ULP (SV_NAME_D1 (log2p1), 2.5)
-TEST_SYM_INTERVAL (SV_NAME_D1 (log2p1), 0.0, 0x1p-23, 30000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (log2p1), 0x1p-23, 1, 50000)
-TEST_INTERVAL (SV_NAME_D1 (log2p1), 1, inf, 50000)
-TEST_INTERVAL (SV_NAME_D1 (log2p1), -1.0, -inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f64, log2p1), 2.5)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, log2p1), 0.0, 0x1p-23, 30000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, log2p1), 0x1p-23, 1, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log2p1), 1, inf, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log2p1), -1.0, -inf, 1000)
 CLOSE_SVE_ATTR

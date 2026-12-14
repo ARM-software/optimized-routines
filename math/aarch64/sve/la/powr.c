@@ -9,6 +9,7 @@
 #include "test_defs.h"
 #include "test_sig.h"
 #include "sv_math.h"
+#include "math_entry.h"
 #define WANT_SV_POW_SIGN_BIAS 0
 #include "sv_pow_inline.h"
 
@@ -69,7 +70,8 @@ sv_powr_specialcase (svfloat64_t x1, svfloat64_t x2, svfloat64_t y,
    SV_NAME_D2 (powr) (0x1.3d2d45bc848acp+63, -0x1.a48a38b40cd43p-12)
      got 0x1.f7116284221fcp-1
     want 0x1.f7116284221fdp-1.  */
-svfloat64_t SV_NAME_D2 (powr) (svfloat64_t x, svfloat64_t y, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, powr) (svfloat64_t x, svfloat64_t y,
+					    const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -109,14 +111,15 @@ svfloat64_t SV_NAME_D2 (powr) (svfloat64_t x, svfloat64_t y, const svbool_t pg)
 
   return vz;
 }
+MATH_GNU_ALIAS (SVD2, MATH_NAME (sve, la, f64, powr), SV_NAME_D2 (powr))
 
-TEST_ULP (SV_NAME_D2 (powr), 0.55)
+TEST_ULP (MATH_NAME (sve, la, f64, powr), 0.55)
 /* Wide intervals spanning the positive domain.  */
 #define SV_POWR_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
-  TEST_INTERVAL2 (SV_NAME_D2 (powr), xlo, xhi, ylo, yhi, n)                   \
-  TEST_INTERVAL2 (SV_NAME_D2 (powr), xlo, xhi, -ylo, -yhi, n)                 \
-  TEST_INTERVAL2 (SV_NAME_D2 (powr), -xlo, -xhi, ylo, yhi, n)                 \
-  TEST_INTERVAL2 (SV_NAME_D2 (powr), -xlo, -xhi, -ylo, -yhi, n)
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f64, powr), xlo, xhi, ylo, yhi, n)      \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f64, powr), xlo, xhi, -ylo, -yhi, n)    \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f64, powr), -xlo, -xhi, ylo, yhi, n)    \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f64, powr), -xlo, -xhi, -ylo, -yhi, n)
 SV_POWR_INTERVAL2 (0, 0x1p-1022, 0, inf, 40000)
 SV_POWR_INTERVAL2 (0x1p-1022, 1, 0, inf, 50000)
 SV_POWR_INTERVAL2 (1, inf, 0, inf, 50000)
@@ -153,5 +156,6 @@ SV_POWR_SPECIALY (1.0, 1.0, 1)
 SV_POWR_SPECIALY (inf, inf, 1)
 SV_POWR_SPECIALY (0xffff000000000000, 0xffff000000000000, 1)
 /* x is negative.  */
-TEST_INTERVAL2 (SV_NAME_D2 (powr), -0.0, -inf, 0, 0xffff000000000000, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f64, powr), -0.0, -inf, 0,
+		0xffff000000000000, 1000)
 CLOSE_SVE_ATTR

@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -39,7 +40,7 @@ static const struct data
      _ZGVsMxv_erff(0x1.c373e6p-9) got 0x1.fd686cp-9 want 0x1.fd6868p-9
    - [0x1.cp-7, 4.0]: 1.26 ULP
      _ZGVsMxv_erff(0x1.1d002ep+0) got 0x1.c4eb9ap-1 want 0x1.c4eb98p-1.  */
-svfloat32_t SV_NAME_F1 (erf) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, erf) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *dat = ptr_barrier (&data);
 
@@ -80,11 +81,12 @@ svfloat32_t SV_NAME_F1 (erf) (svfloat32_t x, const svbool_t pg)
   svuint32_t sign = svand_x (pg, ix, SignMask);
   return svreinterpret_f32 (svorr_x (pg, sign, iy));
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, erf), SV_NAME_F1 (erf))
 
 TEST_SIG (SV, F, 1, erf, -4.0, 4.0)
-TEST_ULP (SV_NAME_F1 (erf), 1.43)
-TEST_SYM_INTERVAL (SV_NAME_F1 (erf), 0, 0x1.cp-7, 40000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (erf), 0x1.cp-7, 3.9375, 40000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (erf), 3.9375, inf, 40000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (erf), 0, inf, 4000)
+TEST_ULP (MATH_NAME (sve, la, f32, erf), 1.43)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, erf), 0, 0x1.cp-7, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, erf), 0x1.cp-7, 3.9375, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, erf), 3.9375, inf, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, erf), 0, inf, 4000)
 CLOSE_SVE_ATTR

@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_expf_inline.h"
+#include "math_entry.h"
 
 /* Roughly 87.3. For x < -Thres, the result is subnormal and not handled
    correctly by FEXPA.  */
@@ -33,8 +34,7 @@ special_case (svfloat32_t x, svbool_t special, const struct sv_expf_data *d)
    Worst-case error is 248.94 +0.5 ULP.
    arm_math_sve_fast_expf(0x1.5d5314p+6) got 0x1.fd3a6p+125
 					want 0x1.fd3c52p+125.  */
-svfloat32_t
-arm_math_sve_fast_expf (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, pa, f32, exp) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t is_special_case = svacgt (pg, x, d->thres);
@@ -42,8 +42,9 @@ arm_math_sve_fast_expf (svfloat32_t x, const svbool_t pg)
     return special_case (x, is_special_case, &d->d);
   return expf_inline (x, pg, &d->d);
 }
+MATH_ALIAS (SVF1, MATH_NAME (sve, pa, f32, exp), arm_math_sve_fast_expf)
 
-TEST_ULP (arm_math_sve_fast_expf, 4096)
-TEST_SYM_INTERVAL (arm_math_sve_fast_expf, 0, Thres, 50000)
-TEST_SYM_INTERVAL (arm_math_sve_fast_expf, Thres, inf, 50000)
+TEST_ULP (MATH_NAME (sve, pa, f32, exp), 4096)
+TEST_SYM_INTERVAL (MATH_NAME (sve, pa, f32, exp), 0, Thres, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, pa, f32, exp), Thres, inf, 50000)
 CLOSE_SVE_ATTR

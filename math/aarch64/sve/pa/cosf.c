@@ -7,6 +7,7 @@
 
 #include "sv_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -38,8 +39,7 @@ special_case (svfloat32_t x, svfloat32_t y, svuint32_t odd, svbool_t pg,
    Maximum error: 2857.36 +0.5 ULP.
    arm_math_sve_fast_cosf(0x1.96586ap+14) got 0x1.000b28p+0
 					 want 0x1.fffffcp-1.  */
-svfloat32_t
-arm_math_sve_fast_cosf (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, pa, f32, cos) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -70,8 +70,9 @@ arm_math_sve_fast_cosf (svfloat32_t x, const svbool_t pg)
     return special_case (x, y, odd, pg, cmp);
   return svreinterpret_f32 (sveor_x (pg, svreinterpret_u32 (y), odd));
 }
+MATH_ALIAS (SVF1, MATH_NAME (sve, pa, f32, cos), arm_math_sve_fast_cosf)
 
-TEST_ULP (arm_math_sve_fast_cosf, 4096)
-TEST_SYM_INTERVAL (arm_math_sve_fast_cosf, 0, 0x1p15f, 500000)
-TEST_SYM_INTERVAL (arm_math_sve_fast_cosf, 0x1p15f, inf, 10000)
+TEST_ULP (MATH_NAME (sve, pa, f32, cos), 4096)
+TEST_SYM_INTERVAL (MATH_NAME (sve, pa, f32, cos), 0, 0x1p15f, 500000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, pa, f32, cos), 0x1p15f, inf, 10000)
 CLOSE_SVE_ATTR

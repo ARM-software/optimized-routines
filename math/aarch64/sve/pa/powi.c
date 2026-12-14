@@ -6,13 +6,14 @@
  */
 
 #include "sv_math.h"
+#include "math_entry.h"
 
 /* Optimized double-precision vector powi (double base, long integer power).
    powi is developed for environments in which accuracy is of much less
    importance than performance, hence we provide no estimate for worst-case
    error.  */
-svfloat64_t
-_ZGVsMxvv_powk (svfloat64_t as, svint64_t ns, svbool_t p)
+svfloat64_t MATH_NAME (sve, pa, f64, powi) (svfloat64_t as, svint64_t ns,
+					    svbool_t p)
 {
   /* Compute powi by successive squaring, right to left.  */
   svfloat64_t acc = sv_f64 (1.0);
@@ -46,4 +47,6 @@ _ZGVsMxvv_powk (svfloat64_t as, svint64_t ns, svbool_t p)
 
   return acc;
 }
+MATH_GNU_ALIAS (SVDI, MATH_NAME (sve, pa, f64, powi), _ZGVsMxvv_powk)
+
 CLOSE_SVE_ATTR

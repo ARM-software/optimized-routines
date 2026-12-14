@@ -8,32 +8,32 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
   float pio2_1, pio2_2, pio2_3, invpio2;
   float c1, c3, c5;
   float c0, c2, c4, range_val, shift;
-} data = {
-  /* Coefficients generated using:
-     poly = fpminimax((tan(sqrt(x))-sqrt(x))/x^(3/2),
-		      deg,
-		      [|single ...|],
-		      [a*a;b*b]);
-     optimize relative error
-     final prec : 23 bits
-     deg : 5
-     a : 0x1p-126 ^ 2
-     b : ((pi) / 0x1p2) ^ 2
-     dirty rel error: 0x1.f7c2e4p-25
-     dirty abs error: 0x1.f7c2ecp-25.  */
-  .c0 = 0x1.55555p-2,	      .c1 = 0x1.11166p-3,
-  .c2 = 0x1.b88a78p-5,	      .c3 = 0x1.7b5756p-6,
-  .c4 = 0x1.4ef4cep-8,	      .c5 = 0x1.0e1e74p-7,
+} data = { /* Coefficients generated using:
+	      poly = fpminimax((tan(sqrt(x))-sqrt(x))/x^(3/2),
+			       deg,
+			       [|single ...|],
+			       [a*a;b*b]);
+	      optimize relative error
+	      final prec : 23 bits
+	      deg : 5
+	      a : 0x1p-126 ^ 2
+	      b : ((pi) / 0x1p2) ^ 2
+	      dirty rel error: 0x1.f7c2e4p-25
+	      dirty abs error: 0x1.f7c2ecp-25.  */
+	   .c0 = 0x1.55555p-2,	       .c1 = 0x1.11166p-3,
+	   .c2 = 0x1.b88a78p-5,	       .c3 = 0x1.7b5756p-6,
+	   .c4 = 0x1.4ef4cep-8,	       .c5 = 0x1.0e1e74p-7,
 
-  .pio2_1 = 0x1.921fb6p+0f,   .pio2_2 = -0x1.777a5cp-25f,
-  .pio2_3 = -0x1.ee59dap-50f, .invpio2 = 0x1.45f306p-1f,
-  .range_val = 0x1p15f,	      .shift = 0x1.8p+23f
+	   .pio2_1 = 0x1.921fb6p+0f,   .pio2_2 = -0x1.777a5cp-25f,
+	   .pio2_3 = -0x1.ee59dap-50f, .invpio2 = 0x1.45f306p-1f,
+	   .range_val = 0x1p15f,       .shift = 0x1.8p+23f
 };
 
 static svfloat32_t NOINLINE
@@ -48,7 +48,7 @@ special_case (svfloat32_t x, svfloat32_t y, svbool_t cmp, svbool_t pred_alt)
    Maximum error is 3.45 ULP:
    SV_NAME_F1 (tan)(-0x1.e5f0cap+13) got 0x1.ff9856p-1
 				    want 0x1.ff9850p-1.  */
-svfloat32_t SV_NAME_F1 (tan) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, tan) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -104,15 +104,16 @@ svfloat32_t SV_NAME_F1 (tan) (svfloat32_t x, const svbool_t pg)
   svfloat32_t inv_y = svdivr_x (pg, y, 1.0f);
   return svsel (pred_alt, inv_y, y);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, tan), SV_NAME_F1 (tan))
 
 TEST_SIG (SV, F, 1, tan, -3.1, 3.1)
-TEST_ULP (SV_NAME_F1 (tan), 2.96)
-TEST_INTERVAL (SV_NAME_F1 (tan), -0.0, -0x1p126, 100)
-TEST_INTERVAL (SV_NAME_F1 (tan), 0x1p-149, 0x1p-126, 4000)
-TEST_INTERVAL (SV_NAME_F1 (tan), 0x1p-126, 0x1p-23, 50000)
-TEST_INTERVAL (SV_NAME_F1 (tan), 0x1p-23, 0.7, 50000)
-TEST_INTERVAL (SV_NAME_F1 (tan), 0.7, 1.5, 50000)
-TEST_INTERVAL (SV_NAME_F1 (tan), 1.5, 100, 50000)
-TEST_INTERVAL (SV_NAME_F1 (tan), 100, 0x1p17, 50000)
-TEST_INTERVAL (SV_NAME_F1 (tan), 0x1p17, inf, 50000)
+TEST_ULP (MATH_NAME (sve, la, f32, tan), 2.96)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), -0.0, -0x1p126, 100)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 0x1p-149, 0x1p-126, 4000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 0x1p-126, 0x1p-23, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 0x1p-23, 0.7, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 0.7, 1.5, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 1.5, 100, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 100, 0x1p17, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, tan), 0x1p17, inf, 50000)
 CLOSE_SVE_ATTR

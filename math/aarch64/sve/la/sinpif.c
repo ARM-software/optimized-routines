@@ -10,6 +10,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_poly_f32.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -25,7 +26,7 @@ static const struct data
    Maximum error 2.48 ULP:
    _ZGVsMxv_sinpif(0x1.d062b6p-2) got 0x1.fa8c06p-1
 				 want 0x1.fa8c02p-1.  */
-svfloat32_t SV_NAME_F1 (sinpi) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, sinpi) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -46,10 +47,11 @@ svfloat32_t SV_NAME_F1 (sinpi) (svfloat32_t x, const svbool_t pg)
 
   return svreinterpret_f32 (sveor_x (pg, svreinterpret_u32 (y), sign));
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, sinpi), SV_NAME_F1 (sinpi))
 
-TEST_ULP (SV_NAME_F1 (sinpi), 1.99)
-TEST_SYM_INTERVAL (SV_NAME_F1 (sinpi), 0, 0x1p-31, 5000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (sinpi), 0x1p-31, 0.5, 10000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (sinpi), 0.5, 0x1p22f, 10000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (sinpi), 0x1p22f, inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f32, sinpi), 1.99)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sinpi), 0, 0x1p-31, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sinpi), 0x1p-31, 0.5, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sinpi), 0.5, 0x1p22f, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sinpi), 0x1p22f, inf, 10000)
 CLOSE_SVE_ATTR

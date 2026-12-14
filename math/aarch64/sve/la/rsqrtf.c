@@ -7,6 +7,7 @@
 
 #include "sv_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -55,7 +56,7 @@ special_case (svfloat32_t x, svbool_t special, const struct data *d)
   Maximum observed error: 1.47 + 0.5
   _ZGVsMxv_rsqrtf (0x1.f610dep+127) got 0x1.02852cp-64
 				   want 0x1.02853p-64.  */
-svfloat32_t SV_NAME_F1 (rsqrt) (svfloat32_t x, svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, rsqrt) (svfloat32_t x, svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -66,11 +67,12 @@ svfloat32_t SV_NAME_F1 (rsqrt) (svfloat32_t x, svbool_t pg)
     }
   return inline_rsqrt (x);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, rsqrt), SV_NAME_F1 (rsqrt))
 
-TEST_ULP (SV_NAME_F1 (rsqrt), 1.97)
-TEST_SYM_INTERVAL (SV_NAME_F1 (rsqrt), 0, 1, 5000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (rsqrt), 1, 100, 5000)
-TEST_INTERVAL (SV_NAME_F1 (rsqrt), 0, 0x1p-128f, 5000)
-TEST_INTERVAL (SV_NAME_F1 (rsqrt), 100, inf, 5000)
-TEST_INTERVAL (SV_NAME_F1 (rsqrt), -100, -inf, 5000)
+TEST_ULP (MATH_NAME (sve, la, f32, rsqrt), 1.97)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, rsqrt), 0, 1, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, rsqrt), 1, 100, 5000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, rsqrt), 0, 0x1p-128f, 5000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, rsqrt), 100, inf, 5000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, rsqrt), -100, -inf, 5000)
 CLOSE_SVE_ATTR

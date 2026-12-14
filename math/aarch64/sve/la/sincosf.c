@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "sv_sincosf_common.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static void NOINLINE
 special_case (svfloat32_t x, float *out_sin, float *out_cos, svbool_t pg,
@@ -38,9 +39,8 @@ special_case (svfloat32_t x, float *out_sin, float *out_cos, svbool_t pg,
    _ZGVsMxvl4l4_sincosf_cos (0x1.ff3afcp+53)
     got -0x1.ffe74p-3
    want -0x1.ffe73ap-3.  */
-void
-_ZGVsMxvl4l4_sincosf (svfloat32_t x, float *out_sin, float *out_cos,
-		      svbool_t pg)
+void MATH_NAME (sve, la, f32, sincos) (svfloat32_t x, float *out_sin,
+				       float *out_cos, svbool_t pg)
 {
   const struct trig_data *d = ptr_barrier (&trig_data);
   svbool_t special = svacge (pg, x, d->range_val);
@@ -52,12 +52,14 @@ _ZGVsMxvl4l4_sincosf (svfloat32_t x, float *out_sin, float *out_cos,
   svst1_f32 (pg, out_sin, svget2 (result, 0));
   svst1_f32 (pg, out_cos, svget2 (result, 1));
 }
+MATH_GNU_ALIAS (SVF1_L2, MATH_NAME (sve, la, f32, sincos),
+		_ZGVsMxvl4l4_sincosf)
 
-TEST_ULP (_ZGVsMxvl4l4_sincosf_sin, 2.70)
-TEST_ULP (_ZGVsMxvl4l4_sincosf_cos, 2.65)
+TEST_ULP (MATH_NAME (sve, la, f32, sincos_sin), 2.70)
+TEST_ULP (MATH_NAME (sve, la, f32, sincos_cos), 2.65)
 #define SV_SINCOSF_INTERVAL(lo, hi, n)                                        \
-  TEST_SYM_INTERVAL (_ZGVsMxvl4l4_sincosf_sin, lo, hi, n)                     \
-  TEST_SYM_INTERVAL (_ZGVsMxvl4l4_sincosf_cos, lo, hi, n)
+  TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sincos_sin), lo, hi, n)         \
+  TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sincos_cos), lo, hi, n)
 SV_SINCOSF_INTERVAL (0, 0x1p-31, 50000)
 SV_SINCOSF_INTERVAL (0x1p-31, 0x1p20, 500000)
 SV_SINCOSF_INTERVAL (0x1p20, inf, 10000)

@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define TinyBound 0x0c800000 /* asuint (0x1p-102).  */
 #define Thres 0x73000000     /* 0x70000000 - TinyBound.  */
@@ -94,8 +95,8 @@ special_case (svfloat32_t sqsum, svfloat32_t x, svfloat32_t y, svbool_t pg,
    Maximum error observed is 1.21 ULP:
    _ZGVsMxvv_hypotf (0x1.6a213cp-19, -0x1.32b982p-26) got 0x1.6a2346p-19
 						     want 0x1.6a2344p-19.  */
-svfloat32_t SV_NAME_F2 (hypot) (svfloat32_t x, svfloat32_t y,
-				const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, hypot) (svfloat32_t x, svfloat32_t y,
+					     const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svfloat32_t sqsum = svmla_x (pg, svmul_x (pg, x, x), y, y);
@@ -108,11 +109,12 @@ svfloat32_t SV_NAME_F2 (hypot) (svfloat32_t x, svfloat32_t y,
 
   return svsqrt_x (pg, sqsum);
 }
+MATH_GNU_ALIAS (SVF2, MATH_NAME (sve, la, f32, hypot), SV_NAME_F2 (hypot))
 
 TEST_SIG (SV, F, 2, hypot, -10.0, 10.0)
-TEST_ULP (SV_NAME_F2 (hypot), 0.71)
-TEST_INTERVAL2 (SV_NAME_F2 (hypot), 0, inf, 0, inf, 10000)
-TEST_INTERVAL2 (SV_NAME_F2 (hypot), 0, inf, -0, -inf, 10000)
-TEST_INTERVAL2 (SV_NAME_F2 (hypot), -0, -inf, 0, inf, 10000)
-TEST_INTERVAL2 (SV_NAME_F2 (hypot), -0, -inf, -0, -inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f32, hypot), 0.71)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, hypot), 0, inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, hypot), 0, inf, -0, -inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, hypot), -0, -inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, hypot), -0, -inf, -0, -inf, 10000)
 CLOSE_SVE_ATTR

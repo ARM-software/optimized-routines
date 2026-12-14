@@ -7,6 +7,7 @@
 
 #include "sv_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -38,7 +39,7 @@ static const struct data
    The largest observed error in this region is 2.61 ulps,
    _ZGVsMxv_acospif (0x1.6b232ep-1) got 0x1.fe04bap-3
 				   want 0x1.fe04cp-3.  */
-svfloat32_t SV_NAME_F1 (acospi) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, acospi) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -78,10 +79,11 @@ svfloat32_t SV_NAME_F1 (acospi) (svfloat32_t x, const svbool_t pg)
 
   return svmad_x (pg, y, mul, add);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, acospi), SV_NAME_F1 (acospi))
 
-TEST_ULP (SV_NAME_F1 (acospi), 2.11)
-TEST_INTERVAL (SV_NAME_F1 (acospi), 0, 0x1p-31, 5000)
-TEST_INTERVAL (SV_NAME_F1 (acospi), 0x1p-31, 0.5, 10000)
-TEST_INTERVAL (SV_NAME_F1 (acospi), 0.5, 0x1p32f, 10000)
-TEST_INTERVAL (SV_NAME_F1 (acospi), 0x1p32f, inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f32, acospi), 2.11)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acospi), 0, 0x1p-31, 5000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acospi), 0x1p-31, 0.5, 10000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acospi), 0.5, 0x1p32f, 10000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, acospi), 0x1p32f, inf, 10000)
 CLOSE_SVE_ATTR

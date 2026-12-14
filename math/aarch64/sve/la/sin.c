@@ -9,6 +9,7 @@
 #include "sv_trig_fallback.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -67,7 +68,7 @@ special_case (svfloat64_t x, svfloat64_t y, svbool_t special)
    _ZGVsMxv_sin (0x1.3d4ded894041ep+784)
     got -0x1.fffa6b28930b5p-7
    want -0x1.fffa6b28930b2p-7.  */
-svfloat64_t SV_NAME_D1 (sin) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, sin) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svfloat64_t inv_pio2 = svld1rq (svptrue_b64 (), &d->inv_pio2);
@@ -103,9 +104,10 @@ svfloat64_t SV_NAME_D1 (sin) (svfloat64_t x, const svbool_t pg)
     return special_case (x, svmul_x (svptrue_b64 (), f, y), special);
   return svmul_x (svptrue_b64 (), f, y);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, sin), SV_NAME_D1 (sin))
 
 TEST_SIG (SV, D, 1, sin, -3.1, 3.1)
-TEST_ULP (SV_NAME_D1 (sin), 1.55)
-TEST_SYM_INTERVAL (SV_NAME_D1 (sin), 0, 0x1p23, 1000000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (sin), 0x1p23, inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f64, sin), 1.55)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, sin), 0, 0x1p23, 1000000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, sin), 0x1p23, inf, 10000)
 CLOSE_SVE_ATTR

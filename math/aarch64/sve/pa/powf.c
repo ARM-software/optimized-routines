@@ -8,6 +8,7 @@
 #include "mathlib.h"
 #include "sv_math.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Fast inaccurate SVE powf.
    Only tested with make check yet.
@@ -15,19 +16,20 @@
    we currently do not test these cases,
    but ideally they should just be allowed to break.
    Maximum measured error: 215.448 +0.5 ULP. BASIS 2.  */
-svfloat32_t
-arm_math_sve_fast_powf (svfloat32_t x, svfloat32_t y, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, pa, f32, pow) (svfloat32_t x, svfloat32_t y,
+					   const svbool_t pg)
 {
-  svfloat32_t logx = _ZGVsMxv_log2f (x, pg);
+  svfloat32_t logx = MATH_NAME (sve, la, f32, log2) (x, pg);
   svfloat32_t ylogx = svmul_x (svptrue_b32 (), y, logx);
-  return _ZGVsMxv_exp2f (ylogx, pg);
+  return MATH_NAME (sve, la, f32, exp2) (ylogx, pg);
 }
+MATH_ALIAS (SVF2, MATH_NAME (sve, pa, f32, pow), arm_math_sve_fast_powf)
 
-TEST_ULP (arm_math_sve_fast_powf, 4096)
+TEST_ULP (MATH_NAME (sve, pa, f32, pow), 4096)
 /* Wide intervals spanning the whole domain but shared between x and y.  */
 #define SV_POWF_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
-  TEST_INTERVAL2 (arm_math_sve_fast_powf, xlo, xhi, ylo, yhi, n)              \
-  TEST_INTERVAL2 (arm_math_sve_fast_powf, xlo, xhi, -ylo, -yhi, n)
+  TEST_INTERVAL2 (MATH_NAME (sve, pa, f32, pow), xlo, xhi, ylo, yhi, n)       \
+  TEST_INTERVAL2 (MATH_NAME (sve, pa, f32, pow), xlo, xhi, -ylo, -yhi, n)
 SV_POWF_INTERVAL2 (0, 0x1p-126, 0, inf, 40000)
 SV_POWF_INTERVAL2 (0x1p-126, 1, 0, inf, 50000)
 SV_POWF_INTERVAL2 (1, inf, 0, inf, 50000)

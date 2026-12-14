@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -39,7 +40,7 @@ static const struct data
    _ZGVsMxv_atanf (0x1.03d4cep+0)
     got 0x1.95ed3ap-1
    want 0x1.95ed36p-1.  */
-svfloat32_t SV_NAME_F1 (atan) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, atan) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t ptrue = svptrue_b32 ();
@@ -89,13 +90,14 @@ svfloat32_t SV_NAME_F1 (atan) (svfloat32_t x, const svbool_t pg)
   shift = svadd_m (red, z, shift);
   return svmla_x (pg, shift, z3, y);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, atan), SV_NAME_F1 (atan))
 
 TEST_SIG (SV, F, 1, atan, -3.1, 3.1)
-TEST_ULP (SV_NAME_F1 (atan), 1.62)
-TEST_INTERVAL (SV_NAME_F1 (atan), 0.0, 1.0, 40000)
-TEST_INTERVAL (SV_NAME_F1 (atan), 1.0, 100.0, 40000)
-TEST_INTERVAL (SV_NAME_F1 (atan), 100, inf, 40000)
-TEST_INTERVAL (SV_NAME_F1 (atan), -0, -inf, 40000)
-TEST_CONTROL_VALUE (SV_NAME_F1 (atan), 0.5)
-TEST_CONTROL_VALUE (SV_NAME_F1 (atan), 1.5)
+TEST_ULP (MATH_NAME (sve, la, f32, atan), 1.62)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan), 100, inf, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan), -0, -inf, 40000)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, atan), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, atan), 1.5)
 CLOSE_SVE_ATTR

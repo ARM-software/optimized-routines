@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -31,7 +32,7 @@ static const struct data
    Largest observed error is 2.59 ULP, close to +/-1.0:
    _ZGVsMxv_atanpif(0x1.f2a89cp-1) got 0x1.f76524p-3
 				  want 0x1.f7651ep-3.  */
-svfloat32_t SV_NAME_F1 (atanpi) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, atanpi) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t ptrue = svptrue_b32 ();
@@ -77,10 +78,11 @@ svfloat32_t SV_NAME_F1 (atanpi) (svfloat32_t x, const svbool_t pg)
   /* shift + z * P(z^2).  */
   return svmad_x (pg, y, z, shift);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, atanpi), SV_NAME_F1 (atanpi))
 
-TEST_ULP (SV_NAME_F1 (atanpi), 2.09)
-TEST_INTERVAL (SV_NAME_F1 (atanpi), 0.0, 1.0, 40000)
-TEST_INTERVAL (SV_NAME_F1 (atanpi), 1.0, 100.0, 40000)
-TEST_INTERVAL (SV_NAME_F1 (atanpi), 100, inf, 40000)
-TEST_INTERVAL (SV_NAME_F1 (atanpi), -0, -inf, 40000)
+TEST_ULP (MATH_NAME (sve, la, f32, atanpi), 2.09)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atanpi), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atanpi), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atanpi), 100, inf, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atanpi), -0, -inf, 40000)
 CLOSE_SVE_ATTR

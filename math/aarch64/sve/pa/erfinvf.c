@@ -9,6 +9,7 @@
 #include "test_defs.h"
 #include "sv_poly_f32.h"
 #include "sv_logf_inline.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -79,7 +80,7 @@ notails (svbool_t pg, svfloat32_t x, const struct data *d)
    tail region:
    _ZGVsMxv_erfinvf(0x1.f84e9ap-1) got 0x1.b8326ap+0
 				  want 0x1.b83274p+0.  */
-svfloat32_t SV_NAME_F1 (erfinv) (svfloat32_t x, svbool_t pg)
+svfloat32_t MATH_NAME (sve, pa, f32, erfinv) (svfloat32_t x, svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -141,15 +142,16 @@ svfloat32_t SV_NAME_F1 (erfinv) (svfloat32_t x, svbool_t pg)
 		  svdiv_x (pg, y, q));
   return svdiv_x (pg, y, q);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, pa, f32, erfinv), SV_NAME_F1 (erfinv))
 
 #if USE_MPFR
 # warning Not generating tests for _ZGVsMxv_erfinvf, as MPFR has no suitable reference
 #else
 TEST_SIG (SV, F, 1, erfinv, -0.99, 0.99)
-TEST_ULP (SV_NAME_F1 (erfinv), 4.09)
-TEST_SYM_INTERVAL (SV_NAME_F1 (erfinv), 0, 1, 40000)
-TEST_CONTROL_VALUE (SV_NAME_F1 (erfinv), 0.5)
-TEST_CONTROL_VALUE (SV_NAME_F1 (erfinv), 0.8)
-TEST_CONTROL_VALUE (SV_NAME_F1 (erfinv), 0.95)
+TEST_ULP (MATH_NAME (sve, pa, f32, erfinv), 4.09)
+TEST_SYM_INTERVAL (MATH_NAME (sve, pa, f32, erfinv), 0, 1, 40000)
+TEST_CONTROL_VALUE (MATH_NAME (sve, pa, f32, erfinv), 0.5)
+TEST_CONTROL_VALUE (MATH_NAME (sve, pa, f32, erfinv), 0.8)
+TEST_CONTROL_VALUE (MATH_NAME (sve, pa, f32, erfinv), 0.95)
 #endif
 CLOSE_SVE_ATTR

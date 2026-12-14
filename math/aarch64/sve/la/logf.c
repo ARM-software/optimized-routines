@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -105,7 +106,7 @@ special_case (svfloat32_t x, svbool_t pg, svbool_t special,
    polynomial as the AdvSIMD routine. Maximum error is 3.34 ULPs:
    SV_NAME_F1 (log)(0x1.557298p+0) got 0x1.26edecp-2
 				  want 0x1.26ede6p-2.  */
-svfloat32_t SV_NAME_F1 (log) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, log) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -119,13 +120,14 @@ svfloat32_t SV_NAME_F1 (log) (svfloat32_t x, const svbool_t pg)
   /* If no special cases just return log_f function call.  */
   return v_logf_inline (u_off, pg, d);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, log), SV_NAME_F1 (log))
 
 TEST_SIG (SV, F, 1, log, 0.01, 11.1)
-TEST_ULP (SV_NAME_F1 (log), 2.85)
-TEST_INTERVAL (SV_NAME_F1 (log), -0.0, -inf, 100)
-TEST_INTERVAL (SV_NAME_F1 (log), 0, 0x1p-126, 100)
-TEST_INTERVAL (SV_NAME_F1 (log), 0x1p-126, 0x1p-23, 50000)
-TEST_INTERVAL (SV_NAME_F1 (log), 0x1p-23, 1.0, 50000)
-TEST_INTERVAL (SV_NAME_F1 (log), 1.0, 100, 50000)
-TEST_INTERVAL (SV_NAME_F1 (log), 100, inf, 50000)
+TEST_ULP (MATH_NAME (sve, la, f32, log), 2.85)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log), -0.0, -inf, 100)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log), 0, 0x1p-126, 100)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log), 0x1p-126, 0x1p-23, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log), 0x1p-23, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log), 1.0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log), 100, inf, 50000)
 CLOSE_SVE_ATTR

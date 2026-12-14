@@ -8,6 +8,7 @@
 #include "mathlib.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -98,7 +99,7 @@ e2xm1_inline (const svbool_t pg, svfloat64_t x, const struct data *d)
    The greatest observed error is 2.79 + 0.5 ULP:
    _ZGVsMxv_tanh (0x1.fff868eb3c223p-9) got 0x1.fff7be486cae6p-9
 				       want 0x1.fff7be486cae9p-9.  */
-svfloat64_t SV_NAME_D1 (tanh) (svfloat64_t x, svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, tanh) (svfloat64_t x, svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -122,10 +123,13 @@ svfloat64_t SV_NAME_D1 (tanh) (svfloat64_t x, svbool_t pg)
 
   return svreinterpret_f64 (svorr_x (pg, sign_bit, svreinterpret_u64 (y)));
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, tanh), SV_NAME_D1 (tanh))
 
 TEST_SIG (SV, D, 1, tanh, -10.0, 10.0)
-TEST_ULP (SV_NAME_D1 (tanh), 2.79)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanh), 0, 0x1p-27, 5000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanh), 0x1p-27, 0x1.241bf835f9d5fp+4, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanh), 0x1.241bf835f9d5fp+4, inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f64, tanh), 2.79)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanh), 0, 0x1p-27, 5000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanh), 0x1p-27,
+		   0x1.241bf835f9d5fp+4, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanh), 0x1.241bf835f9d5fp+4, inf,
+		   1000)
 CLOSE_SVE_ATTR

@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -48,8 +49,8 @@ zeroinfnan (svuint64_t i, const svbool_t pg)
    x are reasonably close together. The greatest observed error is 1.94 ULP:
    _ZGVsMxvv_atan2 (0x1.8a4bf7167228ap+5, 0x1.84971226bb57bp+5)
    got 0x1.95db19dfef9ccp-1 want 0x1.95db19dfef9cep-1.  */
-svfloat64_t SV_NAME_D2 (atan2) (svfloat64_t y, svfloat64_t x,
-				const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, atan2) (svfloat64_t y, svfloat64_t x,
+					     const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -142,12 +143,12 @@ svfloat64_t SV_NAME_D2 (atan2) (svfloat64_t y, svfloat64_t x,
 	cmp_xy);
   return svreinterpret_f64 (sveor_x (pg, svreinterpret_u64 (ret), sign_xy));
 }
+MATH_GNU_ALIAS (SVD2, MATH_NAME (sve, la, f64, atan2), SV_NAME_D2 (atan2))
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
 TEST_SIG (SV, D, 2, atan2)
-TEST_ULP (SV_NAME_D2 (atan2), 1.44)
-TEST_INTERVAL (SV_NAME_D2 (atan2), 0.0, 1.0, 40000)
-TEST_INTERVAL (SV_NAME_D2 (atan2), 1.0, 100.0, 40000)
-TEST_INTERVAL (SV_NAME_D2 (atan2), 100, inf, 40000)
-TEST_INTERVAL (SV_NAME_D2 (atan2), -0, -inf, 40000)
+TEST_ULP (MATH_NAME (sve, la, f64, atan2), 1.44)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atan2), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atan2), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atan2), 100, inf, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, atan2), -0, -inf, 40000)
 CLOSE_SVE_ATTR

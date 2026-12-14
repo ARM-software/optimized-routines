@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 const static struct v_tanpi_data
 {
@@ -32,7 +33,7 @@ const static struct v_tanpi_data
    The maximum error is 3.06 ULP:
    _ZGVsMxv_tanpi(0x1.0a4a07dfcca3ep-1) got -0x1.fa30112702c98p+3
 				       want -0x1.fa30112702c95p+3.  */
-svfloat64_t SV_NAME_D1 (tanpi) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, tanpi) (svfloat64_t x, const svbool_t pg)
 {
   const struct v_tanpi_data *d = ptr_barrier (&tanpi_data);
 
@@ -76,11 +77,12 @@ svfloat64_t SV_NAME_D1 (tanpi) (svfloat64_t x, const svbool_t pg)
       = sveor_x (pg, svreinterpret_u64 (xr), svreinterpret_u64 (ar));
   return svreinterpret_f64 (svorr_x (pg, svreinterpret_u64 (y), sign));
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, tanpi), SV_NAME_D1 (tanpi))
 
-TEST_ULP (SV_NAME_D1 (tanpi), 2.57)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanpi), 0, 0x1p-31, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanpi), 0x1p-31, 0.5, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanpi), 0.5, 1.0, 200000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanpi), 1.0, 0x1p23, 50000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tanpi), 0x1p23, inf, 50000)
+TEST_ULP (MATH_NAME (sve, la, f64, tanpi), 2.57)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanpi), 0, 0x1p-31, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanpi), 0x1p-31, 0.5, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanpi), 0.5, 1.0, 200000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanpi), 1.0, 0x1p23, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanpi), 0x1p23, inf, 50000)
 CLOSE_SVE_ATTR

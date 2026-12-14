@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Largest value of x for which tanhf(x) rounds to 1 (or -1 for negative).  */
 #define SpecialBound 0x1.205966p+3f /* ~9.01.  */
@@ -98,7 +99,7 @@ special_case (svfloat32_t x, svbool_t pg, svbool_t special, svfloat32_t q)
    Maximum error is 2.06 +0.5 ULP:
    _ZGVsMxv_tanhf (0x1.fc1832p-5) got 0x1.fb71a4p-5
 				 want 0x1.fb71aap-5.  */
-svfloat32_t SV_NAME_F1 (tanh) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, tanh) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -111,12 +112,14 @@ svfloat32_t SV_NAME_F1 (tanh) (svfloat32_t x, const svbool_t pg)
 
   return svdiv_x (pg, q, svadd_x (pg, q, 2.0));
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, tanh), SV_NAME_F1 (tanh))
 
 TEST_SIG (SV, F, 1, tanh, -10.0, 10.0)
-TEST_ULP (SV_NAME_F1 (tanh), 2.07)
-TEST_SYM_INTERVAL (SV_NAME_F1 (tanh), 0, 0x1p-23, 1000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (tanh), 0x1p-23, SpecialBound, 100000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (tanh), SpecialBound, inf, 100)
+TEST_ULP (MATH_NAME (sve, la, f32, tanh), 2.07)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, tanh), 0, 0x1p-23, 1000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, tanh), 0x1p-23, SpecialBound,
+		   100000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, tanh), SpecialBound, inf, 100)
 /* Full range including NaNs.  */
-TEST_SYM_INTERVAL (SV_NAME_F1 (tanh), 0, 0xffff0000, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, tanh), 0, 0xffff0000, 50000)
 CLOSE_SVE_ATTR

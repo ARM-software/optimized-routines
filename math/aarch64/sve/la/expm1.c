@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_exp_special_inline.h"
+#include "math_entry.h"
 
 /* Value of |x| above which scale overflows without special treatment.
    ln(2^(1023 + 1/128)) ~ 709.10.  */
@@ -78,7 +79,7 @@ special_m1 (svbool_t special, svfloat64_t y, svfloat64_t z, svfloat64_t scale,
    Maximum measured error is 2.81 + 0.5 ULP:
    _ZGVsMxv_expm1 (0x1.974060e619bfp-3) got 0x1.c290e5858bb53p-3
 				       want 0x1.c290e5858bb5p-3.  */
-svfloat64_t SV_NAME_D1 (expm1) (svfloat64_t x, svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, expm1) (svfloat64_t x, svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -151,10 +152,13 @@ svfloat64_t SV_NAME_D1 (expm1) (svfloat64_t x, svbool_t pg)
   /* return expm1 = (scale - 1) + (scale * poly).  */
   return svmla_x (pg, scalem1, scale, poly);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, expm1), SV_NAME_D1 (expm1))
 
 TEST_SIG (SV, D, 1, expm1, -9.9, 9.9)
-TEST_ULP (SV_NAME_D1 (expm1), 2.81)
-TEST_SYM_INTERVAL (SV_NAME_D1 (expm1), 0, 0x1p-23, 1000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (expm1), 0x1p-23, 0x1.628c2855bfaddp+9, 200000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (expm1), 0x1.628c2855bfaddp+9, inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f64, expm1), 2.81)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, expm1), 0, 0x1p-23, 1000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, expm1), 0x1p-23,
+		   0x1.628c2855bfaddp+9, 200000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, expm1), 0x1.628c2855bfaddp+9, inf,
+		   1000)
 CLOSE_SVE_ATTR

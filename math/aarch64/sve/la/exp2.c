@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Value of |x| above which scale overflows without special treatment.
    log2(2^1022) = 1022.00.  */
@@ -101,7 +102,7 @@ special_case (svfloat64_t x, svbool_t pg, const struct data *d)
    _ZGVsMxv_exp2 (0x1.3b72ad5b701bfp-1)
     got 0x1.8861641b49e08p+0
    want 0x1.8861641b49e07p+0.  */
-svfloat64_t SV_NAME_D1 (exp2) (svfloat64_t x, svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, exp2) (svfloat64_t x, svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t special = svacge (svptrue_b64 (), x, d->special_bound);
@@ -109,12 +110,13 @@ svfloat64_t SV_NAME_D1 (exp2) (svfloat64_t x, svbool_t pg)
     return special_case (x, pg, d);
   return exp2_inline (x, pg, d);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, exp2), SV_NAME_D1 (exp2))
 
 TEST_SIG (SV, D, 1, exp2, -9.9, 9.9)
-TEST_ULP (SV_NAME_D1 (exp2), 0.52)
-TEST_SYM_INTERVAL (SV_NAME_D1 (exp2), 0, SpecialBound, 100000)
-TEST_INTERVAL (SV_NAME_D1 (exp2), SpecialBound, InfBound, 10000)
-TEST_INTERVAL (SV_NAME_D1 (exp2), -SpecialBound, ZeroBound, 10000)
-TEST_INTERVAL (SV_NAME_D1 (exp2), InfBound, inf, 1000)
-TEST_INTERVAL (SV_NAME_D1 (exp2), ZeroBound, -inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f64, exp2), 0.52)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, exp2), 0, SpecialBound, 100000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, exp2), SpecialBound, InfBound, 10000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, exp2), -SpecialBound, ZeroBound, 10000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, exp2), InfBound, inf, 1000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, exp2), ZeroBound, -inf, 1000)
 CLOSE_SVE_ATTR

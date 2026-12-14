@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #include "sv_log1pf_inline.h"
 
@@ -46,7 +47,7 @@ special_case (svfloat32_t ax, svfloat32_t y, svuint32_t sign, svbool_t pg,
    Maximum error is 1.92 ULPs:
    SV_NAME_F1 (asinh) (-0x1.0922ecp-1) got -0x1.fd0bccp-2
 				      want -0x1.fd0bc8p-2.  */
-svfloat32_t SV_NAME_F1 (asinh) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, asinh) (svfloat32_t x, const svbool_t pg)
 {
   const struct sv_log1pf_data *d = ptr_barrier (&sv_log1pf_data);
 
@@ -66,11 +67,12 @@ svfloat32_t SV_NAME_F1 (asinh) (svfloat32_t x, const svbool_t pg)
     return special_case (ax, y, sign, pg, special, d);
   return svreinterpret_f32 (svorr_x (pg, sign, svreinterpret_u32 (y)));
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, asinh), SV_NAME_F1 (asinh))
 
 TEST_SIG (SV, F, 1, asinh, -10.0, 10.0)
-TEST_ULP (SV_NAME_F1 (asinh), 1.43)
-TEST_SYM_INTERVAL (SV_NAME_F1 (asinh), 0, 0x1p-12, 4000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (asinh), 0x1p-12, 1.0, 20000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (asinh), 1.0, 0x1p64, 20000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (asinh), 0x1p64, inf, 4000)
+TEST_ULP (MATH_NAME (sve, la, f32, asinh), 1.43)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, asinh), 0, 0x1p-12, 4000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, asinh), 0x1p-12, 1.0, 20000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, asinh), 1.0, 0x1p64, 20000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, asinh), 0x1p64, inf, 4000)
 CLOSE_SVE_ATTR

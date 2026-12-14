@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "sv_sincosf_common.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 /* Wrapper to prevent inlining.  */
 static svfloat32x2_t NOINLINE
@@ -36,8 +37,7 @@ special_case (svfloat32_t x, svbool_t special, const struct trig_data *d)
    _ZGVsMxv_cexpif_cos (0x1.ff3afcp+53)
     got -0x1.ffe74p-3
    want -0x1.ffe73ap-3.  */
-svfloat32x2_t
-_ZGVsMxv_cexpif (svfloat32_t x, svbool_t pg)
+svfloat32x2_t MATH_NAME (sve, la, f32, cexpi) (svfloat32_t x, svbool_t pg)
 {
   const struct trig_data *d = ptr_barrier (&trig_data);
   svbool_t special = svacge (pg, x, d->range_val);
@@ -46,12 +46,13 @@ _ZGVsMxv_cexpif (svfloat32_t x, svbool_t pg)
     return special_case (x, special, d);
   return sv_sincosf_inline (x, d);
 }
+MATH_GNU_ALIAS (SVF1_STRET, MATH_NAME (sve, la, f32, cexpi), _ZGVsMxv_cexpif)
 
-TEST_ULP (_ZGVsMxv_cexpif_sin, 2.70)
-TEST_ULP (_ZGVsMxv_cexpif_cos, 2.65)
+TEST_ULP (MATH_NAME (sve, la, f32, cexpi_sin), 2.70)
+TEST_ULP (MATH_NAME (sve, la, f32, cexpi_cos), 2.65)
 #define SV_CEXPIF_INTERVAL(lo, hi, n)                                         \
-  TEST_INTERVAL (_ZGVsMxv_cexpif_sin, lo, hi, n)                              \
-  TEST_INTERVAL (_ZGVsMxv_cexpif_cos, lo, hi, n)
+  TEST_INTERVAL (MATH_NAME (sve, la, f32, cexpi_sin), lo, hi, n)              \
+  TEST_INTERVAL (MATH_NAME (sve, la, f32, cexpi_cos), lo, hi, n)
 SV_CEXPIF_INTERVAL (0, 0x1p20, 500000)
 SV_CEXPIF_INTERVAL (-0, -0x1p20, 500000)
 SV_CEXPIF_INTERVAL (0x1p20, inf, 10000)

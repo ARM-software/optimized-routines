@@ -64,17 +64,17 @@ check() {
 if [[ $WANT_SVE_TESTS -eq 1 ]] && [[ $USE_MPFR -eq 0 ]]; then
     # No guarantees about powi accuracy, so regression-test for exactness
     # w.r.t. the custom reference impl in ulp_wrappers.h
-    if [ -z "$FUNC" ] || [ "$FUNC" == "_ZGVsMxvv_powi" ]; then
-	check -q -f -e 0 _ZGVsMxvv_powi  0  inf x  0  1000 100000
-	check -q -f -e 0 _ZGVsMxvv_powi -0 -inf x  0  1000 100000
-	check -q -f -e 0 _ZGVsMxvv_powi  0  inf x -0 -1000 100000
-	check -q -f -e 0 _ZGVsMxvv_powi -0 -inf x -0 -1000 100000
+    if [ -z "$FUNC" ] || [ "$FUNC" == "arm_math_sve_pa_powi_f32" ]; then
+	check -q -f -e 0 arm_math_sve_pa_powi_f32  0  inf x  0  1000 100000
+	check -q -f -e 0 arm_math_sve_pa_powi_f32 -0 -inf x  0  1000 100000
+	check -q -f -e 0 arm_math_sve_pa_powi_f32  0  inf x -0 -1000 100000
+	check -q -f -e 0 arm_math_sve_pa_powi_f32 -0 -inf x -0 -1000 100000
     fi
-    if [ -z "$FUNC" ] || [ "$FUNC" == "_ZGVsMxvv_powk" ]; then
-	check -q -f -e 0 _ZGVsMxvv_powk  0  inf x  0  1000 100000
-	check -q -f -e 0 _ZGVsMxvv_powk -0 -inf x  0  1000 100000
-	check -q -f -e 0 _ZGVsMxvv_powk  0  inf x -0 -1000 100000
-	check -q -f -e 0 _ZGVsMxvv_powk -0 -inf x -0 -1000 100000
+    if [ -z "$FUNC" ] || [ "$FUNC" == "arm_math_sve_pa_powi_f64" ]; then
+	check -q -f -e 0 arm_math_sve_pa_powi_f64  0  inf x  0  1000 100000
+	check -q -f -e 0 arm_math_sve_pa_powi_f64 -0 -inf x  0  1000 100000
+	check -q -f -e 0 arm_math_sve_pa_powi_f64  0  inf x -0 -1000 100000
+	check -q -f -e 0 arm_math_sve_pa_powi_f64 -0 -inf x -0 -1000 100000
     fi
 fi
 

@@ -9,6 +9,7 @@
 #include "sv_trigf_fallback.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -63,7 +64,7 @@ special_case (svfloat32_t x, svfloat32_t y, svbool_t special)
    _ZGVsMxv_cosf (0x1.ff3afcp+53)
     got -0x1.ffe74p-3
    want -0x1.ffe73ap-3.  */
-svfloat32_t SV_NAME_F1 (cos) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, cos) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t ptrue = svptrue_b32 ();
@@ -100,10 +101,11 @@ svfloat32_t SV_NAME_F1 (cos) (svfloat32_t x, const svbool_t pg)
   /* Apply factor.  */
   return svmul_x (ptrue, f, y);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, cos), SV_NAME_F1 (cos))
 
 TEST_SIG (SV, F, 1, cos, -3.1, 3.1)
-TEST_ULP (SV_NAME_F1 (cos), 2.65)
-TEST_INTERVAL (SV_NAME_F1 (cos), 0, 0xffff0000, 10000)
-TEST_INTERVAL (SV_NAME_F1 (cos), 0x1p-4, 0x1p4, 500000)
-TEST_INTERVAL (SV_NAME_F1 (cos), 0x1p20, inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f32, cos), 2.65)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, cos), 0, 0xffff0000, 10000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, cos), 0x1p-4, 0x1p4, 500000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, cos), 0x1p20, inf, 10000)
 CLOSE_SVE_ATTR

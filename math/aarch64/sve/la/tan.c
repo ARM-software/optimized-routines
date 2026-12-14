@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -50,7 +51,7 @@ special_case (svfloat64_t x, svfloat64_t p, svfloat64_t q, svbool_t pg,
    Maximum measured error is 3.48 ULP:
    _ZGVsMxv_tan(0x1.4457047ef78d8p+20) got -0x1.f6ccd8ecf7dedp+37
 				      want -0x1.f6ccd8ecf7deap+37.  */
-svfloat64_t SV_NAME_D1 (tan) (svfloat64_t x, svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, tan) (svfloat64_t x, svbool_t pg)
 {
   const struct data *dat = ptr_barrier (&data);
   svfloat64_t half_pi_c0 = svld1rq (svptrue_b64 (), &dat->c0);
@@ -122,9 +123,10 @@ svfloat64_t SV_NAME_D1 (tan) (svfloat64_t x, svbool_t pg)
   d = svsel (use_recip, swap, d);
   return svdiv_x (pg, n, d);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, tan), SV_NAME_D1 (tan))
 
 TEST_SIG (SV, D, 1, tan, -3.1, 3.1)
-TEST_ULP (SV_NAME_D1 (tan), 2.99)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tan), 0, 0x1p23, 500000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (tan), 0x1p23, inf, 5000)
+TEST_ULP (MATH_NAME (sve, la, f64, tan), 2.99)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tan), 0, 0x1p23, 500000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tan), 0x1p23, inf, 5000)
 CLOSE_SVE_ATTR

@@ -6,6 +6,7 @@
  */
 
 #include "sv_math.h"
+#include "math_entry.h"
 #include "sv_sincospi_common.h"
 #include "test_defs.h"
 
@@ -20,17 +21,20 @@
    _ZGVsMxv_sincospi_stret_cos (-0x1.11e3c7e284adep-5)
     got 0x1.fd2da484ff3ffp-1
    want 0x1.fd2da484ff402p-1.  */
-svfloat64x2_t
-_ZGVsMxv_sincospi_stret (svfloat64_t x, svbool_t pg)
+svfloat64x2_t MATH_NAME (sve, la, f64, sincospi_stret) (svfloat64_t x,
+							svbool_t pg)
 {
   return sv_sincospi_inline (pg, x);
 }
 
-TEST_ULP (_ZGVsMxv_sincospi_stret_sin, 2.59)
-TEST_ULP (_ZGVsMxv_sincospi_stret_cos, 2.66)
+MATH_GNU_ALIAS (SVD1_STRET, MATH_NAME (sve, la, f64, sincospi_stret),
+		_ZGVsMxv_sincospi_stret)
+
+TEST_ULP (MATH_NAME (sve, la, f64, sincospi_stret_sin), 2.59)
+TEST_ULP (MATH_NAME (sve, la, f64, sincospi_stret_cos), 2.66)
 #define SV_SINCOSPI_STRET_INTERVAL(lo, hi, n)                                 \
-  TEST_INTERVAL (_ZGVsMxv_sincospi_stret_sin, lo, hi, n)                      \
-  TEST_INTERVAL (_ZGVsMxv_sincospi_stret_cos, lo, hi, n)
+  TEST_INTERVAL (MATH_NAME (sve, la, f64, sincospi_stret_sin), lo, hi, n)     \
+  TEST_INTERVAL (MATH_NAME (sve, la, f64, sincospi_stret_cos), lo, hi, n)
 SV_SINCOSPI_STRET_INTERVAL (0, 0, 1)
 SV_SINCOSPI_STRET_INTERVAL (-0, -0, 1)
 SV_SINCOSPI_STRET_INTERVAL (0.25, 0.25, 1)

@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #include "sv_log1pf_inline.h"
 
@@ -25,7 +26,7 @@ static svfloat32_t inline special_case (svfloat32_t ax, svfloat32_t y,
    The maximum error is 1.99 ULP:
    _ZGVsMxv_atanhf(0x1.f1583p-5) got 0x1.f1f4fap-5
 				want 0x1.f1f4f6p-5.  */
-svfloat32_t SV_NAME_F1 (atanh) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, atanh) (svfloat32_t x, const svbool_t pg)
 {
   const struct sv_log1pf_data *d = ptr_barrier (&sv_log1pf_data);
 
@@ -48,14 +49,15 @@ svfloat32_t SV_NAME_F1 (atanh) (svfloat32_t x, const svbool_t pg)
 
   return svmul_x (svptrue_b32 (), halfsign, y);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, atanh), SV_NAME_F1 (atanh))
 
 TEST_SIG (SV, F, 1, atanh, -1.0, 1.0)
-TEST_ULP (SV_NAME_F1 (atanh), 1.50)
-TEST_SYM_INTERVAL (SV_NAME_F1 (atanh), 0, 0x1p-12, 1000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (atanh), 0x1p-12, 1, 20000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (atanh), 1, inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f32, atanh), 1.50)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, atanh), 0, 0x1p-12, 1000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, atanh), 0x1p-12, 1, 20000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, atanh), 1, inf, 1000)
 /* atanh is asymptotic at 1, which is the default control value - have to set
  -c 0 specially to ensure fp exceptions are triggered correctly (choice of
  control lane is irrelevant if fp exceptions are disabled).  */
-TEST_CONTROL_VALUE (SV_NAME_F1 (atanh), 0)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, atanh), 0)
 CLOSE_SVE_ATTR

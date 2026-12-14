@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -88,7 +89,8 @@ special_case (svfloat64_t sqsum, svfloat64_t x, svfloat64_t y, svbool_t pg,
    _ZGVsMxvv_hypot (-0x1.6a22d0412cdd3p+352, 0x1.d3d89bd66fb1ap+330)
     got 0x1.6a22d0412cfp+352
    want 0x1.6a22d0412cf01p+352.  */
-svfloat64_t SV_NAME_D2 (hypot) (svfloat64_t x, svfloat64_t y, svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, hypot) (svfloat64_t x, svfloat64_t y,
+					     svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -101,11 +103,12 @@ svfloat64_t SV_NAME_D2 (hypot) (svfloat64_t x, svfloat64_t y, svbool_t pg)
     return special_case (sqsum, x, y, pg, special, d);
   return svsqrt_x (pg, sqsum);
 }
+MATH_GNU_ALIAS (SVD2, MATH_NAME (sve, la, f64, hypot), SV_NAME_D2 (hypot))
 
 TEST_SIG (SV, D, 2, hypot, -10.0, 10.0)
-TEST_ULP (SV_NAME_D2 (hypot), 0.71)
-TEST_INTERVAL2 (SV_NAME_D2 (hypot), 0, inf, 0, inf, 10000)
-TEST_INTERVAL2 (SV_NAME_D2 (hypot), 0, inf, -0, -inf, 10000)
-TEST_INTERVAL2 (SV_NAME_D2 (hypot), -0, -inf, 0, inf, 10000)
-TEST_INTERVAL2 (SV_NAME_D2 (hypot), -0, -inf, -0, -inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f64, hypot), 0.71)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f64, hypot), 0, inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f64, hypot), 0, inf, -0, -inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f64, hypot), -0, -inf, 0, inf, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f64, hypot), -0, -inf, -0, -inf, 10000)
 CLOSE_SVE_ATTR

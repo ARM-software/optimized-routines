@@ -1213,8 +1213,7 @@ main (int argc, char *argv[])
 	exit (0);
 #endif
 #if !WANT_SVE_TESTS
-      if (strncmp (argv[0], "_ZGVsMxv", 8) == 0
-	  || strncmp (argv[0], "arm_math_sve", 12) == 0)
+      if (strstr (argv[0], "_sve_") != NULL)
 	exit (0);
 #endif
       printf ("math function %s not supported\n", argv[0]);

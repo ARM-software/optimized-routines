@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 #include "sv_powf_inline.h"
 
 /* A scalar subroutine used to fix main powrf special cases.  */
@@ -65,7 +66,8 @@ sv_call_powrf_sc (svfloat32_t x1, svfloat32_t x2, svfloat32_t y, svbool_t cmp)
    SV_NAME_F2 (powr) (0x1.0314fap+0, 0x1.cbc136p+12)
      got 0x1.000002p+127
     want 0x1.fffffep+126.  */
-svfloat32_t SV_NAME_F2 (powr) (svfloat32_t x, svfloat32_t y, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, powr) (svfloat32_t x, svfloat32_t y,
+					    const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -116,18 +118,19 @@ svfloat32_t SV_NAME_F2 (powr) (svfloat32_t x, svfloat32_t y, const svbool_t pg)
 
   return ret;
 }
+MATH_GNU_ALIAS (SVF2, MATH_NAME (sve, la, f32, powr), SV_NAME_F2 (powr))
 
-TEST_ULP (SV_NAME_F2 (powr), 2.55)
+TEST_ULP (MATH_NAME (sve, la, f32, powr), 2.55)
 /* Add control lanes for normal, special and subnormal bases.  */
-TEST_CONTROL_VALUE (SV_NAME_F2 (powr), 1)
-TEST_CONTROL_VALUE (SV_NAME_F2 (powr), 0)
-TEST_CONTROL_VALUE (SV_NAME_F2 (powr), 0x1p-127)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, powr), 1)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, powr), 0)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, powr), 0x1p-127)
 /* Wide intervals spanning the whole domain but shared between x and y.  */
 #define SV_POWR_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
-  TEST_INTERVAL2 (SV_NAME_F2 (powr), xlo, xhi, ylo, yhi, n)                   \
-  TEST_INTERVAL2 (SV_NAME_F2 (powr), xlo, xhi, -ylo, -yhi, n)                 \
-  TEST_INTERVAL2 (SV_NAME_F2 (powr), -xlo, -xhi, ylo, yhi, n)                 \
-  TEST_INTERVAL2 (SV_NAME_F2 (powr), -xlo, -xhi, -ylo, -yhi, n)
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, powr), xlo, xhi, ylo, yhi, n)      \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, powr), xlo, xhi, -ylo, -yhi, n)    \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, powr), -xlo, -xhi, ylo, yhi, n)    \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, powr), -xlo, -xhi, -ylo, -yhi, n)
 SV_POWR_INTERVAL2 (0, 0x1p-126, 0, inf, 40000)
 SV_POWR_INTERVAL2 (0x1p-126, 1, 0, inf, 50000)
 SV_POWR_INTERVAL2 (1, inf, 0, inf, 50000)
@@ -164,5 +167,6 @@ SV_POWR_SPECIALY (1.0, 1.0, 1)
 SV_POWR_SPECIALY (inf, inf, 1)
 SV_POWR_SPECIALY (0xffff0000, 0xffff0000, 1)
 /* x is negative.  */
-TEST_INTERVAL2 (SV_NAME_F2 (powr), -0.0, -inf, 0, 0xffff0000, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, powr), -0.0, -inf, 0, 0xffff0000,
+		1000)
 CLOSE_SVE_ATTR

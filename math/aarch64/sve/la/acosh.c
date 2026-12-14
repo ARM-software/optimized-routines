@@ -7,6 +7,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define WANT_SV_LOG1P_K0_SHORTCUT 1
 #include "sv_log1p_inline.h"
@@ -45,7 +46,7 @@ special_case (svfloat64_t x, svfloat64_t xm1, svfloat64_t y, svbool_t special,
    argument to log1p falls in the k=0 interval, i.e. x close to 1:
    SV_NAME_D1 (acosh)(0x1.1e80ed12f0ad1p+0) got 0x1.ef0cee7c33ce1p-2
 					   want 0x1.ef0cee7c33ce4p-2.  */
-svfloat64_t SV_NAME_D1 (acosh) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, acosh) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -62,14 +63,15 @@ svfloat64_t SV_NAME_D1 (acosh) (svfloat64_t x, const svbool_t pg)
     return special_case (x, xm1, y, special, pg, d);
   return sv_log1p_inline (y, pg);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, acosh), SV_NAME_D1 (acosh))
 
 TEST_SIG (SV, D, 1, acosh, 1.0, 10.0)
-TEST_ULP (SV_NAME_D1 (acosh), 2.65)
-TEST_INTERVAL (SV_NAME_D1 (acosh), 1, 0x1.00001p0, 1000)
-TEST_INTERVAL (SV_NAME_D1 (acosh), 1, 0x1p511, 90000)
-TEST_INTERVAL (SV_NAME_D1 (acosh), 0x1p511, inf, 10000)
-TEST_INTERVAL (SV_NAME_D1 (acosh), 0, 1, 1000)
-TEST_INTERVAL (SV_NAME_D1 (acosh), -0, -inf, 10000)
-TEST_CONTROL_VALUE (SV_NAME_D1 (acosh), 2)
-TEST_CONTROL_VALUE (SV_NAME_D1 (acosh), 0)
+TEST_ULP (MATH_NAME (sve, la, f64, acosh), 2.65)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, acosh), 1, 0x1.00001p0, 1000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, acosh), 1, 0x1p511, 90000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, acosh), 0x1p511, inf, 10000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, acosh), 0, 1, 1000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, acosh), -0, -inf, 10000)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, acosh), 2)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, acosh), 0)
 CLOSE_SVE_ATTR

@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -44,8 +45,8 @@ zeroinfnan (svuint32_t i, const svbool_t pg)
    observed error is 2.21 ULP:
    _ZGVnN4vv_atan2f (0x1.a04aa8p+6, 0x1.9a274p+6) got 0x1.95ed3ap-1
 						 want 0x1.95ed36p-1.  */
-svfloat32_t SV_NAME_F2 (atan2) (svfloat32_t y, svfloat32_t x,
-				const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, atan2) (svfloat32_t y, svfloat32_t x,
+					     const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t ptrue = svptrue_b32 ();
@@ -115,12 +116,12 @@ svfloat32_t SV_NAME_F2 (atan2) (svfloat32_t y, svfloat32_t x,
 
   return svreinterpret_f32 (sveor_x (pg, svreinterpret_u32 (ret), sign_xy));
 }
+MATH_GNU_ALIAS (SVF2, MATH_NAME (sve, la, f32, atan2), SV_NAME_F2 (atan2))
 
-/* Arity of 2 means no mathbench entry emitted. See test/mathbench_funcs.h.  */
 TEST_SIG (SV, F, 2, atan2)
-TEST_ULP (SV_NAME_F2 (atan2), 1.71)
-TEST_INTERVAL (SV_NAME_F2 (atan2), 0.0, 1.0, 40000)
-TEST_INTERVAL (SV_NAME_F2 (atan2), 1.0, 100.0, 40000)
-TEST_INTERVAL (SV_NAME_F2 (atan2), 100, inf, 40000)
-TEST_INTERVAL (SV_NAME_F2 (atan2), -0, -inf, 40000)
+TEST_ULP (MATH_NAME (sve, la, f32, atan2), 1.71)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan2), 0.0, 1.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan2), 1.0, 100.0, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan2), 100, inf, 40000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, atan2), -0, -inf, 40000)
 CLOSE_SVE_ATTR

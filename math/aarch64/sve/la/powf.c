@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 #include "sv_powf_inline.h"
 
 /* A scalar subroutine used to fix main power special cases. Similar to the
@@ -58,7 +59,8 @@ sv_call_powf_sc (svfloat32_t x1, svfloat32_t x2, svfloat32_t y, svbool_t cmp)
    SV_NAME_F2 (pow) (0x1.0314fap+0, 0x1.cbc136p+12)
      got 0x1.000002p+127
     want 0x1.fffffep+126.  */
-svfloat32_t SV_NAME_F2 (pow) (svfloat32_t x, svfloat32_t y, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, pow) (svfloat32_t x, svfloat32_t y,
+					   const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -131,19 +133,20 @@ svfloat32_t SV_NAME_F2 (pow) (svfloat32_t x, svfloat32_t y, const svbool_t pg)
 
   return ret;
 }
+MATH_GNU_ALIAS (SVF2, MATH_NAME (sve, la, f32, pow), SV_NAME_F2 (pow))
 
 TEST_SIG (SV, F, 2, pow)
-TEST_ULP (SV_NAME_F2 (pow), 2.55)
+TEST_ULP (MATH_NAME (sve, la, f32, pow), 2.55)
 /* Exercise negative-base lanes beside zero and subnormal bases.  */
-TEST_CONTROL_VALUE (SV_NAME_F2 (pow), 1)
-TEST_CONTROL_VALUE (SV_NAME_F2 (pow), 0)
-TEST_CONTROL_VALUE (SV_NAME_F2 (pow), 0x1p-127)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, pow), 1)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, pow), 0)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f32, pow), 0x1p-127)
 /* Wide intervals spanning the whole domain but shared between x and y.  */
 #define SV_POWF_INTERVAL2(xlo, xhi, ylo, yhi, n)                              \
-  TEST_INTERVAL2 (SV_NAME_F2 (pow), xlo, xhi, ylo, yhi, n)                    \
-  TEST_INTERVAL2 (SV_NAME_F2 (pow), xlo, xhi, -ylo, -yhi, n)                  \
-  TEST_INTERVAL2 (SV_NAME_F2 (pow), -xlo, -xhi, ylo, yhi, n)                  \
-  TEST_INTERVAL2 (SV_NAME_F2 (pow), -xlo, -xhi, -ylo, -yhi, n)
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), xlo, xhi, ylo, yhi, n)       \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), xlo, xhi, -ylo, -yhi, n)     \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -xlo, -xhi, ylo, yhi, n)     \
+  TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -xlo, -xhi, -ylo, -yhi, n)
 SV_POWF_INTERVAL2 (0, 0x1p-126, 0, inf, 40000)
 SV_POWF_INTERVAL2 (0x1p-126, 1, 0, inf, 50000)
 SV_POWF_INTERVAL2 (1, inf, 0, inf, 50000)
@@ -180,19 +183,19 @@ SV_POWF_SPECIALY (1.0, 1.0, 1)
 SV_POWF_SPECIALY (inf, inf, 1)
 SV_POWF_SPECIALY (0xffff0000, 0xffff0000, 1)
 /* x is negative.  */
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -0.0, -inf, 0, 0xffff0000, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -0.0, -inf, 0, 0xffff0000, 1000)
 
 /* pow-specific cases, not shared with powr.  */
 
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -2, -2, 1, 1, 1)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -2, -2, 2, 2, 1)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -2, -2, -1, -1, 1)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -2, -2, 1, 1, 1)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -2, -2, 2, 2, 1)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -2, -2, -1, -1, 1)
 
 /* x is negative, y is odd or even integer, or y is real not integer.  */
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -0.0, -10.0, 3.0, 3.0, 10000)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -0.0, -10.0, 4.0, 4.0, 10000)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), -0.0, -10.0, 0.0, 10.0, 10000)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), 0.0, 10.0, -0.0, -10.0, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -0.0, -10.0, 3.0, 3.0, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -0.0, -10.0, 4.0, 4.0, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), -0.0, -10.0, 0.0, 10.0, 10000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), 0.0, 10.0, -0.0, -10.0, 10000)
 /* |x| is inf, y is odd or even integer, or y is real not integer.  */
 SV_POWF_INTERVAL2 (inf, inf, 0.5, 0.5, 1)
 SV_POWF_INTERVAL2 (inf, inf, 1.0, 1.0, 1)
@@ -201,8 +204,8 @@ SV_POWF_INTERVAL2 (inf, inf, 3.0, 3.0, 1)
 /* 0.0^y.  */
 SV_POWF_INTERVAL2 (0.0, 0.0, 0.0, 0x1p120, 1000)
 /* 1.0^y.  */
-TEST_INTERVAL2 (SV_NAME_F2 (pow), 1.0, 1.0, 0.0, 0x1p-50, 1000)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), 1.0, 1.0, 0x1p-50, 1.0, 1000)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), 1.0, 1.0, 1.0, 0x1p100, 1000)
-TEST_INTERVAL2 (SV_NAME_F2 (pow), 1.0, 1.0, -1.0, -0x1p120, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), 1.0, 1.0, 0.0, 0x1p-50, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), 1.0, 1.0, 0x1p-50, 1.0, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), 1.0, 1.0, 1.0, 0x1p100, 1000)
+TEST_INTERVAL2 (MATH_NAME (sve, la, f32, pow), 1.0, 1.0, -1.0, -0x1p120, 1000)
 CLOSE_SVE_ATTR

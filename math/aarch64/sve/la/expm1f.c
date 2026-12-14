@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_expf_special_inline.h"
+#include "math_entry.h"
 
 /* Value of |x| above which scale overflows without special treatment.
    ln(2^(127 + 0.5)) ~ 88.38.  */
@@ -40,7 +41,7 @@ static const struct data
    Maximum error is 1.02 +0.5ULP:
    _ZGVsMxv_expm1f(0x1.8f4ebcp-2) got 0x1.e859dp-2
 				 want 0x1.e859d4p-2.  */
-svfloat32_t SV_NAME_F1 (expm1) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, expm1) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -85,9 +86,10 @@ svfloat32_t SV_NAME_F1 (expm1) (svfloat32_t x, const svbool_t pg)
 
   return svmla_x (pg, svsub_x (pg, scale, 1.0f), poly, scale);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, expm1), SV_NAME_F1 (expm1))
 
 TEST_SIG (SV, F, 1, expm1, -9.9, 9.9)
-TEST_ULP (SV_NAME_F1 (expm1), 1.02)
-TEST_SYM_INTERVAL (SV_NAME_F1 (expm1), 0, SpecialBound, 100000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (expm1), SpecialBound, inf, 1000)
+TEST_ULP (MATH_NAME (sve, la, f32, expm1), 1.02)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, expm1), 0, SpecialBound, 100000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, expm1), SpecialBound, inf, 1000)
 CLOSE_SVE_ATTR

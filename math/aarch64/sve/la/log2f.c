@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -105,7 +106,7 @@ special_case (svfloat32_t x, svbool_t pg, svbool_t special,
    Maximum error is 2.48 ULPs:
    SV_NAME_F1 (log2)(0x1.558174p+0) got 0x1.a9be84p-2
 				   want 0x1.a9be8p-2.  */
-svfloat32_t SV_NAME_F1 (log2) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, log2) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -119,13 +120,14 @@ svfloat32_t SV_NAME_F1 (log2) (svfloat32_t x, const svbool_t pg)
   /* If no special cases just return log_2f function call.  */
   return v_log2f_inline (u_off, pg, d);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, log2), SV_NAME_F1 (log2))
 
 TEST_SIG (SV, F, 1, log2, 0.01, 11.1)
-TEST_ULP (SV_NAME_F1 (log2), 1.99)
-TEST_INTERVAL (SV_NAME_F1 (log2), -0.0, -0x1p126, 4000)
-TEST_INTERVAL (SV_NAME_F1 (log2), 0.0, 0x1p-126, 4000)
-TEST_INTERVAL (SV_NAME_F1 (log2), 0x1p-126, 0x1p-23, 50000)
-TEST_INTERVAL (SV_NAME_F1 (log2), 0x1p-23, 1.0, 50000)
-TEST_INTERVAL (SV_NAME_F1 (log2), 1.0, 100, 50000)
-TEST_INTERVAL (SV_NAME_F1 (log2), 100, inf, 50000)
+TEST_ULP (MATH_NAME (sve, la, f32, log2), 1.99)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log2), -0.0, -0x1p126, 4000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log2), 0.0, 0x1p-126, 4000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log2), 0x1p-126, 0x1p-23, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log2), 0x1p-23, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log2), 1.0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, log2), 100, inf, 50000)
 CLOSE_SVE_ATTR

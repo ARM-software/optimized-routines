@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -41,7 +42,7 @@ static const struct data
    The largest observed error in this region is 2.66 ulp:
    _ZGVsMxv_asin (0x1.04024f6e2a2fbp-1) got 0x1.10b9586f087a8p-1
 				       want 0x1.10b9586f087abp-1.  */
-svfloat64_t SV_NAME_D1 (asin) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, asin) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t ptrue = svptrue_b64 ();
@@ -92,12 +93,13 @@ svfloat64_t SV_NAME_D1 (asin) (svfloat64_t x, const svbool_t pg)
   /* Reinsert the sign from the argument.  */
   return svreinterpret_f64 (svorr_x (pg, svreinterpret_u64 (y), sign));
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, asin), SV_NAME_D1 (asin))
 
 TEST_SIG (SV, D, 1, asin, -1.0, 1.0)
-TEST_ULP (SV_NAME_D1 (asin), 2.16)
-TEST_INTERVAL (SV_NAME_D1 (asin), 0, 0.5, 50000)
-TEST_INTERVAL (SV_NAME_D1 (asin), 0.5, 1.0, 50000)
-TEST_INTERVAL (SV_NAME_D1 (asin), 1.0, 0x1p11, 50000)
-TEST_INTERVAL (SV_NAME_D1 (asin), 0x1p11, inf, 20000)
-TEST_INTERVAL (SV_NAME_D1 (asin), -0, -inf, 20000)
+TEST_ULP (MATH_NAME (sve, la, f64, asin), 2.16)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, asin), 0, 0.5, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, asin), 0.5, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, asin), 1.0, 0x1p11, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, asin), 0x1p11, inf, 20000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, asin), -0, -inf, 20000)
 CLOSE_SVE_ATTR

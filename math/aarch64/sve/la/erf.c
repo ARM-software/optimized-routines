@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -44,7 +45,7 @@ static const struct data
    Maximum measure error: 2.29 ULP
    _ZGVsMxv_erf(-0x1.00003c924e5d1p-8) got -0x1.20dd59132ebadp-8
 				      want -0x1.20dd59132ebafp-8.  */
-svfloat64_t SV_NAME_D1 (erf) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, erf) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *dat = ptr_barrier (&data);
 
@@ -105,10 +106,11 @@ svfloat64_t SV_NAME_D1 (erf) (svfloat64_t x, const svbool_t pg)
   svuint64_t sign = svand_x (pg, ix, SignMask);
   return svreinterpret_f64 (svorr_x (pg, sign, iy));
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, erf), SV_NAME_D1 (erf))
 
 TEST_SIG (SV, D, 1, erf, -6.0, 6.0)
-TEST_ULP (SV_NAME_D1 (erf), 1.79)
-TEST_SYM_INTERVAL (SV_NAME_D1 (erf), 0, 5.9921875, 40000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (erf), 5.9921875, inf, 40000)
-TEST_SYM_INTERVAL (SV_NAME_D1 (erf), 0, inf, 4000)
+TEST_ULP (MATH_NAME (sve, la, f64, erf), 1.79)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, erf), 0, 5.9921875, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, erf), 5.9921875, inf, 40000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, erf), 0, inf, 4000)
 CLOSE_SVE_ATTR

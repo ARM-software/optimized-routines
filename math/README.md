@@ -12,6 +12,14 @@ enabled micro-architectures.
 This document provides a user guide, as well as style requirements and
 contribution guidelines for math routines.
 
+`include/mathlib.h` declares AOR entry points qualified by form, accuracy and
+precision, such as `arm_math_scalar_ha_exp_f32`. `USE_GLIBC_ABI` controls GNU
+vector compatibility names and additional glibc aliases; ordinary scalar
+libm names are always available.
+Definitions use `MATH_NAME (form, accuracy, precision, function)` with explicit
+C types; forms are `scalar`, `advsimd` and `sve`. Precision selectors include
+`f16`, `f32`, `f64` and `f128`; C `long double` uses `ldbl`.
+
 AArch64 Linux builds the `arm_math_advsimd_*` vector PCS interfaces,
 with GNU vector aliases controlled by `USE_GLIBC_ABI`. Other AArch64
 targets build the `arm_math_advsimd_novpcs_*` default PCS interfaces.
@@ -106,7 +114,8 @@ guidelines on how to use these tools.
 Accuracy of math routines is measured as the maximum distance (in ULP) between
 the exact value evaluated in extended precision and the approximate value.  In
 order to assess this maximum accuracy we can run the `ulp` program for a given
-function on a given interval. The `ulp` manual is invoked by executing the
+function on a given interval. AOR tests and benchmarks use the accuracy-qualified
+`arm_math_*` names. The `ulp` manual is invoked by executing the
 program without option or with any unrecognised option, e.g.
 
 ```bash
@@ -146,8 +155,7 @@ The performance of scalar and vector math routines is evaluated via 2 metrics
 - the latency (ns/call)
 
 In order to benchmark math routines on given intervals we use the `mathbench`
-program.  Results can be compared to that of system libm, by using
-`mathbench_libc`.
+program.
 
 The `mathbench` manual is invoked by executing the program without option or
 using any unrecognised option, e.g.

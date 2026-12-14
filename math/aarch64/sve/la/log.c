@@ -8,6 +8,7 @@
 #include "sv_math.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 #define N (1 << V_LOG_TABLE_BITS)
 
@@ -108,7 +109,7 @@ special_case (svfloat64_t x, svbool_t pg, svbool_t special)
    Maximum measured error is 2.64 ulp:
    SV_NAME_D1 (log)(0x1.95e54bc91a5e2p+184) got 0x1.fffffffe88cacp+6
 					   want 0x1.fffffffe88cafp+6.  */
-svfloat64_t SV_NAME_D1 (log) (svfloat64_t x, const svbool_t pg)
+svfloat64_t MATH_NAME (sve, la, f64, log) (svfloat64_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -122,14 +123,15 @@ svfloat64_t SV_NAME_D1 (log) (svfloat64_t x, const svbool_t pg)
   /* If no special cases just return log function call.  */
   return v_log_inline (ix, pg, d);
 }
+MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, log), SV_NAME_D1 (log))
 
 TEST_SIG (SV, D, 1, log, 0.01, 11.1)
-TEST_ULP (SV_NAME_D1 (log), 2.15)
-TEST_INTERVAL (SV_NAME_D1 (log), -0.0, -inf, 1000)
-TEST_INTERVAL (SV_NAME_D1 (log), 0, 0x1p-149, 1000)
-TEST_INTERVAL (SV_NAME_D1 (log), 0x1p-149, 0x1p-126, 4000)
-TEST_INTERVAL (SV_NAME_D1 (log), 0x1p-126, 0x1p-23, 50000)
-TEST_INTERVAL (SV_NAME_D1 (log), 0x1p-23, 1.0, 50000)
-TEST_INTERVAL (SV_NAME_D1 (log), 1.0, 100, 50000)
-TEST_INTERVAL (SV_NAME_D1 (log), 100, inf, 50000)
+TEST_ULP (MATH_NAME (sve, la, f64, log), 2.15)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), -0.0, -inf, 1000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), 0, 0x1p-149, 1000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), 0x1p-149, 0x1p-126, 4000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), 0x1p-126, 0x1p-23, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), 0x1p-23, 1.0, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), 1.0, 100, 50000)
+TEST_INTERVAL (MATH_NAME (sve, la, f64, log), 100, inf, 50000)
 CLOSE_SVE_ATTR

@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_poly_f32.h"
+#include "math_entry.h"
 
 const static struct data
 {
@@ -49,7 +50,7 @@ shifted_lookup (const svbool_t pg, const float32_t *table, svint32_t i)
    0x1.85a2aa and the exponent is a multiple of 3, for example:
    _ZGVsMxv_cbrtf (0x1.85a2aap+3) got 0x1.267936p+1
 				 want 0x1.267932p+1.  */
-svfloat32_t SV_NAME_F1 (cbrt) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, cbrt) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -110,8 +111,9 @@ svfloat32_t SV_NAME_F1 (cbrt) (svfloat32_t x, const svbool_t pg)
   /* Copy sign.  */
   return svreinterpret_f32 (svorr_x (pg, svreinterpret_u32 (y), sign));
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, cbrt), SV_NAME_F1 (cbrt))
 
 TEST_SIG (SV, F, 1, cbrt, -10.0, 10.0)
-TEST_ULP (SV_NAME_F1 (cbrt), 1.15)
-TEST_SYM_INTERVAL (SV_NAME_F1 (cbrt), 0, inf, 1000000)
+TEST_ULP (MATH_NAME (sve, la, f32, cbrt), 1.15)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, cbrt), 0, inf, 1000000)
 CLOSE_SVE_ATTR

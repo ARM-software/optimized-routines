@@ -8,6 +8,7 @@
 #include "test_defs.h"
 #include "sv_math.h"
 #include "sv_expf_special_inline.h"
+#include "math_entry.h"
 
 /* Value of |x| above which scale overflows without special treatment.
    log10(2^(127 + 0.5)) ~ 38.3813244.  */
@@ -46,7 +47,8 @@ static const struct data
    Algorithm is accurate to 1.68 + 0.5 ULP.
    _ZGVnN4v_exp10m1f(0x1.3aeffep-3) got 0x1.b3139p-2
 				   want 0x1.b3138cp-2.  */
-svfloat32_t SV_NAME_F1 (exp10m1) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, exp10m1) (svfloat32_t x,
+					       const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -84,9 +86,10 @@ svfloat32_t SV_NAME_F1 (exp10m1) (svfloat32_t x, const svbool_t pg)
 
   return svmla_x (pg, svsub_x (pg, scale, 1.0f), poly, scale);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, exp10m1), SV_NAME_F1 (exp10m1))
 
-TEST_ULP (SV_NAME_F1 (exp10m1), 1.68)
-TEST_INTERVAL (SV_NAME_F1 (exp10m1), 0, 0xffff0000, 10000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (exp10m1), 0, SpecialBound, 50000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (exp10m1), SpecialBound, inf, 50000)
+TEST_ULP (MATH_NAME (sve, la, f32, exp10m1), 1.68)
+TEST_INTERVAL (MATH_NAME (sve, la, f32, exp10m1), 0, 0xffff0000, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, exp10m1), 0, SpecialBound, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, exp10m1), SpecialBound, inf, 50000)
 CLOSE_SVE_ATTR

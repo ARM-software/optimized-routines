@@ -9,6 +9,7 @@
 #include "sv_trigf_fallback.h"
 #include "test_sig.h"
 #include "test_defs.h"
+#include "math_entry.h"
 
 static const struct data
 {
@@ -60,7 +61,7 @@ special_case (svfloat32_t x, svfloat32_t y, svbool_t special)
    _ZGVsMxv_sinf (0x1.be07aap+77)
     got 0x1.ffe05ep-5
    want 0x1.ffe058p-5.  */
-svfloat32_t SV_NAME_F1 (sin) (svfloat32_t x, const svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, sin) (svfloat32_t x, const svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
   svbool_t ptrue = svptrue_b32 ();
@@ -97,9 +98,10 @@ svfloat32_t SV_NAME_F1 (sin) (svfloat32_t x, const svbool_t pg)
   /* Apply factor.  */
   return svmul_x (ptrue, f, y);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, sin), SV_NAME_F1 (sin))
 
 TEST_SIG (SV, F, 1, sin, -3.1, 3.1)
-TEST_ULP (SV_NAME_F1 (sin), 2.70)
-TEST_SYM_INTERVAL (SV_NAME_F1 (sin), 0, 0x1p20, 1000000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (sin), 0x1p20, inf, 10000)
+TEST_ULP (MATH_NAME (sve, la, f32, sin), 2.70)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sin), 0, 0x1p20, 1000000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, sin), 0x1p20, inf, 10000)
 CLOSE_SVE_ATTR

@@ -9,6 +9,7 @@
 #include "test_sig.h"
 #include "test_defs.h"
 #include "sv_expf_inline.h"
+#include "math_entry.h"
 
 /* For x < SpecialBound, the result of exp is subnormal and not handled
    correctly by FEXPA.  */
@@ -60,7 +61,7 @@ special_case (svfloat32_t x, svbool_t special, svfloat32_t half_e,
    Maximum error is 2.55 +0.5 ULP:
    _ZGVsMxv_coshf(-0x1.5b40f4p+1) got 0x1.e47748p+2
 				 want 0x1.e4774ep+2.  */
-svfloat32_t SV_NAME_F1 (cosh) (svfloat32_t x, svbool_t pg)
+svfloat32_t MATH_NAME (sve, la, f32, cosh) (svfloat32_t x, svbool_t pg)
 {
   const struct data *d = ptr_barrier (&data);
 
@@ -82,12 +83,13 @@ svfloat32_t SV_NAME_F1 (cosh) (svfloat32_t x, svbool_t pg)
   /* Complete fast path if no special lanes.  */
   return svadd_x (svptrue_b32 (), half_e, half_over_e);
 }
+MATH_GNU_ALIAS (SVF1, MATH_NAME (sve, la, f32, cosh), SV_NAME_F1 (cosh))
 
 TEST_SIG (SV, F, 1, cosh, -10.0, 10.0)
-TEST_ULP (SV_NAME_F1 (cosh), 2.56)
-TEST_SYM_INTERVAL (SV_NAME_F1 (cosh), 0, 0x1p-63, 10000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (cosh), 0, SpecialBound, 80000)
-TEST_SYM_INTERVAL (SV_NAME_F1 (cosh), SpecialBound, inf, 20000)
+TEST_ULP (MATH_NAME (sve, la, f32, cosh), 2.56)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, cosh), 0, 0x1p-63, 10000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, cosh), 0, SpecialBound, 80000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, cosh), SpecialBound, inf, 20000)
 /* Full range including NaNs.  */
-TEST_SYM_INTERVAL (SV_NAME_F1 (cosh), 0, 0xffff0000, 50000)
+TEST_SYM_INTERVAL (MATH_NAME (sve, la, f32, cosh), 0, 0xffff0000, 50000)
 CLOSE_SVE_ATTR
