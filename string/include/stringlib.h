@@ -48,6 +48,7 @@ char *__strchr_aarch64_sve (const char *, int);
 char *__strrchr_aarch64_sve (const char *, int);
 char *__strchrnul_aarch64_sve (const char *, int );
 int __strcmp_aarch64_sve (const char *, const char *);
+int __strcmp_aarch64_sve2 (const char *, const char *);
 char *__strcpy_aarch64_sve (char *__restrict, const char *__restrict);
 char *__stpcpy_aarch64_sve (char *__restrict, const char *__restrict);
 size_t __strlen_aarch64_sve (const char *);
