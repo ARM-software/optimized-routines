@@ -71,6 +71,7 @@ e2xm1_inline (const svbool_t pg, svfloat64_t x, const struct data *d)
   p = svmad_x (pg, p, r2, r);
 
   svfloat64_t scale = svexpa (u);
+  svfloat64_t scalem1 = svsub_x (pg, scale, sv_f64 (1.0));
 
   /* We want to construct e2xm1(x) = (scale - 1) + scale * poly.
      However, for values of scale close to 1, scale-1 causes large ULP errors
@@ -80,17 +81,20 @@ e2xm1_inline (const svbool_t pg, svfloat64_t x, const struct data *d)
      when our input is below a certain bound, otherwise we can use FEXPA.  */
   svbool_t is_small = svaclt (pg, x, d->fexpa_bound);
 
-  /* Index via the input of FEXPA, but we only care about the lower 5 bits.  */
-  svuint64_t base_idx = svand_x (pg, u, 0x1f);
+  if (svptest_any (pg, is_small))
+    {
+      /* Index via the input of FEXPA, but we only care about the lower 5 bits.
+       */
+      svuint64_t base_idx = svand_x (pg, u, 0x1f);
 
-  /* Compute scale - 1 from FEXPA, and lookup values where this fails.  */
-  svfloat64_t scalem1_estimate = svsub_x (pg, scale, sv_f64 (1.0));
-  svuint64_t scalem1_lookup
-      = svld1_gather_index (is_small, d->e2xm1_data, base_idx);
+      /* Compute scale - 1 from FEXPA, and lookup values where this fails.  */
+      svuint64_t scalem1_lookup
+	  = svld1_gather_index (is_small, d->e2xm1_data, base_idx);
 
-  /* Select the appropriate scale - 1 value based on x.  */
-  svfloat64_t scalem1
-      = svsel (is_small, svreinterpret_f64 (scalem1_lookup), scalem1_estimate);
+      /* Select the appropriate scale - 1 value based on x.  */
+      scalem1 = svsel (is_small, svreinterpret_f64 (scalem1_lookup), scalem1);
+    }
+
   return svmla_x (pg, scalem1, scale, p);
 }
 
@@ -123,6 +127,7 @@ svfloat64_t MATH_NAME (sve, la, f64, tanh) (svfloat64_t x, svbool_t pg)
 
   return svreinterpret_f64 (svorr_x (pg, sign_bit, svreinterpret_u64 (y)));
 }
+
 MATH_GNU_ALIAS (SVD1, MATH_NAME (sve, la, f64, tanh), SV_NAME_D1 (tanh))
 
 TEST_SIG (SV, D, 1, tanh, -10.0, 10.0)
@@ -132,4 +137,7 @@ TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanh), 0x1p-27,
 		   0x1.241bf835f9d5fp+4, 50000)
 TEST_SYM_INTERVAL (MATH_NAME (sve, la, f64, tanh), 0x1.241bf835f9d5fp+4, inf,
 		   1000)
+/* Control lanes chosen around FEXPA threshold which is ~0.10.  */
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, tanh), 0.05)
+TEST_CONTROL_VALUE (MATH_NAME (sve, la, f64, tanh), 0.2)
 CLOSE_SVE_ATTR
