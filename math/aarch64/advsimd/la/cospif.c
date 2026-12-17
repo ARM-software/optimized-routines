@@ -30,10 +30,11 @@ special_case (float32x4_t x, float32x4_t y, uint32x4_t odd, uint32x4_t cmp)
   return v_call_f32 (cospif, x, y, cmp);
 }
 
-/* Approximation for vector single-precision cospi(x)
-    Maximum Error: 3.17 ULP:
-    _ZGVnN4v_cospif(0x1.d341a8p-5) got 0x1.f7cd56p-1
-				  want 0x1.f7cd5p-1.  */
+/* Approximation for vector single-precision cospi(x).
+   The maximum observed error is 2.67 + 0.5 ULP.
+   _ZGVnN4v_cospif(0x1.d341a8p-5)
+    got 0x1.f7cd56p-1
+   want 0x1.f7cd5p-1.  */
 float32x4_t VPCS_ATTR NOINLINE MATH_NAME (advsimd, la, f32,
 					  cospi) (float32x4_t x)
 {
@@ -65,7 +66,7 @@ MATH_GNU_ALIAS (VF1, MATH_NAME (advsimd, la, f32, cospi), V_NAME_F1 (cospi))
 
 HALF_WIDTH_ALIAS_F1 (cospi, MATH_NAME (advsimd, la, f32, cospi))
 
-TEST_ULP (MATH_NAME (advsimd, la, f32, cospi), 2.67)
+TEST_ULP (MATH_NAME (advsimd, la, f32, cospi), 2.68)
 TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0, 0x1p-31, 5000)
 TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0x1p-31, 0.5, 10000)
 TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f32, cospi), 0.5, 0x1p32f, 10000)

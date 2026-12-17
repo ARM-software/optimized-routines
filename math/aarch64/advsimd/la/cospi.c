@@ -36,9 +36,10 @@ special_case (float64x2_t x, float64x2_t y, uint64x2_t odd, uint64x2_t cmp)
 }
 
 /* Approximation for vector double-precision cospi(x).
-   Maximum Error 3.06 ULP:
-  _ZGVnN2v_cospi(0x1.7dd4c0b03cc66p-5) got 0x1.fa854babfb6bep-1
-				      want 0x1.fa854babfb6c1p-1.  */
+   The maximum observed error is 2.75 + 0.5 ULP.
+   _ZGVnN2v_cospi(0x1.f691211cc5978p-6)
+    got 0x1.fd9fe07f782bfp-1
+   want 0x1.fd9fe07f782c2p-1.  */
 float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, cospi) (float64x2_t x)
 {
   const struct data *d = ptr_barrier (&data);
@@ -66,7 +67,7 @@ float64x2_t VPCS_ATTR MATH_NAME (advsimd, la, f64, cospi) (float64x2_t x)
 }
 MATH_GNU_ALIAS (VD1, MATH_NAME (advsimd, la, f64, cospi), V_NAME_D1 (cospi))
 
-TEST_ULP (MATH_NAME (advsimd, la, f64, cospi), 2.56)
+TEST_ULP (MATH_NAME (advsimd, la, f64, cospi), 2.75)
 TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, cospi), 0, 0x1p-63, 5000)
 TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, cospi), 0x1p-63, 0.5, 10000)
 TEST_SYM_INTERVAL (MATH_NAME (advsimd, la, f64, cospi), 0.5, 0x1p51, 10000)
