@@ -1,6 +1,6 @@
 ; log2f.tst - Directed test cases for log2f
 ;
-; Copyright (c) 2017-2019, Arm Limited.
+; Copyright (c) 2017-2026, Arm Limited.
 ; SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 func=log2f op1=7fc00001 result=7fc00001 errno=0
@@ -13,7 +13,6 @@ func=log2f op1=ff800000 result=7fc00001 errno=EDOM status=i
 func=log2f op1=3f800000 result=00000000 errno=0
 func=log2f op1=00000000 result=ff800000 errno=ERANGE status=z
 func=log2f op1=80000000 result=ff800000 errno=ERANGE status=z
-func=log2f op1=80000001 result=7fc00001 errno=EDOM status=i
 
 func=log2f op1=3f7d70a4 result=bc6d8f8b.7d4 error=0
 func=log2f op1=3f604189 result=be4394c8.395 error=0

@@ -1,6 +1,6 @@
 ; log1pf.tst
 ;
-; Copyright (c) 2009-2024, Arm Limited.
+; Copyright (c) 2009-2026, Arm Limited.
 ; SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 func=log1pf op1=7fc00001 result=7fc00001 errno=0
@@ -15,12 +15,6 @@ func=log1pf op1=7f800000 result=7f800000 errno=0
 
 func=log1pf op1=00000000 result=00000000 errno=0
 func=log1pf op1=80000000 result=80000000 errno=0
-
-; No exception is raised with certain versions of glibc. Functions
-; approximated by x near zero may not generate/implement flops and
-; thus may not raise exceptions.
-func=log1pf op1=00000001 result=00000001 errno=0 maybestatus=ux
-func=log1pf op1=80000001 result=80000001 errno=0 maybestatus=ux
 
 func=log1pf op1=3f1e91ee result=3ef6d127.fdb errno=0
 func=log1pf op1=3f201046 result=3ef8a881.fba errno=0

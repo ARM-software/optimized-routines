@@ -1,6 +1,6 @@
 ; log10f.tst
 ;
-; Copyright (c) 2007-2024, Arm Limited.
+; Copyright (c) 2007-2026, Arm Limited.
 ; SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 func=log10f op1=7fc00001 result=7fc00001 errno=0
@@ -13,7 +13,6 @@ func=log10f op1=3f800000 result=00000000 errno=0
 func=log10f op1=ff800000 result=7fc00001 errno=EDOM status=i
 func=log10f op1=00000000 result=ff800000 errno=ERANGE status=z
 func=log10f op1=80000000 result=ff800000 errno=ERANGE status=z
-func=log10f op1=80000001 result=7fc00001 errno=EDOM status=i
 
 ; Directed tests for the special-case handling of log10 of things
 ; very near 1

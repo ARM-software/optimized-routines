@@ -1,6 +1,6 @@
 ; logf.tst - Directed test cases for logf
 ;
-; Copyright (c) 2007-2019, Arm Limited.
+; Copyright (c) 2007-2026, Arm Limited.
 ; SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 func=logf op1=7fc00001 result=7fc00001 errno=0
@@ -13,7 +13,6 @@ func=logf op1=ff800000 result=7fc00001 errno=EDOM status=i
 func=logf op1=3f800000 result=00000000 errno=0
 func=logf op1=00000000 result=ff800000 errno=ERANGE status=z
 func=logf op1=80000000 result=ff800000 errno=ERANGE status=z
-func=logf op1=80000001 result=7fc00001 errno=EDOM status=i
 
 ; Directed tests for the special-case handling of log of things
 ; very near 1

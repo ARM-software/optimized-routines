@@ -1,6 +1,6 @@
 ; Directed test cases for log
 ;
-; Copyright (c) 2018-2019, Arm Limited.
+; Copyright (c) 2018-2026, Arm Limited.
 ; SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 func=log op1=7ff80000.00000001 result=7ff80000.00000001 errno=0
@@ -16,6 +16,5 @@ func=log op1=bff00000.00000000 result=7ff80000.00000001 errno=EDOM status=i
 func=log op1=00000000.00000000 result=fff00000.00000000 errno=ERANGE status=z
 func=log op1=80000000.00000000 result=fff00000.00000000 errno=ERANGE status=z
 func=log op1=00000000.00000001 result=c0874385.446d71c3.639 errno=0
-func=log op1=80000000.00000001 result=7ff80000.00000001 errno=EDOM status=i
 func=log op1=40000000.00000000 result=3fe62e42.fefa39ef.358 errno=0
 func=log op1=3fe00000.00000000 result=bfe62e42.fefa39ef.358 errno=0

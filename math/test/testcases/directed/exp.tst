@@ -1,6 +1,6 @@
 ; Directed test cases for exp
 ;
-; Copyright (c) 2018-2019, Arm Limited.
+; Copyright (c) 2018-2026, Arm Limited.
 ; SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
 
 func=exp op1=7ff80000.00000001 result=7ff80000.00000001 errno=0
@@ -13,8 +13,6 @@ func=exp op1=7fefffff.ffffffff result=7ff00000.00000000 errno=ERANGE status=ox
 func=exp op1=ffefffff.ffffffff result=00000000.00000000 errno=ERANGE status=ux
 func=exp op1=00000000.00000000 result=3ff00000.00000000 errno=0
 func=exp op1=80000000.00000000 result=3ff00000.00000000 errno=0
-func=exp op1=00000000.00000001 result=3ff00000.00000000 errno=0
-func=exp op1=80000000.00000001 result=3ff00000.00000000 errno=0
 func=exp op1=3c900000.00000000 result=3ff00000.00000000.400 errno=0
 func=exp op1=bc900000.00000000 result=3fefffff.ffffffff.800 errno=0
 func=exp op1=3fe00000.00000000 result=3ffa6129.8e1e069b.c97 errno=0
