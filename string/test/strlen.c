@@ -32,6 +32,7 @@ static const struct fun
 # endif
 # if __ARM_FEATURE_SVE2
   F(__strlen_ffr_sve2, 0)
+  F(__strlen_ffr2_sve2, 0)
   F(__strlen_aarch64_sve2, 0)
 # endif
 #elif __arm__

@@ -31,6 +31,7 @@ static char a[(MAX_STRLEN + 1) * MAX_ALIGN] __attribute__((__aligned__(4096)));
   RUNA64 (TESTFN, __strlen_aarch64_mte);	\
   RUNSVE (TESTFN, __strlen_aarch64_sve);	\
   RUNSVE2 (TESTFN, __strlen_ffr_sve2);		\
+  RUNSVE2 (TESTFN, __strlen_ffr2_sve2);		\
   RUNSVE2 (TESTFN, __strlen_aarch64_sve2);	\
   RUNT32 (TESTFN, __strlen_armv6t2);		\
   printf ("\n");
