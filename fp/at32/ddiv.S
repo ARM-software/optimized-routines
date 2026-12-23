@@ -446,17 +446,19 @@ ddiv_correction:
   BPL     ddiv_corrected          // if the answer is positive, we're OK
 
   // If we didn't take that branch, then the approximate quotient is too small
-  // by 1, so we must increment it. But also, we adjust the residual in r6:r8
-  // to match. That residual is unused by the main epilogue code, but we also
-  // came here for any underflowing value, and the underflow handler will need
-  // the exact residual to determine the rounding direction.
+  // by 1, so we must increment it. But also, we adjust the doubled residual in
+  // r6:r8 to match. That residual is unused by the main epilogue code, but
+  // the underflow handler needs its sign and whether it's zero to determine
+  // the rounding direction.
   //
   // (We could re-test whether underflow had happened and use that to skip the
   // update of r6:r8, but the test would cost as much effort as it saved!)
   ADDS    r7, r7, #1              // increment the output quotient
   ADCS    r5, r5, #0
-  ADDS    r8, r8, yl              // repeat the addition of y to the residual,
-  ADCS    r6, r6, yh              //   this time keeping the result in r6:r8
+  ADDS    r8, r8, yl              // add 2y to the doubled residual, so it
+  ADCS    r6, r6, yh              //   represents the incremented quotient
+  ADDS    r8, r8, yl
+  ADCS    r6, r6, yh
   B       ddiv_corrected          // finally we can rejoin the main code
 
 ddiv_result_is_power_of_2:
@@ -477,7 +479,7 @@ ddiv_underflow:
   // from the out-of-range exponent, is in xh:xl. We expect in this situation
   // that we've _always_ come via either the ddiv_correction slow path or the
   // ddiv_result_is_power_of_2 special case, both of which will have set up a
-  // residual value in r6:r8 equal to q*y - x*2^k (for appropriate k). This
+  // residual value in r6:r8 equal to 2*(q*y - x*2^k) (for appropriate k). This
   // value is positive if the quotient is slightly above the true value (i.e.
   // was rounded up), or negative if the quotient was rounded down. But we must
   // also distinguish the third case of the residual being exactly zero.
