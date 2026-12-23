@@ -9,10 +9,34 @@
 #define __TEST_MTE_H
 
 #include <stdlib.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <errno.h>
+
+static size_t page_size;
+size_t buffer_size;
+static char *strbuf;
+
+static void *
+allocpage (size_t size)
+{
+  page_size = 2 * getpagesize ();
+  buffer_size = (size + page_size) & -page_size;
+
+  strbuf =  mmap (NULL, buffer_size + page_size, PROT_READ | PROT_WRITE,
+                  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+  if (mprotect (strbuf + buffer_size, page_size, PROT_NONE))
+    {
+      perror ("mprotect");
+      abort();
+    }
+
+  return strbuf;
+}
 
 #if __ARM_FEATURE_MEMORY_TAGGING && WANT_MTE_TEST
 #include <arm_acle.h>
-#include <sys/mman.h>
 #include <sys/prctl.h>
 
 // These depend on a not yet merged kernel ABI.
@@ -50,7 +74,7 @@ mte_mmap (size_t size)
     }
   else
     {
-      return malloc (size);
+      return allocpage (size);
     }
 }
 
@@ -116,7 +140,7 @@ mte_enabled ()
 static void *
 mte_mmap (size_t size)
 {
-  return malloc (size);
+  return allocpage (size);
 }
 void *
 tag_buffer (void *p, int len, int test_mte)

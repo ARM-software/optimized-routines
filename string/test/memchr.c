@@ -1,7 +1,7 @@
 /*
  * memchr test.
  *
- * Copyright (c) 2019-2020, Arm Limited.
+ * Copyright (c) 2019-2026, Arm Limited.
  * SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
  */
 
@@ -46,17 +46,13 @@ static const struct fun
 #define LEN 512
 static char *sbuf;
 
-static void *
-alignup (void *p)
-{
-  return (void *) (((uintptr_t) p + ALIGN - 1) & -ALIGN);
-}
-
 static void
 test (const struct fun *fun, int align, size_t seekpos, size_t len,
       size_t maxlen)
 {
-  char *src = alignup (sbuf);
+  align &= buffer_size - 1;
+  size_t endpagepos = buffer_size - align;
+  char *src = sbuf;
   char *s = src + align;
   char *f = seekpos < maxlen ? s + seekpos : NULL;
   int seekchar = 1;
@@ -64,19 +60,23 @@ test (const struct fun *fun, int align, size_t seekpos, size_t len,
 
   if (err_count >= ERR_LIMIT)
     return;
-  if (len > LEN || seekpos > LEN || align > ALIGN)
-    abort ();
+  if (len > LEN || (len+align) > buffer_size
+    || (seekpos < maxlen && seekpos > endpagepos))
+    abort();
 
   for (int i = 0; src + i < s; i++)
     src[i] = seekchar;
-  for (int i = 0; i <= ALIGN; i++)
-    s[len + i] = seekchar;
+  if ((len+ALIGN) < endpagepos)
+    for (int i = 0; i <= ALIGN; i++)
+      s[len + i] = seekchar;
   for (int i = 0; i < len; i++)
     s[i] = 'a' + (i & 31);
 
   s[0] = seekchar ^ 1;		/* Difficult case for scalar version.  */
-  s[seekpos] = seekchar;
-  s[((len ^ align) & 1) ? seekpos + 1 : len] = seekchar;
+  if (seekpos < endpagepos)
+    s[seekpos] = seekchar;
+  if (seekpos < endpagepos-1)
+    s[((len ^ align) & 1) ? seekpos + 1 : len] = seekchar;
 
   int mte_len = seekpos != -1 ? seekpos + 1 : maxlen;
   s = tag_buffer (s, mte_len, fun->test_mte);
@@ -107,6 +107,15 @@ main (void)
 	      test (funtab + i, a, sp, n, n);
 	    test (funtab + i, a, n, n, SIZE_MAX - a);
 	  }
+
+      // tests close to the end of a page.
+      for (int a = 1; a < LEN; a+=ALIGN)
+        for (int sp = 0; sp <= a; sp++)
+          {
+            test (funtab + i, buffer_size-a, sp, a-1, a-1);
+            test (funtab + i, buffer_size-a, SIZE_MAX, a, sp);
+          }
+
       char *pass = funtab[i].test_mte && mte_enabled () ? "MTE PASS" : "PASS";
       printf ("%s %s\n", err_count ? "FAIL" : pass, funtab[i].name);
       if (err_count)
