@@ -83,11 +83,14 @@ special_case (svfloat32_t sqsum, svfloat32_t x, svfloat32_t y, svbool_t pg,
     absolute x or absolute y are infinity and the other value is NaN.
 
     This also handles cases of x = inf and y = inf, which will become NaN when
-    subtracted above, using svsub.  */
+    subtracted above, using svsub.
+
+    Use svmaxnm (|x|, |y|) rather than infinity, so that a signaling NaN
+    still gives a quiet NaN.  */
   svbool_t inf_mask
       = svorr_b_z (special, svcmpeq (special, ax, sv_f32 (d->inf)),
 		   svcmpeq (special, ay, sv_f32 (d->inf)));
-  res = svsel (inf_mask, sv_f32 (d->inf), res);
+  res = svsel (inf_mask, svmaxnm_x (special, ax, ay), res);
   return svsel (special, res, svsqrt_x (pg, sqsum));
 }
 
