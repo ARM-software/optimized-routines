@@ -85,10 +85,13 @@ static float32x4_t VPCS_ATTR inline special_case (uint32x4_t special,
     absolute x or absolute y are infinity and the other value is NaN.
 
     This also handles cases of x = inf and y = inf, which will become NaN when
-    subtracted in the kernel function, using vsubq.  */
+    subtracted in the kernel function, using vsubq.
+
+    Use vmaxnmq (|x|, |y|) rather than infinity, so that a signaling NaN
+    still gives a quiet NaN.  */
   uint32x4_t inf_mask
       = vorrq_u32 (vceqq_f32 (ax, d->inf), vceqq_f32 (ay, d->inf));
-  res = vbslq_f32 (inf_mask, d->inf, res);
+  res = vbslq_f32 (inf_mask, vmaxnmq_f32 (ax, ay), res);
 
   return vbslq_f32 (special, res, vsqrtq_f32 (sqsum));
 }
